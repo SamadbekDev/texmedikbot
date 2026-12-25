@@ -1,0 +1,10 @@
+node_modules/
+.env
+/data/
+*.tmp
+.idea/
+
+dist/
+logs/
+
+.claude/settings.local.json

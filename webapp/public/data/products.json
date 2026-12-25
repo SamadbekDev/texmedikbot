@@ -1,0 +1,1424 @@
+{
+ "updatedAt": "2026-12-24T07:13:57.395Z",
+ "source": "https://texmedik.gl.uz",
+ "categories": [
+  {
+   "id": 29488,
+   "name": "Tibbiy asboblar",
+   "count": 32
+  },
+  {
+   "id": 29525,
+   "name": "Tibbiy asbob-uskunalar",
+   "count": 9
+  },
+  {
+   "id": 30018,
+   "name": "Boshqa tibbiy uskunalar",
+   "count": 5
+  },
+  {
+   "id": 29519,
+   "name": "Tibbiy mebel",
+   "count": 1
+  },
+  {
+   "id": 29894,
+   "name": "Laboratoriya sentrifugalari",
+   "count": 1
+  }
+ ],
+ "products": [
+  {
+   "id": 575188,
+   "name": "Yozgi yashash uchun va uyda quruq shkaf",
+   "price": 150000,
+   "inStock": true,
+   "images": [
+    "img/products/575188_0.jpg",
+    "img/products/575188_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/yozgi-yashash-uchun-va-uyda-quruq-shkaf-575188/",
+   "categories": [
+    29519
+   ],
+   "description": "Yozgi turar joy va uyda (plastik hojatxonada) olinadigan chelak bilan quruq shkaf.",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/28/2021-07-28-16-16-47-960300-03c2f563826438a3edf429b73b321089.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/28/2021-07-28-16-16-47-984706-c82dabb6d4dafaa2ec35c98033bc7633.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/575188_0.jpg",
+    "img/products/575188_1.jpg"
+   ]
+  },
+  {
+   "id": 575251,
+   "name": "Bug 'avtoklavi 18 l",
+   "price": 6500000,
+   "inStock": true,
+   "images": [
+    "img/stock/575251_0.jpg",
+    "img/products/575251_0.jpg",
+    "img/products/575251_1.jpg",
+    "img/products/575251_2.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/bug-avtoklavi-18-l-575251/",
+   "categories": [
+    29525
+   ],
+   "description": "Bu sterilizatsiya vositasi sifatida bosimli bug 'ishlatadigan sterilizator bo'lib, u xavfsiz va tejamli. Barcha zanglamaydigan po'latdan yasalgan qurilish.",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/28/2021-07-28-17-31-00-823662-614c35275e4507d48d74e55fe2ee7282.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/28/2021-07-28-17-31-00-896570-0204a2d26ca06010651160a128f68327.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/29/2021-07-29-16-28-24-493349-07fedef84cd6c80f59d17f5b2629211a.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/575251_0.jpg",
+    "img/products/575251_1.jpg",
+    "img/products/575251_2.jpg"
+   ],
+   "imageCredits": [
+    {
+     "image": "img/stock/575251_0.jpg",
+     "author": "Evaporation Expert",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:2540EAP-B-L.jpg"
+    }
+   ]
+  },
+  {
+   "id": 575869,
+   "name": "Yoshartiruvchi mashina 2 dan 1tasida",
+   "price": 2900000,
+   "inStock": true,
+   "images": [
+    "img/products/575869_0.jpg",
+    "img/products/575869_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/yoshartiruvchi-mashina-2-dan-1tasida-575869/",
+   "categories": [
+    29525
+   ],
+   "description": "Yuz va tanani yoshartirish uchun yangi ultratovushli miolyfting apparati. Massajchi yordam beradi: yuzning konturlarini torting ajinlardan xalos bo'lish qism ikkinchi jag 'bilan sel&uuml;litten qutulish Qurilmani ko'tarish kerak bo'lgan tananing istalgan qismida ishlatishingiz mumkin. Massaj ta'sirida metabolizm tezlashadi, shu tufayli toksinlar teridan tezda tozalanadi. Bularning barchasi teri osti to'qimalari va epidermisning davolanishiga ijobiy ta'sir ko'rsatadi.",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/29/2021-07-29-16-21-46-821143-148e8a030af4495d7f2e7120a5a8ca77.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/29/2021-07-29-16-26-08-853180-f7aa5c69c416e619ba4a0088f91103ab.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/575869_0.jpg",
+    "img/products/575869_1.jpg"
+   ]
+  },
+  {
+   "id": 576646,
+   "name": "Chang va ko'cha ifloslanishidan himoya qiluvchi avtomatik qurilma",
+   "price": 2400000,
+   "inStock": true,
+   "images": [
+    "img/products/576646_0.jpg",
+    "img/products/576646_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/chang-va-kocha-ifloslanishidan-himoya-qiluvchi-avtomatik-qurilma-576646/",
+   "categories": [
+    29525
+   ],
+   "description": "Poyabzal tagliklari va yuzalarida olib boriladigan binolarni chang va ko'cha kirlaridan qulay va tez himoya qilish uchun mo'ljallangan avtomatik qurilma. U tibbiyot muassasalarida keng qo'llaniladi: laboratoriyalar go'zallik salonlari muzeylar farmatsevtika va oziq-ovqat sanoatida tozalikka katta e'tibor beriladigan aniq ishlab chiqarish va boshqa tashkilotlar Massajchi yordam beradi: yuzning konturlarini torting ajinlardan xalos bo'lish qism ikkinchi jag 'bilan sel&uuml;litten qutulish Qurilmani ko'tarish kerak bo'lgan tananing istalgan qismida ishlatishingiz mumkin. Massaj ta'sirida metabolizm tezlashadi, shu tufayli toksinlar teridan tezda tozalanadi. Bularning barchasi teri osti to'qimalari va epidermisning davolanishiga ijobiy ta'sir ko'rsatadi.",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/30/2021-07-30-15-58-23-324354-963d24246b04179e22cf3dbd26e666f9.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/30/2021-07-30-15-58-23-355108-beb2134fd1eacfeafaa0c51aec0afe2a.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/576646_0.jpg",
+    "img/products/576646_1.jpg"
+   ]
+  },
+  {
+   "id": 576654,
+   "name": "Chang va ko'cha ifloslanishidan himoya qiluvchi avtomatik qurilma",
+   "price": 10200000,
+   "inStock": true,
+   "images": [
+    "img/products/576654_0.jpg",
+    "img/products/576654_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/chang-va-kocha-ifloslanishidan-himoya-qiluvchi-avtomatik-qurilma-576654/",
+   "categories": [
+    29525
+   ],
+   "description": "Poyabzal tagliklari va yuzalarida olib boriladigan binolarni chang va ko'cha kirlaridan qulay va tez himoya qilish uchun mo'ljallangan avtomatik qurilma. U tibbiyot muassasalarida keng qo'llaniladi: laboratoriyalar go'zallik salonlari muzeylar farmatsevtika va oziq-ovqat sanoatida tozalikka katta e'tibor beriladigan aniq ishlab chiqarish va boshqa tashkilotlar Massajchi yordam beradi: yuzning konturlarini torting ajinlardan xalos bo'lish qism ikkinchi jag 'bilan sel&uuml;litten qutulish Qurilmani ko'tarish kerak bo'lgan tananing istalgan qismida ishlatishingiz mumkin. Massaj ta'sirida metabolizm tezlashadi, shu tufayli toksinlar teridan tezda tozalanadi. Bularning barchasi teri osti to'qimalari va epidermisning davolanishiga ijobiy ta'sir ko'rsatadi.",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/30/2021-07-30-16-02-05-688584-d6b5ae34cebf0b2f86fc58d94c6cda58.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/30/2021-07-30-16-02-05-716660-14d052d61445455df7334f68a6b8577b.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/576654_0.jpg",
+    "img/products/576654_1.jpg"
+   ]
+  },
+  {
+   "id": 576661,
+   "name": "Chang va ko'cha ifloslanishidan himoya qiluvchi avtomatik qurilma",
+   "price": 10200000,
+   "inStock": true,
+   "images": [
+    "img/products/576661_0.jpg",
+    "img/products/576661_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/chang-va-kocha-ifloslanishidan-himoya-qiluvchi-avtomatik-qurilma-576661/",
+   "categories": [
+    29525
+   ],
+   "description": "Poyabzal tagliklari va yuzalarida olib boriladigan binolarni chang va ko'cha kirlaridan qulay va tez himoya qilish uchun mo'ljallangan avtomatik qurilma. U tibbiyot muassasalarida keng qo'llaniladi: laboratoriyalar go'zallik salonlari muzeylar farmatsevtika va oziq-ovqat sanoatida tozalikka katta e'tibor beriladigan aniq ishlab chiqarish va boshqa tashkilotlar Massajchi yordam beradi: yuzning konturlarini torting ajinlardan xalos bo'lish qism ikkinchi jag 'bilan sel&uuml;litten qutulish Qurilmani ko'tarish kerak bo'lgan tananing istalgan qismida ishlatishingiz mumkin. Massaj ta'sirida metabolizm tezlashadi, shu tufayli toksinlar teridan tezda tozalanadi. Bularning barchasi teri osti to'qimalari va epidermisning davolanishiga ijobiy ta'sir ko'rsatadi.",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/30/2021-07-30-16-08-05-609813-f5525df13c3d16cf09a6bb0eaf7b87af.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/30/2021-07-30-16-08-05-639424-0eab86757053dd458905596c6e57e7d5.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/576661_0.jpg",
+    "img/products/576661_1.jpg"
+   ]
+  },
+  {
+   "id": 576663,
+   "name": "Chang va ko'cha ifloslanishidan himoya qiluvchi avtomatik qurilma",
+   "price": 7540000,
+   "inStock": true,
+   "images": [
+    "img/products/576663_0.jpg",
+    "img/products/576663_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/chang-va-kocha-ifloslanishidan-himoya-qiluvchi-avtomatik-qurilma-576663/",
+   "categories": [
+    29525
+   ],
+   "description": "Poyabzal tagliklari va yuzalarida olib boriladigan binolarni chang va ko'cha kirlaridan qulay va tez himoya qilish uchun mo'ljallangan avtomatik qurilma. U tibbiyot muassasalarida keng qo'llaniladi: laboratoriyalar go'zallik salonlari muzeylar farmatsevtika va oziq-ovqat sanoatida tozalikka katta e'tibor beriladigan aniq ishlab chiqarish va boshqa tashkilotlar Massajchi yordam beradi: yuzning konturlarini torting ajinlardan xalos bo'lish qism ikkinchi jag 'bilan sel&uuml;litten qutulish Qurilmani ko'tarish kerak bo'lgan tananing istalgan qismida ishlatishingiz mumkin. Massaj ta'sirida metabolizm tezlashadi, shu tufayli toksinlar teridan tezda tozalanadi. Bularning barchasi teri osti to'qimalari va epidermisning davolanishiga ijobiy ta'sir ko'rsatadi.",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/30/2021-07-30-16-14-42-389830-cfcd3b3c46e5744dc581d94f0cd0cd1c.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/30/2021-07-30-16-14-42-470505-2337f7e5915d4a4571384cc04fb2c62e.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/576663_0.jpg",
+    "img/products/576663_1.jpg"
+   ]
+  },
+  {
+   "id": 576665,
+   "name": "Chang va ko'cha ifloslanishidan himoya qiluvchi avtomatik qurilma",
+   "price": 4940000,
+   "inStock": true,
+   "images": [
+    "img/products/576665_0.jpg",
+    "img/products/576665_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/chang-va-kocha-ifloslanishidan-himoya-qiluvchi-avtomatik-qurilma-576665/",
+   "categories": [
+    29525
+   ],
+   "description": "Poyabzal tagliklari va yuzalarida olib boriladigan binolarni chang va ko'cha kirlaridan qulay va tez himoya qilish uchun mo'ljallangan avtomatik qurilma. U tibbiyot muassasalarida keng qo'llaniladi: laboratoriyalar go'zallik salonlari muzeylar farmatsevtika va oziq-ovqat sanoatida tozalikka katta e'tibor beriladigan aniq ishlab chiqarish va boshqa tashkilotlar Massajchi yordam beradi: yuzning konturlarini torting ajinlardan xalos bo'lish qism ikkinchi jag 'bilan sel&uuml;litten qutulish Qurilmani ko'tarish kerak bo'lgan tananing istalgan qismida ishlatishingiz mumkin. Massaj ta'sirida metabolizm tezlashadi, shu tufayli toksinlar teridan tezda tozalanadi. Bularning barchasi teri osti to'qimalari va epidermisning davolanishiga ijobiy ta'sir ko'rsatadi.",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/30/2021-07-30-16-20-03-069510-47fa7a1e9437e95ea821ee27059bc1b6.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/30/2021-07-30-16-20-03-100348-382ac38218718a20f185eba4a887462f.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/576665_0.jpg",
+    "img/products/576665_1.jpg"
+   ]
+  },
+  {
+   "id": 578611,
+   "name": "Quritish shkafi ShS-80-01",
+   "price": 9800000,
+   "inStock": true,
+   "images": [
+    "img/stock/578611_0.jpg",
+    "img/products/578611_0.jpg",
+    "img/products/578611_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/quritish-shkafi-shs-80-01-578611/",
+   "categories": [
+    29525
+   ],
+   "description": "Tibbiyotda va turli sanoat korxonalari laboratoriyalarida ishlash uchun zarur bo'lgan ish kamerasi ichidagi yuqori aniqlikdagi haroratni olish va ushlab turish uchun mo'ljallangan. Ish kamerasi zanglamaydigan po'latdan yasalgan, uning hajmi 80 litr. Diapazon: Tibbiy asboblar Tibbiy asboblar Tibbiy mebel",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/08/03/2021-08-03-12-12-34-648174-abc26695fe37ae97f57bdaf57dcde143.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/08/03/2021-08-03-12-12-34-669850-81a79cd238c5d80793b2bade829a03e3.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/578611_0.jpg",
+    "img/products/578611_1.jpg"
+   ],
+   "imageCredits": [
+    {
+     "image": "img/stock/578611_0.jpg",
+     "author": "Kitmondo Marketplace",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Baxter_Scientific_DN-63_Constant_Temperature_Laboratory_Oven_2.jpg"
+    }
+   ]
+  },
+  {
+   "id": 578613,
+   "name": "Termostat TS 1/80 SPU",
+   "price": 10000000,
+   "inStock": true,
+   "images": [
+    "img/stock/578613_0.jpg",
+    "img/products/578613_0.jpg",
+    "img/products/578613_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/termostat-ts-180-spu-578613/",
+   "categories": [
+    29525
+   ],
+   "description": "Termostat TC 1/80 SPU Tavsif: Termostat ish kamerasi ichidagi barqaror haroratni olish va ushlab turish uchun mo'ljallangan bo'lib, u institutlar, kasalxonalar, klinikalar va boshqa sog'liqni saqlash muassasalarining klinik diagnostikasi va sanitariya -bakteriologik xizmatlarida bakteriologik va serologik tadqiqotlar o'tkazish uchun zarur. Termostat ish kamerasidagi haroratni doimiy o'lchashni va uning ingl. Diapazon: Tibbiy asboblar Tibbiy asboblar Tibbiy mebel",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/08/03/2021-08-03-12-14-41-231086-02c30cd350ee7a0731a5b2b88ce73e5b.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/08/03/2021-08-03-12-14-41-304677-cef513b65ea4aca56eaecf498279f0ae.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/578613_0.jpg",
+    "img/products/578613_1.jpg"
+   ],
+   "imageCredits": [
+    {
+     "image": "img/stock/578613_0.jpg",
+     "author": "real name: Matylda Sęk pl.wiki: Cygaretka commons: Cygaretka",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Laboratory_oven_for_samples-02.jpg"
+    }
+   ]
+  },
+  {
+   "id": 586890,
+   "name": "KL-602 shpritsli nasos",
+   "price": 8300000,
+   "inStock": true,
+   "images": [
+    "img/stock/586890_0.jpg",
+    "img/stock/586890_1.png",
+    "img/products/586890_0.jpg",
+    "img/products/586890_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/kl-602-shpritsli-nasos-586890/",
+   "categories": [
+    29894
+   ],
+   "description": "&#128315; 10 dan 60 ml gacha bo'lgan dorilarni tomir ichiga yuborish uchun bitta kanal uchun ko'p funktsiyali ukol nasosi. &#9989; Bizning do'konda siz dori uchun zarur bo'lgan barcha mahsulotlarni topasiz.",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/08/16/2021-08-16-15-20-28-528357-ba18e2fe3f46e1f3eb02b837bb9f3711.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/08/16/2021-08-16-15-20-28-534041-2ccd2be1e2bdba444728169d2c0bbeea.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/586890_0.jpg",
+    "img/products/586890_1.jpg"
+   ],
+   "imageCredits": [
+    {
+     "image": "img/stock/586890_0.jpg",
+     "author": "Philipp Lensing",
+     "license": "CC BY-SA 3.0 de",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Braun_Perfusor.jpg"
+    },
+    {
+     "image": "img/stock/586890_1.png",
+     "author": "Exhaledeeply",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Chemyx_Syringe_Pump.png"
+    }
+   ]
+  },
+  {
+   "id": 591364,
+   "name": "Матрас Противопролежневый \"ORTHOFORMA\" РОССИЯ",
+   "price": 750000,
+   "inStock": true,
+   "images": [
+    "img/stock/591364_0.jpg",
+    "img/products/591364_0.jpg",
+    "img/products/591364_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/matras-protivoprolejneviy-orthoforma-rossiya-591364/",
+   "categories": [
+    30018
+   ],
+   "description": "Dekubitga qarshi to'shak \"ORFOFORMA\" ROSSIYA &#128315; Asal qolipining tuzilishiga ega. &#128315; Hujayralarga doimiy havo o'tkazadigan jim kompressor. &#128315; Shashka taxtasida katakchalarni o'zgartirish. Massajning ta'siri. TheOrqadagi stressni kamaytiradi, xususan, sakrum, bel va son sonlari. Pressure Bosimni butun yuzaga teng taqsimlaydi. Blood Qon aylanishini yaxshilaydi. Pressure Bosim yaralarini oldini oladi. HypHipoalerjenik materialdan tayyorlangan. WashYuvish va tozalash oson. &#128315; Oddiy boshqaruv tizimi. &#128315;Og'irligiga qarab bosimni sozlash imkonini beradi. Maksimal yuk 135 kg. &#9989;Do'konimizda siz dori uchun zarur bo'lgan barcha mahsulotlarni topasiz &#128205;Manzilimiz: Toshkent shahri, Chilonzor ko'chasi. Lutfiy 4",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/08/23/2021-08-23-16-49-24-050095-de09d15ee9f0a8209baa831d0a73adbc.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/08/23/2021-08-23-16-49-24-088550-3dc700b6a9b13e3e1eba191b8cdd2075.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/591364_0.jpg",
+    "img/products/591364_1.jpg"
+   ],
+   "imageCredits": [
+    {
+     "image": "img/stock/591364_0.jpg",
+     "author": "BrokenSphere",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Betabed_Alternating_Pressure_Pad_System.JPG"
+    }
+   ]
+  },
+  {
+   "id": 629010,
+   "name": "присоски",
+   "price": 240000,
+   "inStock": true,
+   "images": [
+    "img/stock/629010_0.jpg",
+    "img/products/629010_0.jpg",
+    "img/products/629010_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/prisoski-629010/",
+   "categories": [
+    30018
+   ],
+   "description": "&#128315; EKG uchun elektrodlar to'plami &#9725;&#65039;Elektrodli a'zolar kattalar uchun 4 dona &#9725;&#65039;Elektrodlar so'rg'ichlari 6 dona &#9725;&#65039; Qo'rg'oshin to'plami (kabel) &#9725;&#65039; Velcro elektrodlari.",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/10/27/2021-10-27-13-17-10-501754-81471c6b7c2656b43c906aca0e601425.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/10/27/2021-10-27-13-17-10-534265-27f2aa4459927cc1a7b1b525de4fb928.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/629010_0.jpg",
+    "img/products/629010_1.jpg"
+   ],
+   "imageCredits": [
+    {
+     "image": "img/stock/629010_0.jpg",
+     "author": "Kychot",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:BTL-EKG_elektrody.jpg"
+    }
+   ]
+  },
+  {
+   "id": 629014,
+   "name": "электродов для ЭКГ",
+   "price": 200000,
+   "inStock": true,
+   "images": [
+    "img/stock/629014_0.jpg",
+    "img/products/629014_0.jpg",
+    "img/products/629014_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/elektrodov-dlya-ekg-629014/",
+   "categories": [
+    30018
+   ],
+   "description": "&#128315; EKG uchun elektrodlar to'plami &#9725;&#65039;Elektrodli a'zolar kattalar uchun 4 dona &#9725;&#65039;Elektrodlar so'rg'ichlari 6 dona &#9725;&#65039; Qo'rg'oshin to'plami (kabel) &#9725;&#65039; Velcro elektrodlari.",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/10/27/2021-10-27-13-21-18-384955-a826501ef3f43c9ca15fc0ac1d3824ad.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/10/27/2021-10-27-13-21-18-422414-31e52bf4d35e07de58804745da649be2.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/629014_0.jpg",
+    "img/products/629014_1.jpg"
+   ],
+   "imageCredits": [
+    {
+     "image": "img/stock/629014_0.jpg",
+     "author": "Jud McCranie",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:EKG_sensor.jpg"
+    }
+   ]
+  },
+  {
+   "id": 629015,
+   "name": "Электроды липучки",
+   "price": 110000,
+   "inStock": true,
+   "images": [
+    "img/stock/629015_0.jpg",
+    "img/products/629015_0.jpg",
+    "img/products/629015_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/elektrodi-lipuchki-629015/",
+   "categories": [
+    30018
+   ],
+   "description": "&#128315; EKG uchun elektrodlar to'plami &#9725;&#65039;Elektrodli a'zolar kattalar uchun 4 dona &#9725;&#65039;Elektrodlar so'rg'ichlari 6 dona &#9725;&#65039; Qo'rg'oshin to'plami (kabel) &#9725;&#65039; Velcro elektrodlari.",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/10/27/2021-10-27-13-23-36-127841-c5d97b15e9fd5cf1efe846225fd8ab1a.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/10/27/2021-10-27-13-23-36-211699-fd9d8427c06d2a8d504034d5a3f21128.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/629015_0.jpg",
+    "img/products/629015_1.jpg"
+   ],
+   "imageCredits": [
+    {
+     "image": "img/stock/629015_0.jpg",
+     "author": "Z22",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Tab_electrode_used_in_electrocardiography.JPG"
+    }
+   ]
+  },
+  {
+   "id": 629142,
+   "name": "Налобный ЛОР",
+   "price": 2200000,
+   "inStock": true,
+   "images": [
+    "img/stock/629142_0.jpg",
+    "img/products/629142_0.jpg",
+    "img/products/629142_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/nalobniy-lor-629142/",
+   "categories": [
+    30018
+   ],
+   "description": "&#128315; KD-203 AY bosh LOR yoritgichi &#128315; Bosh LOR yoritgichi D LOR shifokoriga bemorlarni tekshirishda qulay sharoit yaratishga yordam beradi.",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/10/27/2021-10-27-15-13-00-232996-720e30780d1cbc0226ea1e632b0b0d9d.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/10/27/2021-10-27-15-13-00-266191-89598dfb276bd584dff2af7313b5572b.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/629142_0.jpg",
+    "img/products/629142_1.jpg"
+   ],
+   "imageCredits": [
+    {
+     "image": "img/stock/629142_0.jpg",
+     "author": "Welleschik",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Stirnspiegel_HNO.jpg"
+    }
+   ]
+  },
+  {
+   "id": 574210,
+   "name": "Dumaloq sterilizatsiya qutisi Bix KSK-3",
+   "price": 390000,
+   "inStock": true,
+   "images": [
+    "img/products/574210_0.jpg",
+    "img/products/574210_1.jpg",
+    "img/products/574210_2.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/dumaloq-sterilizatsiya-qutisi-bix-ksk-3-574210/",
+   "categories": [
+    29488
+   ],
+   "description": "Bix - bu materiallar va tibbiy asboblarni sterilizatsiya qilish uchun mo'ljallangan metall qutilar.",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/27/2021-07-27-15-20-32-558967-3552b82cbf378a672619f4301704c57d.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/27/2021-07-27-15-20-32-595597-f4e877a7932afeaa4c7857b159743c7e.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/27/2021-07-27-15-20-32-632997-3039d313876c9bcb974159126fe9ac2a.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/574210_0.jpg",
+    "img/products/574210_1.jpg",
+    "img/products/574210_2.jpg"
+   ]
+  },
+  {
+   "id": 574211,
+   "name": "Dumaloq sterilizatsiya qutisi Bix KSK-6",
+   "price": 470000,
+   "inStock": true,
+   "images": [
+    "img/products/574211_0.jpg",
+    "img/products/574211_1.jpg",
+    "img/products/574211_2.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/dumaloq-sterilizatsiya-qutisi-bix-ksk-6-574211/",
+   "categories": [
+    29488
+   ],
+   "description": "Bix - bu materiallar va tibbiy asboblarni sterilizatsiya qilish uchun mo'ljallangan metall qutilar.",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/27/2021-07-27-15-22-22-427324-3f991b6870971d87c64cac8627860ca8.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/27/2021-07-27-15-22-22-446922-be03f355d26f175fdfa37ec0fb606f69.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/27/2021-07-27-15-22-22-466864-adcbb4cc2039fd8071581ae6fa9ec206.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/574211_0.jpg",
+    "img/products/574211_1.jpg",
+    "img/products/574211_2.jpg"
+   ]
+  },
+  {
+   "id": 574214,
+   "name": "Dumaloq sterilizatsiya qutisi Bix KSK-9",
+   "price": 520000,
+   "inStock": true,
+   "images": [
+    "img/products/574214_0.jpg",
+    "img/products/574214_1.jpg",
+    "img/products/574214_2.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/dumaloq-sterilizatsiya-qutisi-bix-ksk-9-574214/",
+   "categories": [
+    29488
+   ],
+   "description": "Bix - bu materiallar va tibbiy asboblarni sterilizatsiya qilish uchun mo'ljallangan metall qutilar.",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/27/2021-07-27-15-22-47-141980-1ea409c670d4d3819fa9b5a482d659fa.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/27/2021-07-27-15-22-47-179622-97756f888b2114c4dd2aa5c67319df2e.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/27/2021-07-27-15-22-47-216521-97599512b780819ca6647aacb3bd21a3.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/574214_0.jpg",
+    "img/products/574214_1.jpg",
+    "img/products/574214_2.jpg"
+   ]
+  },
+  {
+   "id": 574215,
+   "name": "Dumaloq sterilizatsiya qutisi Bix KSK-12",
+   "price": 590000,
+   "inStock": true,
+   "images": [
+    "img/products/574215_0.jpg",
+    "img/products/574215_1.jpg",
+    "img/products/574215_2.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/dumaloq-sterilizatsiya-qutisi-bix-ksk-12-574215/",
+   "categories": [
+    29488
+   ],
+   "description": "Bix - bu materiallar va tibbiy asboblarni sterilizatsiya qilish uchun mo'ljallangan metall qutilar.",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/27/2021-07-27-15-23-17-036603-7f23cbc2042e59bb8322809deb32d3e2.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/27/2021-07-27-15-23-17-053738-5cf694a96ea2f1dc2ce8fd5b505c3802.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/27/2021-07-27-15-23-17-071838-fb85f082a4235ccca2029b928f792442.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/574215_0.jpg",
+    "img/products/574215_1.jpg",
+    "img/products/574215_2.jpg"
+   ]
+  },
+  {
+   "id": 574237,
+   "name": "Dumaloq sterilizatsiya qutisi Bix KSK-9 / Belorussiya",
+   "price": 590000,
+   "inStock": true,
+   "images": [
+    "img/products/574237_0.jpg",
+    "img/products/574237_1.jpg",
+    "img/products/574237_2.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/dumaloq-sterilizatsiya-qutisi-bix-ksk-9-belorussiya-574237/",
+   "categories": [
+    29488
+   ],
+   "description": "Bix - bu materiallar va tibbiy asboblarni sterilizatsiya qilish uchun mo'ljallangan metall qutilar.",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/27/2021-07-27-15-27-52-680365-a4ff5ed566e42cc617995c5cc0c4b2f0.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/27/2021-07-27-15-27-52-718069-6956c728c7f30a4ad908c41d38b02355.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/27/2021-07-27-15-27-52-754646-b3db8e1af9bc9ab9cbdc2da00c8da9e6.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/574237_0.jpg",
+    "img/products/574237_1.jpg",
+    "img/products/574237_2.jpg"
+   ]
+  },
+  {
+   "id": 574294,
+   "name": "210 mm (KOCHER) egri stiptik forseps / Pokiston",
+   "price": 130000,
+   "inStock": true,
+   "images": [
+    "img/stock/574294_0.jpg",
+    "img/products/574294_0.jpg",
+    "img/products/574294_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/210-mm-kocher-egri-stiptik-forseps-pokiston-574294/",
+   "categories": [
+    29488
+   ],
+   "description": "Qisqichbaqalar qon tomirini qisish uchun mo'ljallangan jarrohlik asboblardir.",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/27/2021-07-27-15-49-21-104452-198416c51b2f9e15016f13dec5fdb612.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/27/2021-07-27-15-49-21-107113-508a32c00db6f7bf2edbaa6c714199bb.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/574294_0.jpg",
+    "img/products/574294_1.jpg"
+   ],
+   "imageCredits": [
+    {
+     "image": "img/stock/574294_0.jpg",
+     "author": "AfroBrazilian",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Hemostatic_forceps,_grooved_bent_with_box_lock_01.jpg"
+    }
+   ]
+  },
+  {
+   "id": 574296,
+   "name": "Gemostatik forseps to'g'ridan-to'g'ri 210 mm (KELLY) / Pokiston",
+   "price": 130000,
+   "inStock": true,
+   "images": [
+    "img/stock/574296_0.jpg",
+    "img/products/574296_0.jpg",
+    "img/products/574296_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/gemostatik-forseps-togridan-togri-210-mm-kelly-pokiston-574296/",
+   "categories": [
+    29488
+   ],
+   "description": "Qisqichbaqalar qon tomirini qisish uchun mo'ljallangan jarrohlik asboblardir.",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/27/2021-07-27-15-50-15-387060-bfd755c36e0241a7c521753a2fbd4bab.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/27/2021-07-27-15-50-15-399707-7224bb4761a6c1dafc6b8a92205a5f45.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/574296_0.jpg",
+    "img/products/574296_1.jpg"
+   ],
+   "imageCredits": [
+    {
+     "image": "img/stock/574296_0.jpg",
+     "author": "AfroBrazilian",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Hemostatic_forceps_01.jpg"
+    }
+   ]
+  },
+  {
+   "id": 575017,
+   "name": "Igna ushlagichi 200 mm / Pokiston",
+   "price": 150000,
+   "inStock": true,
+   "images": [
+    "img/stock/575017_0.jpg",
+    "img/products/575017_0.jpg",
+    "img/products/575017_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/igna-ushlagichi-200-mm-pokiston-575017/",
+   "categories": [
+    29488
+   ],
+   "description": "Jarrohlik asboblari jarrohlik muolajalari paytida foydalanishga mo'ljallangan. Asboblar ma'lum jarrohlik aralashuvlarni amalga oshirish uchun maxsus to'plamlarga birlashtirilgan. Asboblar funktsional maqsadlariga ko'ra ajratiladi: bougienage, qisish, pirsing, kengaytirish va kesish.",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/28/2021-07-28-14-19-13-653831-312f44cf0fd5dc7bfee83f96e5f2cad6.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/28/2021-07-28-14-19-13-663202-15843ea7628316884ad85c8f0eae60af.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/575017_0.jpg",
+    "img/products/575017_1.jpg"
+   ],
+   "imageCredits": [
+    {
+     "image": "img/stock/575017_0.jpg",
+     "author": "Saltanat",
+     "license": "Public domain",
+     "licenseUrl": "",
+     "source": "https://commons.wikimedia.org/wiki/File:Hold_neddle_used_2010._Picture_taken_(27_Dec_2010)_and_uploaded_by_Saltanat.jpg"
+    }
+   ]
+  },
+  {
+   "id": 575022,
+   "name": "260 mm / Pokiston egri forsepslari",
+   "price": 150000,
+   "inStock": true,
+   "images": [
+    "img/stock/575022_0.jpg",
+    "img/products/575022_0.jpg",
+    "img/products/575022_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/260-mm-pokiston-egri-forsepslari-575022/",
+   "categories": [
+    29488
+   ],
+   "description": "Jarrohlik asboblari jarrohlik muolajalari paytida foydalanishga mo'ljallangan. Asboblar ma'lum jarrohlik aralashuvlarni amalga oshirish uchun maxsus to'plamlarga birlashtirilgan. Asboblar funktsional maqsadlariga ko'ra ajratiladi: bougienage, qisish, pirsing, kengaytirish va kesish.",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/28/2021-07-28-14-20-32-479215-8f08efce2d8fa8e94c2133d98fac7636.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/28/2021-07-28-14-20-32-484283-af8e70c6b7515563c65f76b1ca555cca.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/575022_0.jpg",
+    "img/products/575022_1.jpg"
+   ],
+   "imageCredits": [
+    {
+     "image": "img/stock/575022_0.jpg",
+     "author": "Netha Hussain",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Negus_forceps_for_ENT_surgery.JPG"
+    }
+   ]
+  },
+  {
+   "id": 575028,
+   "name": "Buyrak laganda 200 ml / Pokiston",
+   "price": 110000,
+   "inStock": true,
+   "images": [
+    "img/products/575028_0.jpg",
+    "img/products/575028_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/buyrak-laganda-200-ml-pokiston-575028/",
+   "categories": [
+    29488
+   ],
+   "description": "Jarrohlik asboblari jarrohlik muolajalari paytida foydalanishga mo'ljallangan. Asboblar ma'lum jarrohlik aralashuvlarni amalga oshirish uchun maxsus to'plamlarga birlashtirilgan. Asboblar funktsional maqsadlariga ko'ra ajratiladi: bougienage, qisish, pirsing, kengaytirish va kesish.",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/28/2021-07-28-14-23-27-178505-259a1e2d28a0e2070399869abe8a4b46.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/28/2021-07-28-14-23-27-197723-faa258fe9436a9cb5a896d8c6b8004bf.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/575028_0.jpg",
+    "img/products/575028_1.jpg"
+   ]
+  },
+  {
+   "id": 575036,
+   "name": "Katta asboblar uchun laganda / Pokiston",
+   "price": 120000,
+   "inStock": true,
+   "images": [
+    "img/products/575036_0.jpg",
+    "img/products/575036_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/katta-asboblar-uchun-laganda-pokiston-575036/",
+   "categories": [
+    29488
+   ],
+   "description": "Jarrohlik asboblari jarrohlik muolajalari paytida foydalanishga mo'ljallangan. Asboblar ma'lum jarrohlik aralashuvlarni amalga oshirish uchun maxsus to'plamlarga birlashtirilgan. Asboblar funktsional maqsadlariga ko'ra ajratiladi: bougienage, qisish, pirsing, kengaytirish va kesish.",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/28/2021-07-28-14-25-16-916125-92f2c940eab2cb214c54fb95e96d0b38.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/28/2021-07-28-14-25-16-921531-f667b5a931cb241421af29c767bffcfd.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/575036_0.jpg",
+    "img/products/575036_1.jpg"
+   ]
+  },
+  {
+   "id": 575078,
+   "name": "OOK kavisli qaychi 160 mm / Rossiya",
+   "price": 103000,
+   "inStock": true,
+   "images": [
+    "img/products/575078_0.jpeg",
+    "img/products/575078_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/ook-kavisli-qaychi-160-mm-rossiya-575078/",
+   "categories": [
+    29488
+   ],
+   "description": "Jarrohlik asboblari jarrohlik muolajalari paytida foydalanishga mo'ljallangan. Asboblar ma'lum jarrohlik aralashuvlarni amalga oshirish uchun maxsus to'plamlarga birlashtirilgan. Asboblar funktsional maqsadlariga ko'ra ajratiladi: bougienage, qisish, pirsing, kengaytirish va kesish.",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/28/2021-07-28-14-51-54-328672-0f36593c2024897b62ee3944c03efede.jpeg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/28/2021-07-28-14-51-54-372545-6bfb20c16dd358b2623e3b8098ea23bf.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/575078_0.jpeg",
+    "img/products/575078_1.jpg"
+   ]
+  },
+  {
+   "id": 575080,
+   "name": "OOK egri qaychi 110 mm / Pakistan",
+   "price": 75000,
+   "inStock": true,
+   "images": [
+    "img/products/575080_0.jpeg",
+    "img/products/575080_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/ook-egri-qaychi-110-mm-pakistan-575080/",
+   "categories": [
+    29488
+   ],
+   "description": "OOK egri qaychi 140 mm / Pakistan Tavsif: Jarrohlik asboblari jarrohlik muolajalari paytida foydalanishga mo'ljallangan. Asboblar ma'lum jarrohlik aralashuvlarni amalga oshirish uchun maxsus to'plamlarga birlashtirilgan. Asboblar funktsional maqsadlariga ko'ra ajratiladi: bougienage, qisish, pirsing, kengaytirish va kesish.",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/28/2021-07-28-14-52-40-557041-c9df1ac9f56d3364e16d1f50e5378634.jpeg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/28/2021-07-28-14-52-40-584054-7247baccde4a655a6a3db21349f71b8b.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/575080_0.jpeg",
+    "img/products/575080_1.jpg"
+   ]
+  },
+  {
+   "id": 575086,
+   "name": "OOK qaychi to'g'ridan-to'g'ri 140 mm / Pokiston",
+   "price": 95000,
+   "inStock": true,
+   "images": [
+    "img/stock/575086_0.png",
+    "img/products/575086_0.jpeg",
+    "img/products/575086_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/ook-qaychi-togridan-togri-140-mm-pokiston-575086/",
+   "categories": [
+    29488
+   ],
+   "description": "Jarrohlik asboblari jarrohlik muolajalari paytida foydalanishga mo'ljallangan. Asboblar ma'lum jarrohlik aralashuvlarni amalga oshirish uchun maxsus to'plamlarga birlashtirilgan. Asboblar funktsional maqsadlariga ko'ra ajratiladi: bougienage, qisish, pirsing, kengaytirish va kesish.",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/28/2021-07-28-15-00-09-702363-d084d2c7ed0ceafb2abfae6de8e91b76.jpeg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/28/2021-07-28-15-00-09-730786-ef51dbfe3a0a71473a26c2408b0d0eed.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/575086_0.jpeg",
+    "img/products/575086_1.jpg"
+   ],
+   "imageCredits": [
+    {
+     "image": "img/stock/575086_0.png",
+     "author": "Database Center for Life Science (DBCLS)",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Delicate_dissecting_scissors.png"
+    }
+   ]
+  },
+  {
+   "id": 575088,
+   "name": "OOK qaychi to'g'ridan-to'g'ri 140 mm / Pokiston",
+   "price": 95000,
+   "inStock": true,
+   "images": [
+    "img/stock/575088_0.png",
+    "img/products/575088_0.jpeg",
+    "img/products/575088_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/ook-qaychi-togridan-togri-140-mm-pokiston-575088/",
+   "categories": [
+    29488
+   ],
+   "description": "Jarrohlik asboblari jarrohlik muolajalari paytida foydalanishga mo'ljallangan. Asboblar ma'lum jarrohlik aralashuvlarni amalga oshirish uchun maxsus to'plamlarga birlashtirilgan. Asboblar funktsional maqsadlariga ko'ra ajratiladi: bougienage, qisish, pirsing, kengaytirish va kesish.",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/28/2021-07-28-15-01-25-330966-98fcf43470bf5f2f5a5abe1fbb6159cc.jpeg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/28/2021-07-28-15-01-25-357378-0cf45233421e10e4c10d6b1ecf49e8d1.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/575088_0.jpeg",
+    "img/products/575088_1.jpg"
+   ],
+   "imageCredits": [
+    {
+     "image": "img/stock/575088_0.png",
+     "author": "Database Center for Life Science (DBCLS)",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dissecting_scissors.png"
+    }
+   ]
+  },
+  {
+   "id": 575090,
+   "name": "OTK qaychi to'g'ridan-to'g'ri 140 mm / Pokiston",
+   "price": 95000,
+   "inStock": true,
+   "images": [
+    "img/stock/575090_0.jpg",
+    "img/products/575090_0.jpeg",
+    "img/products/575090_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/otk-qaychi-togridan-togri-140-mm-pokiston-575090/",
+   "categories": [
+    29488
+   ],
+   "description": "Jarrohlik asboblari jarrohlik muolajalari paytida foydalanishga mo'ljallangan. Asboblar ma'lum jarrohlik aralashuvlarni amalga oshirish uchun maxsus to'plamlarga birlashtirilgan. Asboblar funktsional maqsadlariga ko'ra ajratiladi: bougienage, qisish, pirsing, kengaytirish va kesish.",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/28/2021-07-28-15-02-25-622825-7c2fc2bf34cdc81c7876d78a3180301a.jpeg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/28/2021-07-28-15-02-25-649969-3cca8073e03311b7e6440dd7c6abbeb8.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/575090_0.jpeg",
+    "img/products/575090_1.jpg"
+   ],
+   "imageCredits": [
+    {
+     "image": "img/stock/575090_0.jpg",
+     "author": "Jacek Halicki",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:2023_No%C5%BCyczki_chirurgiczne.jpg"
+    }
+   ]
+  },
+  {
+   "id": 575107,
+   "name": "Anatomik pinset 200 mm / Pokiston",
+   "price": 100000,
+   "inStock": true,
+   "images": [
+    "img/stock/575107_0.jpg",
+    "img/products/575107_0.jpeg",
+    "img/products/575107_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/anatomik-pinset-200-mm-pokiston-575107/",
+   "categories": [
+    29488
+   ],
+   "description": "Anatomik forsepslar 200 mm / Pokiston Tavsif: Jarrohlik asboblari jarrohlik muolajalari paytida foydalanishga mo'ljallangan. Asboblar ma'lum jarrohlik aralashuvlarni amalga oshirish uchun maxsus to'plamlarga birlashtirilgan. Asboblar funktsional maqsadlariga ko'ra ajratiladi: bougienage, qisish, pirsing, kengaytirish va kesish.",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/28/2021-07-28-15-09-28-369074-1f93704129a22b8917f2eebf0393e1ff.jpeg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/28/2021-07-28-15-09-28-374577-c1b40b269f23abe6309ebcd3cdab51db.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/575107_0.jpeg",
+    "img/products/575107_1.jpg"
+   ],
+   "imageCredits": [
+    {
+     "image": "img/stock/575107_0.jpg",
+     "author": "Phyo WP",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Debakey_forceps.jpg"
+    }
+   ]
+  },
+  {
+   "id": 575131,
+   "name": "Jarrohlik forsepslari 160 mm / Pokiston",
+   "price": 90000,
+   "inStock": true,
+   "images": [
+    "img/stock/575131_0.jpg",
+    "img/products/575131_0.jpeg",
+    "img/products/575131_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/jarrohlik-forsepslari-160-mm-pokiston-575131/",
+   "categories": [
+    29488
+   ],
+   "description": "Jarrohlik asboblari jarrohlik muolajalari paytida foydalanishga mo'ljallangan. Asboblar ma'lum jarrohlik aralashuvlarni amalga oshirish uchun maxsus to'plamlarga birlashtirilgan. Asboblar funktsional maqsadlariga ko'ra ajratiladi: bougienage, qisish, pirsing, kengaytirish va kesish.",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/28/2021-07-28-15-18-57-528042-71746196f75a2cf6d10249dee90c5b7b.jpeg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/28/2021-07-28-15-18-57-532799-6a15e5eefca1114c2007abdfb86fe69c.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/575131_0.jpeg",
+    "img/products/575131_1.jpg"
+   ],
+   "imageCredits": [
+    {
+     "image": "img/stock/575131_0.jpg",
+     "author": "Adimora chidinma",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Operation_scissors.jpg"
+    }
+   ]
+  },
+  {
+   "id": 575146,
+   "name": "Skalpel ushlagichlari № 3 / Pokiston",
+   "price": 55000,
+   "inStock": true,
+   "images": [
+    "img/stock/575146_0.jpg",
+    "img/products/575146_0.jpg",
+    "img/products/575146_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/skalpel-ushlagichlari-no-3-pokiston-575146/",
+   "categories": [
+    29488
+   ],
+   "description": "Skalpel ushlagichlari &#8470; 3 / Pokiston Tavsif: Jarrohlik asboblari jarrohlik muolajalari paytida foydalanishga mo'ljallangan. Asboblar ma'lum jarrohlik aralashuvlarni amalga oshirish uchun maxsus to'plamlarga birlashtirilgan. Asboblar funktsional maqsadlariga ko'ra ajratiladi: bougienage, qisish, pirsing, kengaytirish va kesish.",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/28/2021-07-28-15-28-08-715716-c77e0261be042417b87fa6a9b4effed7.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/28/2021-07-28-15-26-33-351075-dbf6860e715095e851bf0f33b90184c0.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/575146_0.jpg",
+    "img/products/575146_1.jpg"
+   ],
+   "imageCredits": [
+    {
+     "image": "img/stock/575146_0.jpg",
+     "author": "Mike Marche",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Bisturi_DEF1.5.jpg"
+    }
+   ]
+  },
+  {
+   "id": 575147,
+   "name": "Skalpel tutqichlari № 4 / Pokiston",
+   "price": 55000,
+   "inStock": true,
+   "images": [
+    "img/stock/575147_0.jpg",
+    "img/products/575147_0.jpg",
+    "img/products/575147_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/skalpel-tutqichlari-no-4-pokiston-575147/",
+   "categories": [
+    29488
+   ],
+   "description": "Skalpel tutqichlari &#8470;4 / Pokiston Tavsif: Jarrohlik asboblari jarrohlik muolajalari paytida foydalanishga mo'ljallangan. Asboblar ma'lum jarrohlik aralashuvlarni amalga oshirish uchun maxsus to'plamlarga birlashtirilgan. Asboblar funktsional maqsadlariga ko'ra ajratiladi: bougienage, qisish, pirsing, kengaytirish va kesish.",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/28/2021-07-28-15-27-54-901640-e16c6a2d5049971ec53708b82b29ca1b.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/28/2021-07-28-15-27-54-913501-c9a047ad3a19126814bf8a6e76ec8086.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/575147_0.jpg",
+    "img/products/575147_1.jpg"
+   ],
+   "imageCredits": [
+    {
+     "image": "img/stock/575147_0.jpg",
+     "author": "Symposius",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Aesculap_scalpel_handle_No.3.jpg"
+    }
+   ]
+  },
+  {
+   "id": 575157,
+   "name": "Rotor retraktori ratshet bilan / Pokiston",
+   "price": 550000,
+   "inStock": true,
+   "images": [
+    "img/stock/575157_0.jpg",
+    "img/products/575157_0.jpg",
+    "img/products/575157_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/rotor-retraktori-ratshet-bilan-pokiston-575157/",
+   "categories": [
+    29488
+   ],
+   "description": "Jarrohlik asboblari jarrohlik muolajalari paytida foydalanishga mo'ljallangan. Asboblar ma'lum jarrohlik aralashuvlarni amalga oshirish uchun maxsus to'plamlarga birlashtirilgan. Asboblar funktsional maqsadlariga ko'ra ajratiladi: bougienage, qisish, pirsing, kengaytirish va kesish.",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/28/2021-07-28-15-33-34-368867-7e3f53a777fc43f276227182f37d9655.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/07/28/2021-07-28-15-33-34-386535-b938ea4610bf4087e1eb31045fbdf85c.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/575157_0.jpg",
+    "img/products/575157_1.jpg"
+   ],
+   "imageCredits": [
+    {
+     "image": "img/stock/575157_0.jpg",
+     "author": "Netha Hussain",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:ENT_surgery_instruments_02.JPG"
+    }
+   ]
+  },
+  {
+   "id": 578565,
+   "name": "Cuzco № 3 / Pokiston bo'yicha ginekologik spekulum",
+   "price": 97000,
+   "inStock": true,
+   "images": [
+    "img/stock/578565_0.jpg",
+    "img/stock/578565_1.jpg",
+    "img/products/578565_0.png",
+    "img/products/578565_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/cuzco-no-3-pokiston-boyicha-ginekologik-spekulum-578565/",
+   "categories": [
+    29488
+   ],
+   "description": "Cuzco &#8470; 3 / Pokiston bo'yicha ginekologik spekulum Tavsif: Akusherlik va ginekologik asboblarning nomlari juda ko'p. Ularning xususiyatlari diagnostikaning ishonchliligi va xavfsizligini, belgilangan davolanishning to'g'riligini aniqlaydi. Diapazon: Tibbiy asboblar Tibbiy asboblar Tibbiy mebel",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/08/03/2021-08-03-11-24-01-995404-868bfc726ce2bc3c650002f9a7caf626.png?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/08/03/2021-08-03-11-24-02-192888-3bb5861b9e5582fcfca21466e31e79eb.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/578565_0.png",
+    "img/products/578565_1.jpg"
+   ],
+   "imageCredits": [
+    {
+     "image": "img/stock/578565_0.jpg",
+     "author": "Wikimedia Commons",
+     "license": "CC BY-SA 2.0 fr",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Speculum_en_m%C3%A9tal.jpg"
+    },
+    {
+     "image": "img/stock/578565_1.jpg",
+     "author": "Sarindam7",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Cusco%27s_selfretaining_bivalve_vaginal_speculum_Right.jpg"
+    }
+   ]
+  },
+  {
+   "id": 578568,
+   "name": "Sims № 3 / Pokiston bo'yicha qoshiq shaklidagi oyna",
+   "price": 125000,
+   "inStock": true,
+   "images": [
+    "img/products/578568_0.png",
+    "img/products/578568_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/sims-no-3-pokiston-boyicha-qoshiq-shaklidagi-oyna-578568/",
+   "categories": [
+    29488
+   ],
+   "description": "Sims &#8470; 3 / Pokiston bo'yicha qoshiq shaklidagi oyna Tavsif: Akusherlik va ginekologik asboblarning nomlari juda ko'p. Ularning xususiyatlari diagnostikaning ishonchliligi va xavfsizligini, belgilangan davolanishning to'g'riligini aniqlaydi. Diapazon: Tibbiy asboblar Tibbiy asboblar Tibbiy mebel",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/08/03/2021-08-03-11-25-30-592068-5daf485116f3c66b5414b5eff2321f36.png?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/08/03/2021-08-03-11-25-31-724808-db57b545fd122d4835343d6f2d116731.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/578568_0.png",
+    "img/products/578568_1.jpg"
+   ]
+  },
+  {
+   "id": 578570,
+   "name": "Bachadon tekshiruvi / Pokiston",
+   "price": 75000,
+   "inStock": true,
+   "images": [
+    "img/products/578570_0.jpg",
+    "img/products/578570_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/bachadon-tekshiruvi-pokiston-578570/",
+   "categories": [
+    29488
+   ],
+   "description": "Akusherlik va ginekologik asboblarning nomlari juda ko'p. Ularning xususiyatlari diagnostikaning ishonchliligi va xavfsizligini, belgilangan davolanishning to'g'riligini aniqlaydi. Diapazon: Tibbiy asboblar Tibbiy asboblar Tibbiy mebel",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/08/03/2021-08-03-11-27-31-740566-e61f0d1a3d1cd270c9538eabdfa26633.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/08/03/2021-08-03-11-27-31-763638-03e28265cc81363e08dbf29fea923511.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/578570_0.jpg",
+    "img/products/578570_1.jpg"
+   ]
+  },
+  {
+   "id": 578576,
+   "name": "Yivli zond / Pokiston",
+   "price": 35000,
+   "inStock": true,
+   "images": [
+    "img/products/578576_0.jpg",
+    "img/products/578576_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/yivli-zond-pokiston-578576/",
+   "categories": [
+    29488
+   ],
+   "description": "Akusherlik va ginekologik asboblarning nomlari juda ko'p. Ularning xususiyatlari diagnostikaning ishonchliligi va xavfsizligini, belgilangan davolanishning to'g'riligini aniqlaydi. Diapazon: Tibbiy asboblar Tibbiy asboblar Tibbiy mebel",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/08/03/2021-08-03-11-32-41-474890-7aa10cd1219832c78b42735972d26096.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/08/03/2021-08-03-11-32-41-479819-68c08025bae39bce18a4416af537095b.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/578576_0.jpg",
+    "img/products/578576_1.jpg"
+   ]
+  },
+  {
+   "id": 578585,
+   "name": "Burun naychasi 25 mm / Pokiston",
+   "price": 250000,
+   "inStock": true,
+   "images": [
+    "img/stock/578585_0.jpg",
+    "img/products/578585_0.jpg",
+    "img/products/578585_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/burun-naychasi-25-mm-pokiston-578585/",
+   "categories": [
+    29488
+   ],
+   "description": "Otorinolaringologik asboblar - bu o'z amaliyotida otorinolaringolog tomonidan qo'llaniladigan profilaktik, terapevtik va diagnostik asboblar to'plami. Diapazon: Tibbiy asboblar Tibbiy asboblar Tibbiy mebel",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/08/03/2021-08-03-11-40-49-461240-9eeeeb1723cdfec89f0ae9e62149f382.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/08/03/2021-08-03-11-40-49-469640-e59c41cd534ce3ed6841553e3cafce48.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/578585_0.jpg",
+    "img/products/578585_1.jpg"
+   ],
+   "imageCredits": [
+    {
+     "image": "img/stock/578585_0.jpg",
+     "author": "SnowBink",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Nasal_Spaculum_05.jpg"
+    }
+   ]
+  },
+  {
+   "id": 578591,
+   "name": "Til spatulasi / Pokiston",
+   "price": 45000,
+   "inStock": true,
+   "images": [
+    "img/products/578591_0.jpg",
+    "img/products/578591_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/til-spatulasi-pokiston-578591/",
+   "categories": [
+    29488
+   ],
+   "description": "Otorinolaringologik asboblar - bu o'z amaliyotida otorinolaringolog tomonidan qo'llaniladigan profilaktik, terapevtik va diagnostik asboblar to'plami. Diapazon: Tibbiy asboblar Tibbiy asboblar Tibbiy mebel",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/08/03/2021-08-03-11-50-39-929011-cf6c070ca9fcb032739523b09459652e.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/08/03/2021-08-03-11-50-39-939075-e4ef5f960b67d97fc9d8c00584b055ba.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/578591_0.jpg",
+    "img/products/578591_1.jpg"
+   ]
+  },
+  {
+   "id": 578592,
+   "name": "Bir marta ishlatiladigan til spatulasi / O'zbekiston",
+   "price": 1800,
+   "inStock": true,
+   "images": [
+    "img/products/578592_0.jpg",
+    "img/products/578592_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/bir-marta-ishlatiladigan-til-spatulasi-ozbekiston-578592/",
+   "categories": [
+    29488
+   ],
+   "description": "Otorinolaringologik asboblar - bu o'z amaliyotida otorinolaringolog tomonidan qo'llaniladigan profilaktik, terapevtik va diagnostik asboblar to'plami. Diapazon: Tibbiy asboblar Tibbiy asboblar Tibbiy mebel",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/08/03/2021-08-03-11-51-52-849831-186ad180c57fb427669454c25e50d85d.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/08/03/2021-08-03-11-51-52-859378-cd8ec456cb473b150394dcac39a06f7f.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/578592_0.jpg",
+    "img/products/578592_1.jpg"
+   ]
+  },
+  {
+   "id": 578598,
+   "name": "Krank cımbızlar / Pokiston",
+   "price": 130000,
+   "inStock": true,
+   "images": [
+    "img/products/578598_0.jpg",
+    "img/products/578598_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/krank-cimbizlar-pokiston-578598/",
+   "categories": [
+    29488
+   ],
+   "description": "Krank c&#305;mb&#305;zlar / Pokiston Tavsif: Otorinolaringologik asboblar - bu o'z amaliyotida otorinolaringolog tomonidan qo'llaniladigan profilaktik, terapevtik va diagnostik asboblar to'plami. Diapazon: Tibbiy asboblar Tibbiy asboblar Tibbiy mebel",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/08/03/2021-08-03-11-56-24-722833-4e4679a48b5bb13b7bde8ef74e748e1f.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/08/03/2021-08-03-11-56-24-738166-6e33eaf1a51066e757dc1900a0332601.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/578598_0.jpg",
+    "img/products/578598_1.jpg"
+   ]
+  },
+  {
+   "id": 578603,
+   "name": "Bir martalik burun spekuli / O'zbekiston",
+   "price": 2500,
+   "inStock": true,
+   "images": [
+    "img/stock/578603_0.jpg",
+    "img/products/578603_0.jpg",
+    "img/products/578603_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/bir-martalik-burun-spekuli-ozbekiston-578603/",
+   "categories": [
+    29488
+   ],
+   "description": "Otorinolaringologik asboblar - bu o'z amaliyotida otorinolaringolog tomonidan qo'llaniladigan profilaktik, terapevtik va diagnostik asboblar to'plami. Diapazon: Tibbiy asboblar Tibbiy asboblar Tibbiy mebel",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/08/03/2021-08-03-12-06-07-106261-f029a7ab8625d7b980d7c3236d69503f.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/08/03/2021-08-03-12-06-07-110172-a47e815c730dd5e80a332e9feab3cb2d.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/578603_0.jpg",
+    "img/products/578603_1.jpg"
+   ],
+   "imageCredits": [
+    {
+     "image": "img/stock/578603_0.jpg",
+     "author": "Wikimedia Commons",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Examples_of_nasal_speculum,_both_ancient_and_modern._Wellcome_M0000167.jpg"
+    }
+   ]
+  },
+  {
+   "id": 581453,
+   "name": "Otoskop",
+   "price": 950000,
+   "inStock": true,
+   "images": [
+    "img/stock/581453_0.jpg",
+    "img/products/581453_0.jpg",
+    "img/products/581453_1.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/otoskop-581453/",
+   "categories": [
+    29488
+   ],
+   "description": "Eshitish organlarining kasalliklarini aniqlash, shuningdek eshitish apparatini tanlash uchun mo'ljallangan diagnostik uskunalar. Diapazon: Tibbiy asboblar Tibbiy asboblar Tibbiy mebel",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/08/06/2021-08-06-22-48-35-244540-85194f0bdd674a32420f71fe28955d02.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/08/06/2021-08-06-22-48-35-286056-4f11e983852be78e63cf79672758ebf2.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/581453_0.jpg",
+    "img/products/581453_1.jpg"
+   ],
+   "imageCredits": [
+    {
+     "image": "img/stock/581453_0.jpg",
+     "author": "Adoscam",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Autoscope_dans_un_centre_de_sant%C3%A9_au_B%C3%A9nin_01.jpg"
+    }
+   ]
+  },
+  {
+   "id": 583133,
+   "name": "2 -sonli tez tibbiy yordam mashinasi",
+   "price": 1020000,
+   "inStock": true,
+   "images": [
+    "img/products/583133_0.jpg",
+    "img/products/583133_1.jpg",
+    "img/products/583133_2.jpg"
+   ],
+   "url": "https://texmedik.gl.uz/uz/proposal/2-sonli-tez-tibbiy-yordam-mashinasi-583133/",
+   "categories": [
+    29488
+   ],
+   "description": "Hajmi: uzunligi-19 sm, kengligi-42 sm, chuqurligi-16 sm Diapazon: Tibbiy asboblar Tibbiy asboblar Tibbiy mebel",
+   "remote": [
+    "https://files.glotr.uz/company/000/021/540/products/2021/08/10/2021-08-10-09-20-48-104187-982d4235d9c2f8097d43f53e07a757f4.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/08/10/2021-08-10-09-20-48-140858-0172a3a8e10b6295781f4b3af76d9ecf.jpg?_=ozauc",
+    "https://files.glotr.uz/company/000/021/540/products/2021/08/10/2021-08-10-09-20-48-176936-8eff178faeeb8de0be0327833c2a1f02.jpg?_=ozauc"
+   ],
+   "originalImages": [
+    "img/products/583133_0.jpg",
+    "img/products/583133_1.jpg",
+    "img/products/583133_2.jpg"
+   ]
+  }
+ ]
+}

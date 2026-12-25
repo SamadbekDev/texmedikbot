@@ -1,0 +1,166 @@
+{
+  "categories": {
+    "29488": { "uz": "Tibbiy asboblar", "ru": "Медицинские инструменты", "en": "Medical instruments" },
+    "29525": { "uz": "Tibbiy asbob-uskunalar", "ru": "Медицинское оборудование", "en": "Medical equipment" },
+    "30018": { "uz": "Boshqa tibbiy uskunalar", "ru": "Прочее медоборудование", "en": "Other equipment" },
+    "29519": { "uz": "Tibbiy mebel", "ru": "Медицинская мебель", "en": "Medical furniture" },
+    "29894": { "uz": "Laboratoriya sentrifugalari", "ru": "Лабораторные центрифуги", "en": "Laboratory centrifuges" }
+  },
+  "descriptions": {
+    "bix": {
+      "uz": "Bikslar — tibbiy material va asboblarni sterilizatsiya qilish uchun mo'ljallangan metall qutilar.",
+      "ru": "Биксы — металлические коробки, предназначенные для стерилизации материалов и инструментов медицинского назначения.",
+      "en": "Bix drums are metal containers for sterilizing medical materials and instruments."
+    },
+    "clamp": {
+      "uz": "Qisqichlar — qon tomirini qisib turish uchun mo'ljallangan jarrohlik asboblari.",
+      "ru": "Зажимами называют хирургические инструменты, предназначенные для пережатия кровеносного сосуда.",
+      "en": "Clamps are surgical instruments used to compress a blood vessel."
+    },
+    "surgical": {
+      "uz": "Jarrohlik asboblari jarrohlik amaliyotlari vaqtida foydalanish uchun mo'ljallangan. Ular muayyan amaliyotlarni bajarish uchun maxsus to'plamlarga birlashtiriladi. Vazifasiga ko'ra asboblar bujlovchi, qisuvchi, sanchuvchi, kengaytiruvchi va kesuvchi turlarga bo'linadi.",
+      "ru": "Хирургические инструменты предназначены для использования во время хирургических вмешательств. Инструменты сгруппированы в наборы для выполнения определённых операций. По назначению их разделяют на бужирующие, зажимные, колющие, расширяющие и режущие.",
+      "en": "Surgical instruments are intended for use during surgical procedures. They are grouped into sets for specific operations. By function they are divided into dilating (bougie), clamping, piercing, retracting and cutting instruments."
+    },
+    "gyn": {
+      "uz": "Akusherlik-ginekologiya asboblarining turlari juda ko'p. Tashxisning ishonchliligi va xavfsizligi hamda belgilangan davolashning aniqligi ularning xususiyatlariga bog'liq.",
+      "ru": "Существует огромное количество наименований акушерско-гинекологических инструментов. Их характеристики определяют надёжность и безопасность диагностики, точность назначенного лечения.",
+      "en": "There are a great many types of obstetric and gynecological instruments. Their characteristics determine how reliable and safe the diagnosis is and how accurate the prescribed treatment is."
+    },
+    "ent": {
+      "uz": "Otorinolaringologiya asboblari — LOR shifokori o'z amaliyotida qo'llaydigan profilaktika, davolash va diagnostika vositalari majmuasi.",
+      "ru": "Оториноларингологические инструменты — это комплекс профилактических, лечебных и диагностических приспособлений, которые применяет в своей практике врач-отоларинголог.",
+      "en": "ENT instruments are a range of preventive, therapeutic and diagnostic tools used by otolaryngologists in their practice."
+    },
+    "ecg": {
+      "uz": "EKG elektrodlari turlari:\n• Kattalar uchun qo'l-oyoq elektrodi — 4 dona\n• So'rg'ich elektrodlar — 6 dona\n• Ulash simlari to'plami (kabel)\n• Yopishqoq elektrodlar",
+      "ru": "Комплекты электродов для ЭКГ:\n• Электрод конечностный взрослый — 4 шт\n• Электроды-присоски — 6 шт\n• Комплект отведений (кабель)\n• Электроды-липучки",
+      "en": "ECG electrode sets:\n• Adult limb electrodes — 4 pcs\n• Suction electrodes — 6 pcs\n• Lead set (cable)\n• Adhesive electrodes"
+    },
+    "biotoilet": {
+      "uz": "Dala hovli va uy uchun biotualet (plastik unitaz), chelagi yechib olinadi.",
+      "ru": "Биотуалет для дачи и дома (пластиковый унитаз) со съёмным ведром.",
+      "en": "Portable toilet for a country house or home (plastic bowl) with a removable bucket."
+    },
+    "autoclave": {
+      "uz": "Sterillash muhiti sifatida bosim ostidagi bug'dan foydalanadigan, xavfsiz va tejamkor sterilizator. Konstruksiyasi to'liq zanglamaydigan po'latdan.",
+      "ru": "Стерилизатор, использующий пар под давлением в качестве стерилизационной среды, безопасный и экономичный. Конструкция полностью из нержавеющей стали.",
+      "en": "A safe and economical sterilizer that uses pressurized steam as the sterilizing medium. Made entirely of stainless steel."
+    },
+    "rejuvenation": {
+      "uz": "Yuz va tanani yoshartirish uchun ultratovushli yangi miolifting apparati.\nMassajyor yordam beradi:\n• yuz konturini tortish\n• ajinlardan xalos bo'lish\n• ikkinchi iyakni yo'qotish\n• sellyulitdan xalos bo'lish\nApparatni tananing lifting kerak bo'lgan istalgan qismida qo'llash mumkin. Massajyor ta'sirida modda almashinuvi tezlashadi, shu tufayli toksinlar teridan tezroq chiqib ketadi. Bularning barchasi teri osti to'qimalari va epidermisning sog'lomlashishiga ijobiy ta'sir qiladi.",
+      "ru": "Новый аппарат для миолифтинга с ультразвуком для омоложения лица и тела.\nМассажёр помогает:\n• подтянуть контуры лица\n• избавиться от морщин\n• расстаться со вторым подбородком\n• избавиться от целлюлита\nВы можете воздействовать прибором на любые части тела, которые нуждаются в лифтинге. Под воздействием массажёра ускоряется обмен веществ, благодаря чему быстрее выводятся токсины из кожных покровов. Всё это положительно влияет на оздоровление подкожных тканей и эпидермиса.",
+      "en": "A new ultrasonic myolifting device for face and body rejuvenation.\nThe massager helps to:\n• tighten facial contours\n• get rid of wrinkles\n• reduce a double chin\n• get rid of cellulite\nIt can be used on any part of the body that needs lifting. The massage speeds up metabolism, which helps toxins leave the skin faster. All of this has a positive effect on the subcutaneous tissue and epidermis."
+    },
+    "jingda": {
+      "uz": "Salomatlik va profilaktika masalalarida uy uchun zarur yordamchi apparat.",
+      "ru": "Необходимый домашний помощник в вопросах здоровья и профилактики.",
+      "en": "An essential home helper for health and prevention."
+    },
+    "ampliimpuls": {
+      "uz": "Past chastotali sinusoidal tebranishlar bilan modulyatsiyalangan o'zgaruvchan sinusoidal tok yordamida past chastotali elektroterapiya o'tkazish, shuningdek, turli shakl va davomiylikdagi modulyatsiyalangan tok impulslari bilan mushaklarni elektrostimulyatsiya qilish uchun mo'ljallangan. Statsionar, poliklinika va boshqa tibbiyot muassasalarida foydalaniladi.",
+      "ru": "Предназначен для проведения низкочастотной электротерапии переменным синусоидальным током, модулированным синусоидальными колебаниями низкой частоты, а также для электростимуляции мышц посылками модулированных импульсов тока различной формы и длительности. Аппарат предназначен для эксплуатации в условиях стационара, поликлиник и других медицинских учреждений.",
+      "en": "Designed for low-frequency electrotherapy with alternating sinusoidal current modulated by low-frequency sinusoidal oscillations, and for electrical muscle stimulation with modulated current pulses of various shapes and durations. Intended for use in hospitals, outpatient clinics and other medical facilities."
+    },
+    "uzt": {
+      "uz": "Apparat ultratovush tebranishlarini hosil qilish uchun mo'ljallangan. Tibbiyot muassasalarida (kasalxona, klinika va poliklinikalarda) kasalliklarni davolashda inson tanasining turli qismlariga ta'sir ko'rsatish uchun ishlatiladi. Umumiy fizioterapiyada periferik asab tizimi, tayanch-harakat apparati va boshqa kasalliklarni davolashda qo'llaniladi.",
+      "ru": "Аппарат предназначен для генерирования ультразвуковых колебаний в целях воздействия ими на различные участки тела человека при лечении заболеваний в условиях медицинских учреждений (больниц, клиник и поликлиник). Используется в общей физиотерапии для лечения заболеваний периферической нервной системы, опорно-двигательного аппарата и др.",
+      "en": "Generates ultrasonic vibrations that are applied to different areas of the body when treating diseases in medical facilities (hospitals and clinics). Used in general physiotherapy to treat disorders of the peripheral nervous system, the musculoskeletal system and others."
+    },
+    "darsona": {
+      "uz": "«Darsona» apparati shifokorlik va kosmetologiya amaliyotida hamda shaxsiy foydalanishda D'Arsonval toklari bilan mahalliy darsonvalizatsiya o'tkazish uchun mo'ljallangan. Ta'sir etuvchi omil — tanadan o'tadigan yuqori chastotali impulsli tok va bemor terisi bilan shisha elektrod orasida hosil bo'ladigan elektr razryadi.",
+      "ru": "Аппарат «Дарсона» предназначен для местной дарсонвализации токами Дарсонваля во врачебной и косметологической практике и при индивидуальном использовании. Действующим фактором является импульсный высокочастотный ток, проходящий через тело, и электрический разряд, возникающий между кожей пациента и стеклянным электродом.",
+      "en": "The Darsona device is designed for local darsonvalization with D'Arsonval currents in medical and cosmetology practice and for personal use. It works through a pulsed high-frequency current passing through the body and the electric discharge between the patient's skin and the glass electrode."
+    },
+    "potok": {
+      "uz": "Avtomatlashtirilgan «Potok» apparati poliklinika, kasalxona, sanatoriylarning fizioterapiya xonalarida va stomatologiya klinikalarida galvanizatsiya va elektroforez muolajalarini o'tkazish uchun mo'ljallangan.\nApparat quyidagilarni ta'minlaydi:\n• muolaja vaqtida bemor zanjiridagi tokning raqamli ko'rsatkichi\n• tok kuchining elektron barqarorligi\n• belgilangan vaqt tugagach, muolajani ovozli signal bilan avtomatik to'xtatish va tokni 5 soniyada ravon 0 gacha pasaytirish\n• elektrod bemor bilan kontaktini yo'qotganda ovozli signal\n• o'rnatilgan taymer",
+      "ru": "Автоматизированный аппарат «Поток» предназначен для проведения процедур гальванизации и электрофореза в физиотерапевтических кабинетах поликлиник, больниц, санаториев и в стоматологических клиниках.\nАппарат обеспечивает:\n• цифровую индикацию тока в цепи пациента во время процедуры\n• электронную стабилизацию силы тока\n• автоматическое прекращение процедуры по окончании установленного времени со звуковым сигналом и плавным снижением тока до 0 в течение 5 сек\n• звуковой сигнал при нарушении контакта электрода с пациентом\n• встроенный таймер",
+      "en": "The automated Potok device is designed for galvanization and electrophoresis procedures in the physiotherapy rooms of clinics, hospitals and sanatoriums, and in dental clinics.\nIt provides:\n• a digital display of the current in the patient circuit during the procedure\n• electronic current stabilization\n• automatic stop at the end of the set time, with a sound signal and a smooth drop of the current to 0 within 5 seconds\n• a sound signal if the electrode loses contact with the patient\n• a built-in timer"
+    },
+    "dryer": {
+      "uz": "Tibbiyotda va turli sanoat korxonalari laboratoriyalarida ishlash uchun zarur haroratni ish kamerasi ichida yuqori aniqlikda hosil qilish va ushlab turish uchun mo'ljallangan. Ish kamerasi zanglamaydigan po'latdan, hajmi 80 litr.",
+      "ru": "Предназначен для получения и поддержания внутри рабочей камеры с высокой точностью температуры, необходимой для проведения работ в медицине и в лабораториях различных промышленных предприятий. Рабочая камера выполнена из нержавеющей стали, объём камеры 80 литров.",
+      "en": "Designed to reach and hold, with high accuracy, the chamber temperature needed for work in medicine and in industrial laboratories. The chamber is made of stainless steel and holds 80 liters."
+    },
+    "thermostat": {
+      "uz": "Termostat institut, kasalxona, poliklinika va boshqa sog'liqni saqlash muassasalarining klinik-diagnostika va sanitariya-bakteriologiya xizmatlarida bakteriologik va serologik tadqiqotlar uchun zarur barqaror haroratni ish kamerasi ichida hosil qilish va ushlab turishga mo'ljallangan. Ish kamerasidagi harorat uzluksiz o'lchanadi va ekranda ko'rsatiladi.",
+      "ru": "Термостат предназначен для получения и поддержания внутри рабочей камеры стабильной температуры, необходимой для проведения бактериологических и серологических исследований в клинико-диагностических и санитарно-бактериологических службах институтов, больниц, поликлиник и других учреждений здравоохранения. Обеспечивает непрерывное измерение температуры в рабочей камере и её визуальную индикацию.",
+      "en": "The thermostat reaches and holds the stable chamber temperature needed for bacteriological and serological tests in the clinical diagnostic and sanitary bacteriology services of institutes, hospitals, clinics and other healthcare facilities. The chamber temperature is measured continuously and shown on the display."
+    },
+    "syringepump": {
+      "uz": "10 dan 60 ml gacha hajmdagi dori vositalarini vena ichiga yuborish uchun bir kanalli ko'p funksiyali shprits nasosi.",
+      "ru": "Многофункциональный шприцевой насос на один канал для внутривенного введения лекарственных средств объёмом от 10 до 60 мл.",
+      "en": "A multifunctional single-channel syringe pump for intravenous delivery of 10 to 60 ml of medication."
+    },
+    "mattress": {
+      "uz": "• Katakli tuzilishga ega\n• Kataklarga doimiy havo beradigan ovozsiz kompressor\n• Kataklar shaxmat tartibida almashinadi\n• Massaj effekti\n• Orqaga, xususan dumg'aza, bel va son sohasiga tushadigan yukni kamaytiradi\n• Bosimni butun yuza bo'ylab teng taqsimlaydi\n• Qon aylanishini yaxshilaydi\n• Yotoq yaralari paydo bo'lishining oldini oladi\n• Gipoallergen materialdan tayyorlangan\n• Yuvish va tozalash oson\n• Oddiy boshqaruv tizimi\n• Bosimni vaznga qarab sozlash mumkin\n• Maksimal yuk — 135 kg",
+      "ru": "• Имеет ячеистую структуру\n• Бесшумный компрессор постоянно подаёт воздух в ячейки\n• Чередование ячеек в шахматном порядке\n• Эффект массажа\n• Снижает нагрузку на спину, в частности в области крестца, поясницы и бёдер\n• Равномерно распределяет давление по всей поверхности\n• Улучшает кровообращение\n• Предотвращает появление пролежней\n• Выполнен из гипоаллергенного материала\n• Прост в мойке и очистке\n• Простая система управления\n• Позволяет регулировать давление в зависимости от веса\n• Максимальная нагрузка — 135 кг",
+      "en": "• Cellular structure\n• Silent compressor that constantly supplies air to the cells\n• Cells alternate in a checkerboard pattern\n• Massage effect\n• Relieves the back, especially around the sacrum, lower back and hips\n• Distributes pressure evenly over the whole surface\n• Improves blood circulation\n• Prevents bedsores\n• Made of hypoallergenic material\n• Easy to wash and clean\n• Simple controls\n• Pressure can be adjusted to body weight\n• Maximum load: 135 kg"
+    },
+    "headlight": {
+      "uz": "KD-203 AY peshona LOR yoritgichi. LOR shifokoriga bemorlarni ko'rikdan o'tkazishda qulay sharoit yaratadi.",
+      "ru": "Налобный ЛОР-осветитель KD-203 AY. Помогает создать комфортные условия для ЛОР-врача при осмотре пациентов.",
+      "en": "KD-203 AY ENT headlight. Helps create comfortable working conditions for the ENT doctor when examining patients."
+    },
+    "otoscope": {
+      "uz": "Eshitish a'zolari kasalliklarini aniqlash, shuningdek, eshitish apparatini tanlash uchun mo'ljallangan diagnostika uskunasi.",
+      "ru": "Диагностическое оборудование, предназначенное для выявления заболеваний органов слуха, а также для подбора слухового аппарата.",
+      "en": "Diagnostic equipment for detecting diseases of the ear and for fitting hearing aids."
+    },
+    "case": {
+      "uz": "O'lchami: uzunligi 19 sm, kengligi 42 sm, chuqurligi 16 sm.\nKeys shoshilinch tibbiy yordam ko'rsatishda ishlatiladigan dori vositalari to'plami, tibbiy asboblar va bog'lov materiallarini tashish uchun mo'ljallangan.",
+      "ru": "Размер: длина 19 см, ширина 42 см, глубина 16 см.\nКейс предназначен для транспортировки набора лекарственных средств, а также медицинских инструментов и перевязочного материала, используемых при оказании экстренной медицинской помощи.",
+      "en": "Size: length 19 cm, width 42 cm, depth 16 cm.\nThe case is designed for carrying the medicines, medical instruments and dressings used in emergency care."
+    }
+  },
+  "products": {
+    "575188": { "desc": "biotoilet", "name": { "uz": "Dala hovli va uy uchun plastik biotualet", "ru": "Биотуалет пластиковый для дачи и дома", "en": "Plastic portable toilet for home and country house" } },
+    "575251": { "desc": "autoclave", "name": { "uz": "Bug'li avtoklav 18 l", "ru": "Автоклав паровой 18 л", "en": "Steam autoclave 18 L" } },
+    "575869": { "desc": "rejuvenation", "name": { "uz": "Yoshartirish apparati 2 tasi 1 da", "ru": "Аппарат для омоложения 2 в 1", "en": "2-in-1 rejuvenation device" } },
+    "576646": { "desc": "jingda", "name": { "uz": "Ko'p funksiyali davolash apparati «JINGDA»", "ru": "Многофункциональный лечебный аппарат «ЦЗИН ДА» (JINGDA)", "en": "Multifunctional therapy device JINGDA" } },
+    "576654": { "desc": "ampliimpuls", "name": { "uz": "«Ampliimpuls-M» apparati", "ru": "Аппарат «Амплиимпульс-М»", "en": "Ampliimpuls-M electrotherapy device" } },
+    "576661": { "desc": "uzt", "name": { "uz": "Ultratovush terapiyasi apparati UZT-1.01 F-M", "ru": "Аппарат для ультразвуковой терапии УЗТ-1.01 Ф-М", "en": "Ultrasound therapy device UZT-1.01 F-M" } },
+    "576663": { "desc": "darsona", "name": { "uz": "Mahalliy darsonvalizatsiya apparati «DARSONA»", "ru": "Аппарат для местной дарсонвализации «ДАРСОНА»", "en": "Local darsonvalization device DARSONA" } },
+    "576665": { "desc": "potok", "name": { "uz": "Galvanizatsiya va dorili elektroforez apparati «POTOK»", "ru": "Аппарат для гальванизации и лекарственного электрофореза «ПОТОК»", "en": "Galvanization and drug electrophoresis device POTOK" } },
+    "578611": { "desc": "dryer", "name": { "uz": "Quritish shkafi ShS-80-01", "ru": "Шкаф сушильный ШС-80-01", "en": "Drying oven ShS-80-01" } },
+    "578613": { "desc": "thermostat", "name": { "uz": "Termostat TS 1/80 SPU", "ru": "Термостат ТС 1/80 СПУ", "en": "Thermostat TS 1/80 SPU" } },
+    "586890": { "desc": "syringepump", "name": { "uz": "Shprits nasosi KL-602", "ru": "Шприцевая помпа KL-602", "en": "Syringe pump KL-602" } },
+    "591364": { "desc": "mattress", "name": { "uz": "Yotoq yaralariga qarshi matras «ORTHOFORMA» / Rossiya", "ru": "Матрас противопролежневый «ORTHOFORMA» / Россия", "en": "Anti-bedsore mattress ORTHOFORMA / Russia" } },
+    "629010": { "desc": "ecg", "name": { "uz": "EKG uchun so'rg'ich elektrodlar", "ru": "Присоски для ЭКГ", "en": "ECG suction electrodes" } },
+    "629014": { "desc": "ecg", "name": { "uz": "EKG uchun elektrodlar", "ru": "Электроды для ЭКГ", "en": "ECG electrodes" } },
+    "629015": { "desc": "ecg", "name": { "uz": "Yopishqoq elektrodlar", "ru": "Электроды-липучки", "en": "Adhesive electrodes" } },
+    "629142": { "desc": "headlight", "name": { "uz": "Peshona LOR yoritgichi KD-203 AY", "ru": "Налобный ЛОР-осветитель KD-203 AY", "en": "ENT headlight KD-203 AY" } },
+    "574210": { "desc": "bix", "name": { "uz": "Dumaloq sterilizatsiya qutisi, biks KSK-3", "ru": "Коробка стерилизационная круглая, бикс КСК-3", "en": "Round sterilization drum KSK-3" } },
+    "574211": { "desc": "bix", "name": { "uz": "Dumaloq sterilizatsiya qutisi, biks KSK-6", "ru": "Коробка стерилизационная круглая, бикс КСК-6", "en": "Round sterilization drum KSK-6" } },
+    "574214": { "desc": "bix", "name": { "uz": "Dumaloq sterilizatsiya qutisi, biks KSK-9", "ru": "Коробка стерилизационная круглая, бикс КСК-9", "en": "Round sterilization drum KSK-9" } },
+    "574215": { "desc": "bix", "name": { "uz": "Dumaloq sterilizatsiya qutisi, biks KSK-12", "ru": "Коробка стерилизационная круглая, бикс КСК-12", "en": "Round sterilization drum KSK-12" } },
+    "574237": { "desc": "bix", "name": { "uz": "Dumaloq sterilizatsiya qutisi, biks KSK-9 / Belarus", "ru": "Коробка стерилизационная круглая, бикс КСК-9 / Беларусь", "en": "Round sterilization drum KSK-9 / Belarus" } },
+    "574294": { "desc": "clamp", "name": { "uz": "Qon to'xtatuvchi qisqich, egri, 210 mm (KOCHER) / Pokiston", "ru": "Зажим кровоостанавливающий изогнутый 210 мм (KOCHER) / Пакистан", "en": "Hemostatic forceps, curved, 210 mm (KOCHER) / Pakistan" } },
+    "574296": { "desc": "clamp", "name": { "uz": "Qon to'xtatuvchi qisqich, to'g'ri, 210 mm (KELLY) / Pokiston", "ru": "Зажим кровоостанавливающий прямой 210 мм (KELLY) / Пакистан", "en": "Hemostatic forceps, straight, 210 mm (KELLY) / Pakistan" } },
+    "575017": { "desc": "surgical", "name": { "uz": "Igna ushlagich 200 mm / Pokiston", "ru": "Иглодержатель 200 мм / Пакистан", "en": "Needle holder 200 mm / Pakistan" } },
+    "575022": { "desc": "surgical", "name": { "uz": "Kornsang, egri, 260 mm / Pokiston", "ru": "Корнцанг изогнутый 260 мм / Пакистан", "en": "Dressing forceps, curved, 260 mm / Pakistan" } },
+    "575028": { "desc": "surgical", "name": { "uz": "Buyraksimon lotok 200 ml / Pokiston", "ru": "Лоток почкообразный 200 мл / Пакистан", "en": "Kidney dish 200 ml / Pakistan" } },
+    "575036": { "desc": "surgical", "name": { "uz": "Asboblar uchun katta lotok / Pokiston", "ru": "Лоток для инструментов большой / Пакистан", "en": "Large instrument tray / Pakistan" } },
+    "575078": { "desc": "surgical", "name": { "uz": "Qaychi OOK, egri, 160 mm / Rossiya", "ru": "Ножницы ООК изогнутые 160 мм / Россия", "en": "Scissors OOK, curved, 160 mm / Russia" } },
+    "575080": { "desc": "surgical", "name": { "uz": "Qaychi OOK, egri, 110 mm / Pokiston", "ru": "Ножницы ООК изогнутые 110 мм / Пакистан", "en": "Scissors OOK, curved, 110 mm / Pakistan" } },
+    "575086": { "desc": "surgical", "name": { "uz": "Qaychi OOK, to'g'ri, 140 mm / Pokiston", "ru": "Ножницы ООК прямые 140 мм / Пакистан", "en": "Scissors OOK, straight, 140 mm / Pakistan" } },
+    "575088": { "desc": "surgical", "name": { "uz": "Qaychi OOK, to'g'ri, 140 mm / Pokiston", "ru": "Ножницы ООК прямые 140 мм / Пакистан", "en": "Scissors OOK, straight, 140 mm / Pakistan" } },
+    "575090": { "desc": "surgical", "name": { "uz": "Qaychi OTK, to'g'ri, 140 mm / Pokiston", "ru": "Ножницы ОТК прямые 140 мм / Пакистан", "en": "Scissors OTK, straight, 140 mm / Pakistan" } },
+    "575107": { "desc": "surgical", "name": { "uz": "Anatomik pinset 200 mm / Pokiston", "ru": "Пинцет анатомический 200 мм / Пакистан", "en": "Anatomical tweezers 200 mm / Pakistan" } },
+    "575131": { "desc": "surgical", "name": { "uz": "Jarrohlik pinseti 160 mm / Pokiston", "ru": "Пинцет хирургический 160 мм / Пакистан", "en": "Surgical tweezers 160 mm / Pakistan" } },
+    "575146": { "desc": "surgical", "name": { "uz": "Skalpel dastasi № 3 / Pokiston", "ru": "Ручка для скальпеля № 3 / Пакистан", "en": "Scalpel handle No. 3 / Pakistan" } },
+    "575147": { "desc": "surgical", "name": { "uz": "Skalpel dastasi № 4 / Pokiston", "ru": "Ручка для скальпеля № 4 / Пакистан", "en": "Scalpel handle No. 4 / Pakistan" } },
+    "575157": { "desc": "surgical", "name": { "uz": "Kremalyerali og'iz kengaytirgich / Pokiston", "ru": "Роторасширитель с кремальерой / Пакистан", "en": "Mouth gag with ratchet / Pakistan" } },
+    "578565": { "desc": "gyn", "name": { "uz": "Ginekologik ko'zgu, Kusko № 3 / Pokiston", "ru": "Зеркало гинекологическое по Куско № 3 / Пакистан", "en": "Cusco vaginal speculum No. 3 / Pakistan" } },
+    "578568": { "desc": "gyn", "name": { "uz": "Qoshiqsimon ko'zgu, Sims № 3 / Pokiston", "ru": "Зеркало ложкообразное по Симсу № 3 / Пакистан", "en": "Sims speculum No. 3 / Pakistan" } },
+    "578570": { "desc": "gyn", "name": { "uz": "Bachadon zondi / Pokiston", "ru": "Зонд маточный / Пакистан", "en": "Uterine sound / Pakistan" } },
+    "578576": { "desc": "gyn", "name": { "uz": "Tarnovsimon zond / Pokiston", "ru": "Зонд желобоватый / Пакистан", "en": "Grooved probe / Pakistan" } },
+    "578585": { "desc": "ent", "name": { "uz": "Burun ko'zgusi 25 mm / Pokiston", "ru": "Зеркало носовое 25 мм / Пакистан", "en": "Nasal speculum 25 mm / Pakistan" } },
+    "578591": { "desc": "ent", "name": { "uz": "Til uchun shpatel / Pokiston", "ru": "Шпатель для языка / Пакистан", "en": "Tongue depressor / Pakistan" } },
+    "578592": { "desc": "ent", "name": { "uz": "Til uchun shpatel, bir martalik / O'zbekiston", "ru": "Шпатель для языка одноразовый / Узбекистан", "en": "Disposable tongue depressor / Uzbekistan" } },
+    "578598": { "desc": "ent", "name": { "uz": "Tirsakli pinset / Pokiston", "ru": "Пинцет коленчатый / Пакистан", "en": "Angled (bayonet) tweezers / Pakistan" } },
+    "578603": { "desc": "ent", "name": { "uz": "Burun ko'zgusi, bir martalik / O'zbekiston", "ru": "Носовое зеркало одноразовое / Узбекистан", "en": "Disposable nasal speculum / Uzbekistan" } },
+    "581453": { "desc": "otoscope", "name": { "uz": "Otoskop", "ru": "Отоскоп", "en": "Otoscope" } },
+    "583133": { "desc": "case", "name": { "uz": "Tez yordam uchun tibbiy keys № 2", "ru": "Медицинский кейс для скорой помощи № 2", "en": "Emergency medical case No. 2" } }
+  }
+}

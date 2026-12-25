@@ -100,6 +100,8 @@ export default {
   favAdd: ["Sevimlilarga qo'shish", 'Добавить в избранное', 'Add to favorites'],
   favRemove: ["Sevimlilardan o'chirish", 'Убрать из избранного', 'Remove from favorites'],
   sampleImage: ['Rasm namunaviy', 'Изображение для примера', 'Sample image'],
+  themeDark: ["Tungi rejim", 'Тёмная тема', 'Dark mode'],
+  themeLight: ["Yorug' rejim", 'Светлая тема', 'Light mode'],
   inStock: ['Sotuvda mavjud', 'В наличии', 'In stock'],
   description: ['Tavsifi', 'Описание', 'Description'],
 
@@ -243,6 +245,12 @@ export default {
   gotOrder: ['Buyurtmani oldim', 'Заказ получен', 'I got my order'],
   notOnSale: ["Bu mahsulotlar hozir sotuvda yo'q", 'Этих товаров сейчас нет в продаже', 'These products are not available right now'],
   details: ['Batafsil', 'Подробнее', 'Details'],
+  receiptPdf: ['Chek (PDF)', 'Чек (PDF)', 'Receipt (PDF)'],
+  receiptSent: [
+    'Chek PDF fayl qilib bot chatiga yuborildi.',
+    'Чек отправлен PDF-файлом в чат с ботом.',
+    'The receipt was sent to your chat with the bot as a PDF.',
+  ],
   repeatOrder: ['Qayta buyurtma berish', 'Повторить заказ', 'Order again'],
   historyUnauth: [
     "Buyurtmalaringizni ko'rish uchun do'konni Telegram bot orqali oching.",

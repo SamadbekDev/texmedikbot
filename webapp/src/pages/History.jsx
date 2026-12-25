@@ -49,9 +49,10 @@ function Timeline({ order }) {
 }
 
 function Receipt({ order, highlight }) {
-  const { confirmOrder, repeatOrder, byId, go } = useShop();
+  const { confirmOrder, sendReceipt, repeatOrder, byId, go } = useShop();
   const toast = useToast();
   const [busy, setBusy] = useState(false);
+  const [sending, setSending] = useState(false);
   const [open, setOpen] = useState(isActive(order) || highlight);
   const ref = useRef(null);
   const status = STATUS_PILL[order.status] ? order.status : 'new';
@@ -76,6 +77,20 @@ function Receipt({ order, highlight }) {
       alertDialog(e.message);
     } finally {
       setBusy(false);
+    }
+  }
+
+  async function receipt() {
+    setSending(true);
+    try {
+      await sendReceipt(order.id);
+      haptic('success');
+      alertDialog(t('receiptSent'));
+    } catch (e) {
+      haptic('error');
+      alertDialog(e.message);
+    } finally {
+      setSending(false);
     }
   }
 
@@ -151,11 +166,16 @@ function Receipt({ order, highlight }) {
         </button>
       )}
 
-      {!isActive(order) && (
-        <button type="button" className="btn btn--soft btn--block receipt__repeat" onClick={repeat}>
-          <Icon name="repeat" /> {t('repeatOrder')}
+      <div className="receipt__actions">
+        <button type="button" className="btn btn--ghost" disabled={sending} onClick={receipt}>
+          {sending ? <span className="spinner spinner--accent" /> : <Icon name="bill" />} {t('receiptPdf')}
         </button>
-      )}
+        {!isActive(order) && (
+          <button type="button" className="btn btn--soft" onClick={repeat}>
+            <Icon name="repeat" /> {t('repeatOrder')}
+          </button>
+        )}
+      </div>
     </article>
   );
 }

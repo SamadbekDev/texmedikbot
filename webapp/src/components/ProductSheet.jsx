@@ -85,7 +85,7 @@ export default function ProductSheet() {
                 <div className="detail__price">
                   {fmt(p.price)} <small>{t('currency')}</small>
                 </div>
-                <div className="detail__stock">{t('inStock')}</div>
+                {p.inStock && <div className="detail__stock">{t('inStock')}</div>}
                 {p.description && (
                   <div className="detail__desc">
                     <h4>{t('description')}</h4>

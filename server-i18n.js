@@ -100,6 +100,19 @@ const TEXT = {
     'When you have your order, tap “✅ I got my order” 👇',
   ],
 
+  receiptCaption: [(id) => `🧾 Buyurtma №${id} cheki`, (id) => `🧾 Чек заказа №${id}`, (id) => `🧾 Receipt for order #${id}`],
+  receiptFile: ['Chek', 'Chek', 'Receipt'],
+  receiptNoChat: [
+    'Chekni yuborib bo\'lmadi: botga /start yozing va qayta urinib ko\'ring.',
+    'Не удалось отправить чек: напишите боту /start и попробуйте ещё раз.',
+    "Couldn't send the receipt: send /start to the bot and try again.",
+  ],
+  receiptFailed: [
+    "Chekni yuborib bo'lmadi. Birozdan keyin qayta urinib ko'ring.",
+    'Не удалось отправить чек. Попробуйте чуть позже.',
+    "Couldn't send the receipt. Please try again a little later.",
+  ],
+
   // Tugmalar
   'btn.accept': ['✅ Qabul qilish', '✅ Принять', '✅ Accept'],
   'btn.delivering': ["🚚 Yo'lda", '🚚 В пути', '🚚 On the way'],

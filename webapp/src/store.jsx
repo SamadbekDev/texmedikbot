@@ -221,6 +221,15 @@ export function ShopProvider({ children }) {
     setOrders((list) => list.map((o) => (o.id === id ? j.order : o)));
     return j.order;
   }, []);
+  // Chek PDF bo'lib bot chatiga keladi
+  const sendReceipt = useCallback(async (id) => {
+    const r = await fetch(API_BASE + '/api/orders/receipt', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ initData: tg?.initData || '', id, lang: getLang() }),
+    }).catch(() => null);
+    if (!r?.ok) throw new Error((await r?.json().catch(() => null))?.error || t('error'));
+  }, []);
   // Ochilganda va har 30 soniyada (ilova ko'rinib turganda) holatlarni yangilaymiz
   useEffect(() => {
     loadOrders();
@@ -321,9 +330,10 @@ export function ShopProvider({ children }) {
       activeOrders,
       loadOrders,
       confirmOrder,
+      sendReceipt,
       ...actions,
     }),
-    [state, isAdmin, loadCatalog, lang, products, byId, categories, cartItems, cartCount, cartTotal, orders, ordersStatus, activeOrders, loadOrders, confirmOrder, actions]
+    [state, isAdmin, loadCatalog, lang, products, byId, categories, cartItems, cartCount, cartTotal, orders, ordersStatus, activeOrders, loadOrders, confirmOrder, sendReceipt, actions]
   );
 
   return (

@@ -10,7 +10,7 @@ import { LANGS, LANG_NAMES, LOCALES, fromCode, isButton, isLang, t } from './ser
 import { openCatalog } from './catalog.js';
 import { PERIODS, computeStats } from './stats.js';
 import { createBrowserLogin } from './browser-login.js';
-import { productsPdf, statsPdf } from './pdf-report.js';
+import { productsPdf, receiptPdf, statsPdf } from './pdf-report.js';
 import { createDailyReport } from './daily-report.js';
 import { makeBackup } from './backup.js';
 
@@ -508,6 +508,23 @@ async function confirmReceived(o, byName) {
   }
 }
 
+// Buyurtma chekini PDF qilib mijozning bot chatiga yuborish (Mini App ichida fayl yuklab olish hamma telefonda ishlamaydi)
+const receiptBusy = new Set(); // bir foydalanuvchiga bir vaqtda bitta chek
+async function sendReceipt(o, userId, lang) {
+  if (receiptBusy.has(userId)) return;
+  receiptBusy.add(userId);
+  try {
+    const pdf = await receiptPdf({ shop: SHOP, order: o, lang, nameOf: (id, fallback) => productName(id, lang, fallback) });
+    await sendFile(userId, `${SHOP.name}-${t(lang, 'receiptFile')}-${o.id}.pdf`, pdf, t(lang, 'receiptCaption', o.id));
+  } catch (e) {
+    console.warn('⚠️ Chek:', e.message);
+    // 400/403 — foydalanuvchi botni ochmagan yoki bloklagan
+    throw Object.assign(new Error(t(lang, [400, 403].includes(e.code) ? 'receiptNoChat' : 'receiptFailed')), { status: 409 });
+  } finally {
+    receiptBusy.delete(userId);
+  }
+}
+
 // Mini app uchun buyurtma ma'lumoti (ichki maydonlarsiz)
 function publicOrder(o, lang) {
   const times = stepTimes(o);
@@ -993,6 +1010,16 @@ const server = http.createServer(async (req, res) => {
       if (!canConfirm(order)) return send(res, 400, { error: t(lang, 'notShippedOrClosed') });
       await confirmReceived(order, user.first_name);
       return send(res, 200, { ok: true, order: publicOrder(order, lang) });
+    }
+    if (url.pathname === '/api/orders/receipt' && req.method === 'POST') {
+      const body = await readBody(req);
+      const user = verifyInitData(body.initData);
+      if (!user) return send(res, 401, { error: 'unauthorized' });
+      lang = isLang(body.lang) ? body.lang : langOf(user.id, user);
+      const order = db.orders.find((o) => o.id === Number(body.id) && o.user && o.user.id === user.id);
+      if (!order) return send(res, 404, { error: t(lang, 'notFound') });
+      await sendReceipt(order, user.id, lang);
+      return send(res, 200, { ok: true });
     }
     if (url.pathname === '/api/geocode' && req.method === 'GET') {
       const lat = Number(url.searchParams.get('lat'));

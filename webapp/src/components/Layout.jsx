@@ -1,5 +1,6 @@
 import Icon from './Icon.jsx';
 import LangMenu from './LangMenu.jsx';
+import ThemeToggle from './ThemeToggle.jsx';
 import { useShop } from '../store.jsx';
 import { haptic, insideTelegram } from '../lib/telegram.js';
 import { logoutAdmin } from '../lib/profile.js';
@@ -34,6 +35,7 @@ export function TopBar() {
           </button>
         )}
         <h1 className="topbar__title">{isPage && t('title.' + view)}</h1>
+        <ThemeToggle />
         <LangMenu />
         {view === 'admin' && isAdmin && !insideTelegram() && (
           <button type="button" className="topbar__logout" aria-label={t('signOut')} onClick={() => logoutAdmin().then(() => setIsAdmin(false))}>
@@ -84,7 +86,9 @@ export function TabBar() {
               go(tab.id);
             }}
           >
-            <Icon name={tab.icon} />
+            <span className="tab__icon">
+              <Icon name={tab.icon} />
+            </span>
             <span>{tab.label}</span>
             <Badge n={tab.badge} />
           </button>

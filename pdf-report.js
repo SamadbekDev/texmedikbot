@@ -51,6 +51,25 @@ const TEXT = {
   noCategory: ['Kategoriyasiz', 'Без категории', 'No category'],
   nProducts: [(n) => `${n} ta mahsulot`, (n) => `Товаров: ${n}`, (n) => `Products: ${n}`],
   currency: ["so'm", 'сум', 'UZS'],
+  receipt: [(id) => `Buyurtma cheki №${id}`, (id) => `Чек заказа №${id}`, (id) => `Order receipt #${id}`],
+  price: ['Narxi', 'Цена', 'Price'],
+  qty: ['Soni', 'Кол-во', 'Qty'],
+  total: ['Umumiy summa', 'Итого', 'Total'],
+  payment: ["To'lov turi", 'Способ оплаты', 'Payment'],
+  card: ['Karta', 'Карта', 'Card'],
+  cash: ['Naqd', 'Наличные', 'Cash'],
+  address: ['Manzil', 'Адрес', 'Address'],
+  entrance: [(v) => `podyezd ${v}`, (v) => `подъезд ${v}`, (v) => `entrance ${v}`],
+  floor: [(v) => `${v}-qavat`, (v) => `этаж ${v}`, (v) => `floor ${v}`],
+  apt: [(v) => `kv./ofis ${v}`, (v) => `кв./офис ${v}`, (v) => `apt/office ${v}`],
+  recipient: ['Qabul qiluvchi', 'Получатель', 'Recipient'],
+  phone: ['Telefon', 'Телефон', 'Phone'],
+  seller: ["Do'kon", 'Магазин', 'Store'],
+  delivery: [
+    'Yetkazib berish narxi summaga kirmagan, u operator bilan kelishiladi.',
+    'Доставка в сумму не входит, её стоимость согласуется с оператором.',
+    'Delivery is not included in the total; the operator will confirm its cost.',
+  ],
   'st.new': ['Kutilmoqda', 'Ожидает', 'Pending'],
   'st.accepted': ["Yig'ilmoqda", 'Собирается', 'Being packed'],
   'st.delivering': ['Yetkazilmoqda', 'В пути', 'On the way'],
@@ -187,6 +206,49 @@ export async function statsPdf({ shop, orders, lang, costOf, nameOf, now = Date.
     );
   } else note(t('none'));
   return { pdf: await finish(), today: by.today };
+}
+
+/** Mijozga bitta buyurtma cheki. DIQQAT: tan narx (cost) bu yerga chiqmasligi kerak. */
+export async function receiptPdf({ shop, order: o, lang, nameOf }) {
+  const t = translate(lang);
+  const { doc, W, clean, room, rule, note, table, finish } = start(`${shop.name} — ${t('receipt', o.id)}`, `${t('date')}: ${day(o.createdAt)} ${time(o.createdAt)}`);
+  const money = (n) => `${num(n)} ${t('currency')}`;
+
+  table(
+    [{ label: '№', w: 0.5 }, { label: t('name'), w: 5 }, { label: t('price'), w: 1.7, right: true }, { label: t('qty'), w: 0.9, right: true }, { label: t('sum'), w: 1.8, right: true }],
+    o.items.map((x, i) => [String(i + 1), nameOf(x.id, x.name), num(x.price), num(x.qty), { text: num(x.sum), bold: true }])
+  );
+
+  room(50);
+  const y = doc.y;
+  doc.rect(M, y, W, 34).fill(SOFT);
+  doc.font('b').fontSize(11).fillColor(INK).text(clean(t('total')), M + 10, y + 11, { width: W / 2 });
+  doc.font('b').fontSize(15).fillColor(ACCENT).text(clean(money(o.total)), M + W / 2, y + 8, { width: W / 2 - 10, align: 'right' });
+  doc.y = y + 42;
+  note(t('delivery'));
+
+  const d = o.delivery || {};
+  const rows = [
+    [t('status'), t(`st.${o.status}`), o.status === 'canceled' ? LOSS : ACCENT],
+    [t('payment'), t(o.payment === 'card' ? 'card' : 'cash')],
+    [t('recipient'), o.name],
+    [t('phone'), o.phone],
+    [t('address'), [d.address, d.entrance && t('entrance', d.entrance), d.floor && t('floor', d.floor), d.apt && t('apt', d.apt)].filter(Boolean).join(', ')],
+    [t('seller'), [shop.name, shop.address[lang] || shop.address.uz, shop.phones.join(', ')].join('\n')],
+  ];
+  const labelW = 120;
+  for (const [label, raw, color = INK] of rows) {
+    const value = clean(raw);
+    if (!value) continue;
+    const h = doc.font('r').fontSize(10).heightOfString(value, { width: W - labelW - 10 }) + 12;
+    room(h);
+    const top = doc.y;
+    doc.font('r').fontSize(10).fillColor(MUTED).text(clean(label), M + 5, top + 6, { width: labelW - 10 });
+    doc.font(color === INK ? 'r' : 'b').fillColor(color).text(value, M + labelW, top + 6, { width: W - labelW - 5 });
+    rule(top + h);
+    doc.y = top + h;
+  }
+  return finish();
 }
 
 /** Mahsulotlar: rasmlari, uch tildagi nomi va tavsifi, tan va sotiladigan narxi */

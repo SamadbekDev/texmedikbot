@@ -11,8 +11,8 @@
 .login .input { font-size: 22px; letter-spacing: 6px; text-align: center; }
 .admin__hint { margin: 8px 2px; font-size: 12.5px; color: var(--muted); }
 
-.seg { display: grid; grid-template-columns: repeat(4, auto); gap: 4px; padding: 4px; margin: 4px 0 14px; border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
-.seg button { display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; padding: 6px 2px; border-radius: 10px; color: var(--muted); font-size: 12px; font-weight: 600; }
+.seg { display: grid; grid-template-columns: repeat(4, auto); gap: 4px; padding: 4px; margin: 4px 0 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.seg button { display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; padding: 6px 2px; border-radius: 12px; color: var(--muted); font-size: 12px; font-weight: 600; }
 @media (max-width: 359px) { .seg button { font-size: 11px; } }
 .seg svg { width: 20px; height: 20px; }
 .seg button.is-active { background: var(--accent-soft); color: var(--accent); }
@@ -23,7 +23,7 @@
 .profit strong { font-size: 30px; line-height: 1.2; letter-spacing: -.6px; }
 .profit span { color: var(--muted); font-size: 13px; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
-.tile { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+.tile { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
 .tile strong { font-size: 17px; letter-spacing: -.3px; }
 .warn { display: flex; gap: 10px; padding: 12px 14px; margin-bottom: 12px; border-radius: 14px; background: rgba(245, 166, 35, .15); font-size: 13.5px; }
 .warn svg { color: #c97c00; }
@@ -70,10 +70,10 @@
 
 /* Mahsulotlar */
 .admin__search { margin: 12px 0; }
-.arow { display: grid; grid-template-columns: 60px 1fr 20px; gap: 12px; align-items: center; width: 100%; padding: 10px 12px 10px 10px; text-align: left; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
+.arow { display: grid; grid-template-columns: 60px 1fr 20px; gap: 12px; align-items: center; width: 100%; padding: 10px 12px 10px 10px; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
 .arow > svg { width: 18px; height: 18px; color: var(--muted); }
-.arow__img { width: 60px; height: 60px; border-radius: 10px; overflow: hidden; background: var(--img-bg); }
-.arow__img img { width: 100%; height: 100%; object-fit: contain; padding: 3px; }
+.arow__img { width: 60px; height: 60px; border-radius: 10px; overflow: hidden; background: var(--img-bg); isolation: isolate; }
+.arow__img img { width: 100%; height: 100%; object-fit: contain; padding: 3px; mix-blend-mode: multiply; }
 .arow__info { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 .arow__name { font-size: 14px; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; }
 .arow__prices { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 12.5px; color: var(--muted); }
@@ -83,7 +83,7 @@
 .arow.is-hidden .arow__img { opacity: .45; }
 
 /* Kategoriyalar */
-.crow { display: flex; align-items: center; gap: 2px; padding: 8px 6px 8px 14px; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
+.crow { display: flex; align-items: center; gap: 2px; padding: 8px 6px 8px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
 .crow__name { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .crow__name strong { font-size: 14.5px; font-weight: 600; overflow-wrap: anywhere; }
 .crow__name small { color: var(--muted); font-size: 12.5px; }
@@ -110,7 +110,7 @@ select.input { background-image: linear-gradient(45deg, transparent 50%, var(--m
 .photo.is-main { border: 2px solid var(--accent); }
 .photo > button:first-child { width: 100%; height: 100%; }
 .photo img { width: 100%; height: 100%; object-fit: contain; padding: 4px; border-radius: 12px; }
-.photo__del { position: absolute; top: -7px; right: -7px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--danger); color: #fff; border: 2px solid var(--surface); }
+.photo__del { position: absolute; top: -7px; right: -7px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--danger-fill); color: #fff; border: 2px solid var(--surface); }
 .photo__del svg { width: 14px; height: 14px; stroke-width: 2.6; }
 .photo--add { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 4px; border-style: dashed; background: var(--surface-2); color: var(--accent); font-size: 12px; font-weight: 600; text-align: center; cursor: pointer; }
 .photo--add input { position: absolute; width: 1px; height: 1px; opacity: 0; }
@@ -124,7 +124,7 @@ select.input { background-image: linear-gradient(45deg, transparent 50%, var(--m
 .switch input { position: absolute; opacity: 0; }
 .switch i { width: 48px; height: 28px; border-radius: 14px; background: var(--line); flex-shrink: 0; transition: background .15s; }
 .switch i::after { content: ""; display: block; width: 22px; height: 22px; margin: 3px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); transition: transform .15s; }
-.switch input:checked + i { background: var(--accent); }
+.switch input:checked + i { background: var(--accent-fill); }
 .switch input:checked + i::after { transform: translateX(20px); }
 .switch input:focus-visible + i { outline: 2px solid var(--accent); outline-offset: 2px; }
 .admin__delete { background: var(--danger-soft); color: var(--danger); height: 46px; }
@@ -171,5 +171,5 @@ select.input { background-image: linear-gradient(45deg, transparent 50%, var(--m
 .photo--add.is-wide { grid-column: 1 / -1; aspect-ratio: auto; min-height: 140px; font-size: 15px; }
 .photo--add.is-wide svg { width: 34px; height: 34px; }
 .photo--add small { font-size: 12.5px; font-weight: 400; color: var(--muted); }
-.photo__main { position: absolute; left: 6px; bottom: 6px; padding: 2px 8px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 600; pointer-events: none; }
+.photo__main { position: absolute; left: 6px; bottom: 6px; padding: 2px 8px; border-radius: 999px; background: var(--accent-fill); color: #fff; font-size: 11px; font-weight: 600; pointer-events: none; }
 .card-block.is-drop { outline: 2px dashed var(--accent); outline-offset: -2px; background: var(--accent-soft); }

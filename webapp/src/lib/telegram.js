@@ -1,4 +1,6 @@
 // Telegram WebApp bilan ishlash uchun yordamchilar
+import { storage } from './storage.js';
+
 export const tg = typeof window !== 'undefined' ? window.Telegram?.WebApp : undefined;
 
 export const supports = (v) => !!(tg && tg.isVersionAtLeast && tg.isVersionAtLeast(v));
@@ -27,8 +29,24 @@ export function alertDialog(msg) {
 
 const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
+// Telegram skripti oddiy brauzerda ham yuklanadi, lekin u yerda platform = 'unknown' va mavzu doim 'light'
+const inTelegramApp = !!tg && tg.platform !== 'unknown';
+const systemDark = typeof window !== 'undefined' ? window.matchMedia?.('(prefers-color-scheme: dark)') : undefined;
+
+// Brauzerda foydalanuvchi mavzuni o'zi tanlay oladi; Telegramda mavzuni Telegram belgilaydi
+export const canPickTheme = !inTelegramApp;
+export const currentTheme = () => document.documentElement.dataset.theme;
+export function setTheme(theme) {
+  storage.set('theme', theme);
+  applyTheme();
+}
+
 function applyTheme() {
-  document.documentElement.dataset.theme = tg?.colorScheme === 'dark' ? 'dark' : 'light';
+  const picked = canPickTheme && storage.get('theme', null); // tanlanmagan bo'lsa — qurilma mavzusi
+  const dark = inTelegramApp ? tg.colorScheme === 'dark' : picked ? picked === 'dark' : !!systemDark?.matches;
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  window.dispatchEvent(new Event('themechange'));
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', cssVar('--bg'));
   if (!tg) return;
   try {
     if (supports('6.1')) {
@@ -41,6 +59,7 @@ function applyTheme() {
 
 export function initTelegram() {
   applyTheme();
+  if (!inTelegramApp) systemDark?.addEventListener?.('change', applyTheme); // brauzerda tizim mavzusiga ergashadi
   if (!tg) return;
   try {
     tg.ready();

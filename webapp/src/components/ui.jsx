@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Icon from './Icon.jsx';
 import { useShop } from '../store.jsx';
 import { haptic } from '../lib/telegram.js';
@@ -49,6 +49,59 @@ export function Stepper({ id, qty, size = '' }) {
           setQty(id, qty + 1);
         }}
       >
+        <Icon name="plus" />
+      </button>
+    </div>
+  );
+}
+
+const QTY_OPEN_MS = 5000;
+
+/**
+ * Kartochkada «Savatga» tugmasi o'rnida turadigan son. Qo'shilganda «− son +» bo'lib ochiladi,
+ * 5 soniya tegilmasa faqat son qoladi va keyingi o'zgarishgacha (yoki son bosilguncha) yopiq turadi.
+ */
+export function QtyPill({ id, startOpen = false }) {
+  const { cart, setQty } = useShop();
+  const qty = cart[id] || 0;
+  const [open, setOpen] = useState(startOpen);
+  const prev = useRef(qty);
+
+  useEffect(() => {
+    if (prev.current === qty) return;
+    prev.current = qty;
+    setOpen(qty > 0);
+  }, [qty]);
+  useEffect(() => {
+    if (!open) return;
+    const timer = setTimeout(() => setOpen(false), QTY_OPEN_MS);
+    return () => clearTimeout(timer); // har o'zgarishda 5 soniya qaytadan boshlanadi
+  }, [open, qty]);
+
+  if (!qty) return null;
+  const change = (next) => {
+    haptic('light');
+    setQty(id, next);
+  };
+  return (
+    <div className={`qty ${open ? 'is-open' : ''}`}>
+      <button type="button" className="qty__btn" aria-label={t('decrease')} inert={!open} onClick={() => change(qty - 1)}>
+        <Icon name="minus" />
+      </button>
+      <button
+        type="button"
+        className="qty__num"
+        aria-expanded={open}
+        aria-label={`${t('tab.cart')}: ${qty}`}
+        onClick={() => {
+          if (open) return;
+          haptic('light');
+          setOpen(true);
+        }}
+      >
+        {qty}
+      </button>
+      <button type="button" className="qty__btn" aria-label={t('increase')} inert={!open} onClick={() => change(qty + 1)}>
         <Icon name="plus" />
       </button>
     </div>

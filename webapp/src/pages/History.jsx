@@ -167,9 +167,16 @@ function Receipt({ order, highlight }) {
       )}
 
       <div className="receipt__actions">
-        <button type="button" className="btn btn--ghost" disabled={sending} onClick={receipt}>
-          {sending ? <span className="spinner spinner--accent" /> : <Icon name="bill" />} {t('receiptPdf')}
-        </button>
+        {/* Chek bot chatiga keladi — brauzerdagi buyurtma avval Telegramga ulanishi kerak */}
+        {order.botUrl ? (
+          <a className="btn btn--ghost" href={order.botUrl} target="_blank" rel="noopener noreferrer">
+            <Icon name="telegram" /> {t('trackInTelegram')}
+          </a>
+        ) : (
+          <button type="button" className="btn btn--ghost" disabled={sending} onClick={receipt}>
+            {sending ? <span className="spinner spinner--accent" /> : <Icon name="bill" />} {t('receiptPdf')}
+          </button>
+        )}
         {!isActive(order) && (
           <button type="button" className="btn btn--soft" onClick={repeat}>
             <Icon name="repeat" /> {t('repeatOrder')}

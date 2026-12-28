@@ -16,6 +16,11 @@ const pageParam = ['history', 'admin'].includes(urlParams.get('page')) ? urlPara
 const restoreAdmin = !pageParam && storage.get('adminOpen', false);
 const startView = pageParam || (restoreAdmin ? 'admin' : 'home');
 export const focusOrderId = Number(urlParams.get('order')) || null;
+// Brauzerda berilgan buyurtmalarning maxfiy kalitlari: Telegram imzosi yo'q joyda buyurtma egasini shular bildiradi
+const webLinks = () => storage.get('orderLinks', []);
+const identity = () => (tg?.initData ? { initData: tg.initData } : { links: webLinks() });
+const known = () => !!tg?.initData || webLinks().length > 0;
+
 const initialCheckout = {
   address: '',
   entrance: '',
@@ -41,6 +46,7 @@ const initialState = {
   detailId: null,
   sheet: null, // sort | lang | phones | call — ochiq turgan tanlov oynasi
   lastOrderId: null,
+  lastBotUrl: null, // brauzerdagi buyurtmani Telegramga ulash havolasi
   editProduct: null, // admin tahrirlayotgan mahsulot (null — yangi)
 };
 
@@ -89,6 +95,7 @@ function reducer(state, a) {
         ...state,
         cart: {},
         lastOrderId: a.orderId,
+        lastBotUrl: a.botUrl || null,
         checkout: { ...state.checkout, comment: '' },
         view: 'success',
         detailId: null,
@@ -192,14 +199,14 @@ export function ShopProvider({ children }) {
 
   // ---------- Buyurtmalar tarixi ----------
   const [orders, setOrders] = useState([]);
-  const [ordersStatus, setOrdersStatus] = useState(tg?.initData ? 'loading' : 'unauth'); // loading | ready | error | unauth
+  const [ordersStatus, setOrdersStatus] = useState(known() ? 'loading' : 'unauth'); // loading | ready | error | unauth
   const loadOrders = useCallback(async () => {
-    if (!tg?.initData) return setOrdersStatus('unauth');
+    if (!known()) return setOrdersStatus('unauth');
     try {
       const r = await fetch(API_BASE + '/api/orders', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ initData: tg.initData }),
+        body: JSON.stringify({ ...identity(), lang: getLang() }),
       });
       if (r.status === 401) return setOrdersStatus('unauth');
       if (!r.ok) throw new Error();
@@ -214,7 +221,7 @@ export function ShopProvider({ children }) {
     const r = await fetch(API_BASE + '/api/orders/confirm', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ initData: tg?.initData || '', id, lang: getLang() }),
+      body: JSON.stringify({ ...identity(), id, lang: getLang() }),
     });
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(j.error || t('error'));
@@ -226,7 +233,7 @@ export function ShopProvider({ children }) {
     const r = await fetch(API_BASE + '/api/orders/receipt', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ initData: tg?.initData || '', id, lang: getLang() }),
+      body: JSON.stringify({ ...identity(), id, lang: getLang() }),
     }).catch(() => null);
     if (!r?.ok) throw new Error((await r?.json().catch(() => null))?.error || t('error'));
   }, []);
@@ -296,8 +303,9 @@ export function ShopProvider({ children }) {
         setLang(next);
         saveLang(next);
       },
-      ordered: (orderId) => {
-        dispatch({ type: 'ordered', orderId });
+      ordered: ({ orderId, link, botUrl } = {}) => {
+        if (link) storage.set('orderLinks', [...webLinks(), link].slice(-50));
+        dispatch({ type: 'ordered', orderId, botUrl });
         window.scrollTo(0, 0);
       },
     }),

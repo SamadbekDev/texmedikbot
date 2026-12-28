@@ -240,6 +240,12 @@ export default {
     'Our operator will contact you soon. The bot will message you when the status changes.',
   ],
   orderNo: [(id) => `Buyurtma №${id}`, (id) => `Заказ №${id}`, (id) => `Order #${id}`],
+  thanksWebText: [
+    "Operatorimiz buyurtmani tasdiqlash uchun sizga qo'ng'iroq qiladi. Holat xabarlari va chekni Telegram'da olishingiz mumkin.",
+    'Оператор позвонит вам, чтобы подтвердить заказ. Уведомления о статусе и чек можно получать в Telegram.',
+    'Our operator will call you to confirm the order. You can get status updates and the receipt in Telegram.',
+  ],
+  trackInTelegram: ["Telegram'da kuzatish", 'Следить в Telegram', 'Track in Telegram'],
   trackOrder: ['Buyurtma holatini kuzatish', 'Следить за заказом', 'Track your order'],
   continueShopping: ['Xaridni davom ettirish', 'Продолжить покупки', 'Continue shopping'],
 
@@ -279,9 +285,9 @@ export default {
   ],
   repeatOrder: ['Qayta buyurtma berish', 'Повторить заказ', 'Order again'],
   historyUnauth: [
-    "Buyurtmalaringizni ko'rish uchun do'konni Telegram bot orqali oching.",
-    'Чтобы увидеть свои заказы, откройте магазин через Telegram-бота.',
-    'Open the store from the Telegram bot to see your orders.',
+    "Shu brauzerda bergan buyurtmalaringiz shu yerda ko'rinadi. Telegram'dagi buyurtmalar uchun do'konni bot orqali oching.",
+    'Здесь появятся заказы, сделанные в этом браузере. Чтобы увидеть заказы из Telegram, откройте магазин через бота.',
+    'Orders placed in this browser appear here. To see your Telegram orders, open the store from the bot.',
   ],
   noOrders: ["Hali buyurtmalar yo'q", 'Заказов пока нет', 'No orders yet'],
   noOrdersText: [

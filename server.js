@@ -413,6 +413,7 @@ function orderText(o, forAdmin, lang) {
   return [
     forAdmin ? `🛒 <b>${L('newOrder', o.id)}</b>` : `🧾 <b>${L('order', o.id)}</b>`,
     forAdmin ? `${L('status')}: ${L(`admin.${o.status}`)}` : null,
+    forAdmin && o.web && !u ? L('admin.web') : null,
     '',
     lines,
     '',
@@ -423,7 +424,7 @@ function orderText(o, forAdmin, lang) {
     d.comment ? `💬 <b>${L('comment')}:</b> ${h(d.comment)}` : null,
     `👤 <b>${L('recipient')}:</b> ${h(o.name || '—')}`,
     `📞 <b>${L('phone')}:</b> ${h(o.phone)}`,
-    forAdmin ? `🙋 <b>${L('customer')}:</b> ${who}` : null,
+    forAdmin && (u || !o.web) ? `🙋 <b>${L('customer')}:</b> ${who}` : null,
     forAdmin && u ? `🌐 <b>${L('customerLang')}:</b> ${LANG_NAMES[orderLang(o)]}` : null,
     forAdmin ? `🕒 ${tashkentTime(o.createdAt, lang)}` : null,
   ].filter((x) => x != null).join('\n').replace(/\n{3,}/g, '\n\n').trim();
@@ -545,7 +546,64 @@ function publicOrder(o, lang) {
     name: o.name,
     phone: o.phone,
     problemAt: o.problemAt || null,
+    botUrl: botLink(o),
   };
+}
+
+// ---------- Brauzerdan berilgan buyurtmalar ----------
+// Mijozning kimligi noma'lum, shuning uchun buyurtma maxfiy kalit (o.link) bilan beriladi: u faqat mijozning
+// brauzerida turadi, holatni ko'rsatadi va bot havolasi orqali buyurtmani Telegram hisobiga ulaydi.
+let botName = ''; // setupBot() da aniqlanadi
+const botLink = (o) => (o.link && !o.user && botName ? `https://t.me/${botName}?start=o_${o.link}` : null);
+
+const WEB_WINDOW = 10 * 60000;
+let webOrders = []; // { ip, phone, at }
+/** Soxta buyurtmalar adminlarni ko'mib tashlamasin */
+function checkWebOrder(order, ip, lang) {
+  const phone = order.phone.replace(/\D/g, '');
+  if (phone.startsWith('998') && phone.length !== 12) throw Object.assign(new Error(t(lang, 'phoneInvalid')), { status: 400 });
+  const now = Date.now();
+  webOrders = webOrders.filter((x) => now - x.at < WEB_WINDOW);
+  const count = (key, value) => webOrders.filter((x) => x[key] === value).length;
+  if (webOrders.length >= 30 || count('ip', ip) >= 5 || count('phone', phone) >= 3) {
+    throw Object.assign(new Error(t(lang, 'orderLimit')), { status: 429 });
+  }
+  webOrders.push({ ip, phone, at: now });
+}
+
+/** So'rov egasining buyurtmalari: Telegramda — hisobi bo'yicha, brauzerda — maxfiy kalitlar bo'yicha. null — kimligi noma'lum */
+function ownOrders(body, user) {
+  if (user) return db.orders.filter((o) => o.user && o.user.id === user.id);
+  const keys = new Set((Array.isArray(body.links) ? body.links.slice(0, 50) : []).filter((x) => typeof x === 'string' && x));
+  return keys.size ? db.orders.filter((o) => o.link && keys.has(o.link)) : null;
+}
+
+/** «Telegram'da kuzatish» havolasi: buyurtmani Telegram hisobiga ulaydi */
+async function linkOrder(m, key, lang) {
+  const o = db.orders.find((x) => x.link && x.link === key);
+  if (!o || (o.user && o.user.id !== m.from.id)) {
+    await tg('sendMessage', { chat_id: m.chat.id, text: t(lang, 'notFound'), reply_markup: mainKeyboard(lang) });
+    return;
+  }
+  if (!o.user) {
+    const { id, first_name, last_name, username } = m.from;
+    o.user = { id, first_name, last_name, username };
+    // botda hali til tanlamagan bo'lsa — saytda ishlatgan tili
+    db.users[id] = { ...(db.users[id] || {}), lang: savedLang(id) || o.lang, lastPhone: o.phone };
+    await persist();
+    console.log(`🔗 Buyurtma №${o.id} Telegram'ga ulandi`);
+    await refreshAdminCards(o);
+  }
+  const l = orderLang(o);
+  await tg('sendMessage', { chat_id: m.chat.id, text: t(l, 'orderLinked', o.id), parse_mode: 'HTML', reply_markup: mainKeyboard(l) });
+  const sent = await tg('sendMessage', {
+    chat_id: m.chat.id,
+    text: `${orderText(o, false, l)}\n\n${timelineText(o, l)}`,
+    parse_mode: 'HTML',
+    reply_markup: customerKeyboard(o),
+  });
+  if (sent) o.customerMsg = sent.message_id;
+  await persist();
 }
 
 // Barcha admin chatlaridagi buyurtma kartasini yangilash
@@ -564,8 +622,13 @@ async function refreshAdminCards(o) {
   }
 }
 
-async function placeOrder(user, input, lang) {
+async function placeOrder(user, input, lang, webIp) {
   const order = buildOrder(user, input, lang);
+  if (webIp) {
+    checkWebOrder(order, webIp, lang);
+    order.web = true;
+    order.link = crypto.randomBytes(16).toString('base64url');
+  }
   db.orders.push(order);
   if (user) {
     db.users[user.id] = { ...(db.users[user.id] || {}), first_name: user.first_name, username: user.username, lastPhone: order.phone };
@@ -682,6 +745,11 @@ async function onMessage(m) {
     return;
   }
 
+  const link = m.chat.type === 'private' && text.match(/^\/start o_([\w-]{22})$/);
+  if (link) {
+    await linkOrder(m, link[1], lang);
+    return;
+  }
   if (text.startsWith('/start') || text === '/shop') {
     // Birinchi marta — avval til tanlanadi, salomlashish undan keyin
     if (savedLang(chat)) await greet(chat, m.from, lang);
@@ -840,6 +908,7 @@ async function setupBot() {
     return false;
   }
   const me = await tg('getMe');
+  botName = me.username;
   console.log(`🤖 Bot: @${me.username}`);
   await tg('deleteWebhook', { drop_pending_updates: false });
   // Buyruqlar tavsifi: umumiy (o'zbekcha) + Telegram tili ruscha/inglizcha bo'lganlar uchun
@@ -978,9 +1047,11 @@ const server = http.createServer(async (req, res) => {
       const body = await readBody(req);
       const user = verifyInitData(body.initData);
       lang = isLang(body.order?.lang) ? body.order.lang : langOf(user?.id, user);
-      if (BOT_TOKEN && !user) return send(res, 401, { error: t(lang, 'openInTelegram') });
-      const order = await placeOrder(user, body.order || {}, lang);
-      return send(res, 200, { ok: true, orderId: order.id, total: order.total });
+      // Telegram imzosi bor, lekin eskirgan yoki noto'g'ri — ilovani qayta ochish kerak. Imzosiz — oddiy brauzer
+      if (BOT_TOKEN && !user && body.initData) return send(res, 401, { error: t(lang, 'openInTelegram') });
+      const webIp = user ? null : req.headers['cf-connecting-ip'] || req.socket.remoteAddress;
+      const order = await placeOrder(user, body.order || {}, lang, webIp);
+      return send(res, 200, { ok: true, orderId: order.id, total: order.total, link: order.link, botUrl: botLink(order) }, { 'Cache-Control': 'no-store' });
     }
     if (url.pathname === '/api/profile' && req.method === 'POST') {
       const body = await readBody(req);
@@ -1000,29 +1071,33 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname === '/api/orders' && req.method === 'POST') {
       const body = await readBody(req);
       const user = verifyInitData(body.initData);
-      if (!user) return send(res, 401, { error: 'unauthorized' });
-      const mine = db.orders.filter((o) => o.user && o.user.id === user.id).slice(-50).reverse().map((o) => publicOrder(o, langOf(user.id, user)));
-      return send(res, 200, { orders: mine });
+      const own = ownOrders(body, user);
+      if (!own) return send(res, 401, { error: 'unauthorized' });
+      lang = user ? langOf(user.id, user) : isLang(body.lang) ? body.lang : 'uz';
+      return send(res, 200, { orders: own.slice(-50).reverse().map((o) => publicOrder(o, lang)) }, { 'Cache-Control': 'no-store' });
     }
     if (url.pathname === '/api/orders/confirm' && req.method === 'POST') {
       const body = await readBody(req);
       const user = verifyInitData(body.initData);
-      if (!user) return send(res, 401, { error: 'unauthorized' });
-      lang = isLang(body.lang) ? body.lang : langOf(user.id, user);
-      const order = db.orders.find((o) => o.id === Number(body.id) && o.user && o.user.id === user.id);
+      const own = ownOrders(body, user);
+      if (!own) return send(res, 401, { error: 'unauthorized' });
+      lang = isLang(body.lang) ? body.lang : langOf(user?.id, user);
+      const order = own.find((o) => o.id === Number(body.id));
       if (!order) return send(res, 404, { error: t(lang, 'notFound') });
       if (!canConfirm(order)) return send(res, 400, { error: t(lang, 'notShippedOrClosed') });
-      await confirmReceived(order, user.first_name);
+      await confirmReceived(order, user?.first_name);
       return send(res, 200, { ok: true, order: publicOrder(order, lang) });
     }
     if (url.pathname === '/api/orders/receipt' && req.method === 'POST') {
       const body = await readBody(req);
       const user = verifyInitData(body.initData);
-      if (!user) return send(res, 401, { error: 'unauthorized' });
-      lang = isLang(body.lang) ? body.lang : langOf(user.id, user);
-      const order = db.orders.find((o) => o.id === Number(body.id) && o.user && o.user.id === user.id);
+      const own = ownOrders(body, user);
+      if (!own) return send(res, 401, { error: 'unauthorized' });
+      lang = isLang(body.lang) ? body.lang : langOf(user?.id, user);
+      const order = own.find((o) => o.id === Number(body.id));
       if (!order) return send(res, 404, { error: t(lang, 'notFound') });
-      await sendReceipt(order, user.id, lang);
+      if (!order.user) return send(res, 409, { error: t(lang, 'receiptNoChat') });
+      await sendReceipt(order, order.user.id, lang);
       return send(res, 200, { ok: true });
     }
     if (url.pathname === '/api/geocode' && req.method === 'GET') {

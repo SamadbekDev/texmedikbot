@@ -187,7 +187,7 @@ export default function Checkout() {
       if (r.status === 409) await loadCatalog(); // narx o'zgargan — ekrandagi summani yangilaymiz
       if (!r.ok) throw Object.assign(new Error(res?.error || 'HTTP ' + r.status), { user: !!res?.error });
       haptic('success');
-      ordered(res?.orderId);
+      ordered(res || {});
     } catch (err) {
       // Zaxira yo'l: mini app bot klaviaturasidan ochilgan bo'lsa — sendData orqali botga yuboramiz
       if (!err.user && tg?.initData && tg.sendData && !tg.initDataUnsafe?.query_id) {

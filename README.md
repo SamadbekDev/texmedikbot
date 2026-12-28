@@ -89,6 +89,8 @@ Asosiy manba — `data/catalog.json` (admin panel shu faylni o'zgartiradi), yukl
 
 ## Fayllar
 - `server.js` — bot (long polling), `dist/` va `webapp/public/` dan fayllar, `/api/order` (narxlar serverda qayta hisoblanadi, Telegram imzosi tekshiriladi).
+  Oddiy brauzerdan ham buyurtma berish mumkin: adminga «🌐 Brauzerdan» belgisi bilan boradi, soni cheklangan (10 daqiqada bitta IP dan 5 ta, bitta raqamdan 3 ta).
+  Mijoz «Telegram'da kuzatish» tugmasi (`t.me/<bot>?start=o_<kalit>`) orqali buyurtmani o'z hisobiga ulaydi.
 - `catalog.js` — katalog (mahsulot, kategoriya, rasm yuklash), `catalog-seed.js` — boshlang'ich kategoriyalar, `stats.js` — hisob-kitob.
 - `webapp/src/` — React ilova:
   - `admin/` — admin panel (alohida yuklanadi)

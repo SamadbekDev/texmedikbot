@@ -148,6 +148,23 @@ const TEXT = {
     (id) => `❗ <b>Order #${id}</b> — the customer says the order <b>did not arrive</b>!`,
   ],
 
+  // Brauzerdan (Telegramsiz) berilgan buyurtma
+  'admin.web': [
+    "🌐 <b>Brauzerdan</b> — qo'ng'iroq qilib tasdiqlang",
+    '🌐 <b>Из браузера</b>: подтвердите заказ звонком',
+    '🌐 <b>From the browser</b>: call to confirm the order',
+  ],
+  orderLinked: [
+    (id) => `🔗 <b>Buyurtma №${id}</b> Telegram'ga ulandi. Holati o'zgarsa, shu yerga xabar keladi.`,
+    (id) => `🔗 <b>Заказ №${id}</b> привязан к Telegram. Об изменении статуса сообщим здесь.`,
+    (id) => `🔗 <b>Order #${id}</b> is linked to Telegram. Status updates will arrive here.`,
+  ],
+  orderLimit: [
+    "Buyurtmalar ko'p bo'ldi. Birozdan keyin urinib ko'ring yoki bizga qo'ng'iroq qiling.",
+    'Слишком много заказов подряд. Попробуйте позже или позвоните нам.',
+    'Too many orders in a row. Try again later or call us.',
+  ],
+
   // Bot suhbati
   greeting: [
     (name, shop) =>

@@ -70,7 +70,8 @@ function Start-Tunnel {
   for ($i = 0; $i -lt 60; $i++) {
     Start-Sleep -Seconds 1
     $text = [string](Get-Content $err -Raw -ErrorAction SilentlyContinue) + [string](Get-Content $out -Raw -ErrorAction SilentlyContinue)
-    $m = [regex]::Match($text, 'https://[a-z0-9-]+\.trycloudflare\.com')
+    # api.trycloudflare.com — Cloudflare'ning xizmat manzili (xato xabarlarida chiqadi), tunnel emas
+    $m = [regex]::Match($text, 'https://(?!api\.)[a-z0-9-]+\.trycloudflare\.com')
     if ($m.Success) {
       $newUrl = $m.Value + '/'
       $script:Url = $newUrl

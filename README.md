@@ -19,13 +19,13 @@ Botda `/admin` yozing yoki mini app bosh sahifasida yuqoridagi 📊 tugmani bosi
 foydalanuvchilarga (guruh yozilgan bo'lsa — uning administratorlariga) va panelda qo'shilgan adminlarga ochiladi, tekshiruv serverda.
 
 Kompyuterdan: brauzerda `<do'kon manzili>/?page=admin` ni oching va bot `/admin` ga javoban yuborgan 8 xonali kodni kiriting
-(yoki bot xabaridagi «💻 Brauzerda ochish» tugmasini bosing). Kod 5 daqiqa, bir martalik; kirish 30 kun saqlanadi (`browser-login.js`, `data/sessions.json`).
+(yoki bot xabaridagi «💻 Brauzerda ochish» tugmasini bosing). Kod 5 daqiqa, bir martalik; kirish 30 kun saqlanadi (`browser-login.js`, bazada `sessions` jadvali).
 
 - **Hisob-kitob** — bugun / 7 kun / 30 kun / yil / hammasi: savdo, tan narx, foyda, zarar, grafik va eng ko'p sotilgan mahsulotlar.
   Savdoga «Yetkazildi» va «Mijoz qabul qildi» holatidagi buyurtmalar kiradi.
 - **Mahsulotlar** — qo'shish, tahrirlash, o'chirish, yashirish; nomi, rasmlari, kategoriyasi, **tan narxi** va **sotiladigan narxi**.
 - **Kategoriyalar** — qo'shish, nomini o'zgartirish, tartibini surish, o'chirish.
-- **Adminlar** — username yoki ID bo'yicha yangi admin qo'shish va o'chirish (`data/admins.json`). Yangi admin avval botda /start bosishi kerak.
+- **Adminlar** — username yoki ID bo'yicha yangi admin qo'shish va o'chirish (bazada `admins` jadvali). Yangi admin avval botda /start bosishi kerak.
   `ADMIN_CHAT_ID` dagi asosiy adminlarni paneldan o'chirib bo'lmaydi.
 
 Har bir buyurtmada sotilgan paytdagi tan narx saqlanadi — keyin narx o'zgarsa ham eski foyda o'zgarmaydi.
@@ -34,7 +34,7 @@ Tan narxi kiritilmagan savdo foydaga qo'shilmaydi va alohida ko'rsatiladi. Tan n
 ### Kunlik PDF
 Har kuni soat 19:00 da (Toshkent, `REPORT_HOUR`) bot barcha adminlarga ikkita fayl yuboradi: **Hisobot** (savdo, foyda, buyurtmalar)
 va **Mahsulotlar** (rasmlari, nomi va tavsifi uch tilda, tan va sotiladigan narxi). Server shu paytda o'chiq bo'lsa — yonganda yuboradi.
-Istalgan paytda olish: botda `/hisobot`. Kod: `pdf-report.js`, `daily-report.js`; oxirgi yuborilgani — `data/reports.json`.
+Istalgan paytda olish: botda `/hisobot`. Kod: `pdf-report.js`, `daily-report.js`; oxirgi yuborilgani — bazadagi `state` jadvalida.
 
 ### Zaxira va tiklash
 Shu paytning o'zida asosiy adminga (`ADMIN_CHAT_ID`, faqat shaxsiy chat) **Zaxira** zip ham boradi: mahsulotlar, buyurtmalar, mijozlar, adminlar va hamma rasmlar
@@ -59,7 +59,7 @@ Admin kartalari admin (yoki guruh) chatida `/lang` bilan tanlangan tilda keladi.
 - Mahsulot va kategoriya nomlari admin panelda uch tilda yoziladi (ruscha/inglizchasi bo'sh bo'lsa — o'zbekchasi ko'rinadi).
 
 ## Ishga tushirish
-Kerak: **Node.js 18+**.
+Kerak: **Node.js 22.13+** (SQLite Node ichida keladi, alohida o'rnatilmaydi).
 
 ```
 npm install
@@ -80,11 +80,16 @@ npm start          # 1-terminal: API server (3000)
 npm run dev        # 2-terminal: Vite (http://localhost:5173), /api so'rovlari 3000 ga uzatiladi
 ```
 
-## Mahsulotlar qayerda saqlanadi
-Asosiy manba — `data/catalog.json` (admin panel shu faylni o'zgartiradi), yuklangan rasmlar — `data/uploads/`.
+## Ma'lumotlar qayerda saqlanadi
+Hammasi bitta SQLite bazada — `data/texmedik.db` (`storage.js`), yuklangan rasmlar — `data/uploads/`.
+Jadvallar: `categories`, `products`, `orders`, `users`, `admins`, `sessions`, `state`; `order_items` — buyurtmalardagi mahsulotlar (view).
+Har yozuv to'liq holda `data` ustunida (JSON), qolgan ustunlar undan o'zi hisoblanadi. Ko'rish uchun: DB Browser for SQLite.
+Bot ma'lumotni xotirada ushlab turadi — bazani qo'lda o'zgartirishdan oldin botni to'xtating.
+
+Eski JSON fayllar (`orders.json`, `catalog.json`, ...) birinchi ishga tushishda bazaga o'zi ko'chadi va `data/json-eski/` ga olib qo'yiladi.
 **`data/` papkasidan zaxira nusxa olib turing**: unda buyurtmalar, narxlar va tan narxlar bor.
 
-`data/catalog.json` yo'q bo'lsa, server uni birinchi ishga tushganda `webapp/public/data/products.json` dan yaratadi.
+Baza hali yo'q bo'lsa, server katalogni birinchi ishga tushganda `webapp/public/data/products.json` dan yaratadi.
 `npm run scrape` faqat shu boshlang'ich faylni yangilaydi — mavjud katalogga ta'sir qilmaydi.
 
 ## Fayllar
@@ -102,4 +107,4 @@ Asosiy manba — `data/catalog.json` (admin panel shu faylni o'zgartiradi), yukl
   - `styles.css` — dizayn (yorug'/qorong'i mavzu, 320px dan desktopgacha)
 - `webapp/public/` — `data/products.json` va mahsulot rasmlari.
 - `scripts/scrape.mjs` — saytdan mahsulotlarni yig'ish.
-- `data/orders.json` — buyurtmalar tarixi (avtomatik yaratiladi).
+- `storage.js` — SQLite baza (`data/texmedik.db`, avtomatik yaratiladi).

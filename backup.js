@@ -3,8 +3,8 @@
 import path from 'node:path';
 import { readFile, readdir } from 'node:fs/promises';
 import { zipSync } from 'fflate';
+import { DB_NAME } from './storage.js';
 
-const FILES = ['catalog.json', 'orders.json', 'users.json', 'admins.json'];
 const MAX = 45e6; // Telegram botdan 50 MB gacha fayl qabul qiladi
 
 async function images(dir, prefix) {
@@ -18,27 +18,23 @@ async function images(dir, prefix) {
   });
 }
 
-/** → [Buffer] — har biri alohida ochiladigan zip */
-export async function makeBackup({ dataDir, publicDir, max = MAX }) {
+/** database — storage.snapshot(). → [Buffer] — har biri alohida ochiladigan zip */
+export async function makeBackup({ database, dataDir, publicDir, max = MAX }) {
   const entries = [
-    ...FILES.map((name) => ({ file: path.join(dataDir, name), name: `data/${name}`, optional: name !== 'catalog.json' })),
+    { content: database, name: `data/${DB_NAME}` },
     ...(await images(path.join(dataDir, 'uploads'), 'data/uploads')),
     ...(await images(path.join(publicDir, 'img'), 'webapp/public/img')),
   ];
   const parts = [];
   let part = {}, size = 0;
-  for (const { file, name, optional } of entries) {
-    const body = await readFile(file).catch((e) => {
-      if (optional && e.code === 'ENOENT') return null;
-      throw e;
-    });
-    if (!body) continue;
+  for (const { file, name, content } of entries) {
+    const body = content || (await readFile(file));
     if (size && size + body.length > max) {
       parts.push(part);
       part = {};
       size = 0;
     }
-    part[name] = [new Uint8Array(body), { level: name.endsWith('.json') ? 6 : 0 }]; // rasmlar allaqachon siqilgan
+    part[name] = [new Uint8Array(body), { level: name.endsWith('.db') ? 6 : 0 }]; // rasmlar allaqachon siqilgan
     size += body.length;
   }
   parts.push(part);

@@ -3,10 +3,13 @@
 // Hozirgi data/ papkasi o'chirilmaydi, data-eski-<vaqt> nomi bilan yonida qoladi.
 import net from 'node:net';
 import path from 'node:path';
+import os from 'node:os';
 import { existsSync } from 'node:fs';
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { DatabaseSync } from 'node:sqlite';
 import { unzipSync } from 'fflate';
+import { DB_NAME } from '../storage.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 try { process.loadEnvFile(path.join(ROOT, '.env')); } catch { /* .env hali yo'q */ }
@@ -34,8 +37,27 @@ const target = (name) => {
   return file?.startsWith(base + path.sep) ? file : stop(`Notanish fayl: ${name}`);
 };
 const plan = Object.entries(files).filter(([name]) => !name.endsWith('/')).map(([name, body]) => [target(name), body, name]);
-if (!files['data/catalog.json']) stop("Bu TexMedik zaxirasi emas yoki birinchi qismi yetishmayapti (data/catalog.json yo'q).");
+// SQLite'dan oldingi zaxiralarda JSON fayllar bor — bot birinchi ishga tushganda ularni bazaga o'zi ko'chiradi
+const database = files[`data/${DB_NAME}`];
+if (!database && !files['data/catalog.json']) stop(`Bu TexMedik zaxirasi emas yoki birinchi qismi yetishmayapti (data/${DB_NAME} yo'q).`);
 for (const [, body, name] of plan) if (name.endsWith('.json')) JSON.parse(Buffer.from(body).toString('utf8'));
+
+/** Baza butunligi vaqtinchalik nusxada tekshiriladi */
+async function checkDatabase(body) {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'texmedik-'));
+  try {
+    const file = path.join(dir, DB_NAME);
+    await writeFile(file, body);
+    const db = new DatabaseSync(file, { readOnly: true });
+    try {
+      const { integrity_check: result } = db.prepare('PRAGMA integrity_check').get();
+      if (result !== 'ok') throw new Error(result);
+      const count = (table) => db.prepare(`SELECT count(*) AS n FROM ${table}`).get().n;
+      return { products: count('products'), orders: count('orders') };
+    } finally { db.close(); }
+  } finally { await rm(dir, { recursive: true, force: true }); }
+}
+const counts = database && (await checkDatabase(database).catch((e) => stop(`Zaxiradagi baza buzilgan: ${e.message}`)));
 
 if (existsSync(DATA_DIR)) {
   const old = `${DATA_DIR}-eski-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}`;
@@ -47,4 +69,5 @@ for (const [file, body] of plan) {
   await writeFile(file, body);
 }
 const read = (name) => (files[name] ? JSON.parse(Buffer.from(files[name]).toString('utf8')) : []);
-console.log(`✅ Tiklandi: ${read('data/catalog.json').products.length} ta mahsulot, ${read('data/orders.json').length} ta buyurtma, ${plan.length} ta fayl. Endi botni yoqing.`);
+const { products, orders } = counts || { products: read('data/catalog.json').products.length, orders: read('data/orders.json').length };
+console.log(`✅ Tiklandi: ${products} ta mahsulot, ${orders} ta buyurtma, ${plan.length} ta fayl. Endi botni yoqing.`);

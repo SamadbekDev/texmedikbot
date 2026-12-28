@@ -1,4 +1,4 @@
-// Boshlang'ich kategoriyalar — faqat data/catalog.json birinchi marta yaratilganda ishlatiladi.
+// Boshlang'ich kategoriyalar — faqat baza birinchi marta yaratilganda ishlatiladi.
 // Keyin kategoriyalar admin panelda boshqariladi, bu faylni o'zgartirish shart emas.
 export const SEED_CATEGORIES = [
   {

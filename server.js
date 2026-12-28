@@ -1,12 +1,13 @@
-// TexMedik Telegram bot + Mini App server (Node.js 18+; tashqi kutubxonalar: pdfkit — PDF, fflate — zaxira zip)
+// TexMedik Telegram bot + Mini App server (Node.js 22.13+; tashqi kutubxonalar: pdfkit — PDF, fflate — zaxira zip)
 // Ishga tushirish: node server.js
 import http from 'node:http';
+import net from 'node:net';
 import crypto from 'node:crypto';
 import { readFileSync, existsSync, createReadStream, statSync } from 'node:fs';
-import { readFile, writeFile, mkdir, rename } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LANGS, LANG_NAMES, LOCALES, fromCode, isButton, isLang, t } from './server-i18n.js';
+import { needsMigration, openStorage } from './storage.js';
 import { openCatalog } from './catalog.js';
 import { PERIODS, computeStats } from './stats.js';
 import { createBrowserLogin } from './browser-login.js';
@@ -26,7 +27,7 @@ if (existsSync(envFile)) {
 }
 const BOT_TOKEN = process.env.BOT_TOKEN || '';
 const WEBAPP_URL = (process.env.WEBAPP_URL || '').replace(/\/?$/, '/');
-// Asosiy adminlar (.env) — ularni admin paneldan o'chirib bo'lmaydi. Qolganlari data/admins.json da.
+// Asosiy adminlar (.env) — ularni admin paneldan o'chirib bo'lmaydi. Qolganlari bazada (admins jadvali).
 const OWNER_IDS = (process.env.ADMIN_CHAT_ID || '').split(',').map((s) => s.trim()).filter(Boolean);
 const PORT = Number(process.env.PORT || 3000);
 const SHOP = {
@@ -74,42 +75,41 @@ const STATIC_DIRS = [PUBLIC_DIR, DIST_DIR];
 const DATA_DIR = process.env.DATA_DIR ? path.resolve(ROOT, process.env.DATA_DIR) : path.join(ROOT, 'data');
 // Sinov uchun: BOT_DISABLED=1 — bot polling ishga tushmaydi (faqat server + API)
 const BOT_DISABLED = process.env.BOT_DISABLED === '1';
-const ORDERS_FILE = path.join(DATA_DIR, 'orders.json');
-const USERS_FILE = path.join(DATA_DIR, 'users.json');
-const ADMINS_FILE = path.join(DATA_DIR, 'admins.json');
-const SESSIONS_FILE = path.join(DATA_DIR, 'sessions.json');
 const UPLOADS_DIR = path.join(DATA_DIR, 'uploads');
-const REPORTS_FILE = path.join(DATA_DIR, 'reports.json');
 const REPORT_HOUR = Number(process.env.REPORT_HOUR || 19); // kunlik PDF soati (Toshkent)
 if (!existsSync(path.join(DIST_DIR, 'index.html'))) {
   console.warn("⚠️ dist/ topilmadi — avval `npm run build` ni ishga tushiring.");
 }
 
-// ---------- Ma'lumotlar ombori (JSON fayllar) ----------
-async function loadJson(file, def) {
-  try { return JSON.parse(await readFile(file, 'utf8')); } catch { return def; }
+// ---------- Ma'lumotlar ombori (SQLite: data/texmedik.db) ----------
+// JSON fayllarni bazaga ko'chirishdan oldin: ularga hali yozib turgan eski bot ishlamayotgan bo'lishi shart
+if (needsMigration(DATA_DIR)) {
+  const busy = await new Promise((resolve) => {
+    const s = net.connect(PORT, '127.0.0.1');
+    s.once('connect', () => { s.destroy(); resolve(true); }).once('error', () => resolve(false));
+  });
+  if (busy) {
+    console.error(`❌ ${PORT}-portda bot ishlab turibdi. Ma'lumotlar bazaga ko'chirilishi uchun avval uni to'xtating.`);
+    process.exit(1);
+  }
 }
-async function saveJson(file, data) {
-  await mkdir(path.dirname(file), { recursive: true });
-  const tmp = file + '.tmp';
-  await writeFile(tmp, JSON.stringify(data, null, 1));
-  await rename(tmp, file);
+const storage = openStorage(DATA_DIR);
+const db = { orders: storage.orders, users: storage.users };
+// Yozib bo'lmasa bot to'xtamaydi: o'zgarish xotirada qoladi va keyingi persist() da yoziladi
+async function persist() {
+  try { storage.saveOrdersAndUsers(db.orders, db.users); } catch (e) { console.error('❌ Bazaga yozilmadi:', e); }
 }
-const db = { orders: await loadJson(ORDERS_FILE, []), users: await loadJson(USERS_FILE, {}) };
-let saving = Promise.resolve();
-const persist = () => (saving = saving.then(() => Promise.all([saveJson(ORDERS_FILE, db.orders), saveJson(USERS_FILE, db.users)])).catch(console.error));
 
 const catalog = await openCatalog({
-  file: path.join(DATA_DIR, 'catalog.json'),
+  storage,
   uploadsDir: UPLOADS_DIR,
   seedFile: path.join(PUBLIC_DIR, 'data', 'products.json'),
   seedNamesFile: path.join(PUBLIC_DIR, 'data', 'products.i18n.json'),
-  saveJson,
 });
 const productName = catalog.name;
 
 // ---------- Til ----------
-// Tanlangan til users.json da chat ID bo'yicha saqlanadi (shaxsiy chatda chat ID = foydalanuvchi ID, guruhda — guruh ID)
+// Tanlangan til users jadvalida chat ID bo'yicha saqlanadi (shaxsiy chatda chat ID = foydalanuvchi ID, guruhda — guruh ID)
 const savedLang = (chatId) => (isLang(db.users[chatId]?.lang) ? db.users[chatId].lang : null);
 const langOf = (chatId, from) => savedLang(chatId) || fromCode(from?.language_code) || 'uz';
 const orderLang = (o) => savedLang(o.user?.id) || (isLang(o.lang) ? o.lang : 'uz');
@@ -190,15 +190,15 @@ function verifyInitData(initData) {
 
 // ---------- Admin huquqi ----------
 // ADMIN_CHAT_ID dagilar (guruh yozilgan bo'lsa — shu guruhning administratorlari) + panelda qo'shilganlar
-let extraAdmins = await loadJson(ADMINS_FILE, []); // [{ id, addedBy, addedAt }]
+let extraAdmins = storage.admins; // [{ id, addedBy, addedAt }]
 const adminIds = () => [...new Set([...OWNER_IDS, ...extraAdmins.map((a) => String(a.id))])];
 async function saveAdmins(next) {
-  await saveJson(ADMINS_FILE, next);
+  storage.saveAdmins(next);
   extraAdmins = next;
 }
 const browser = createBrowserLogin({
-  sessions: await loadJson(SESSIONS_FILE, {}),
-  save: (s) => saveJson(SESSIONS_FILE, s),
+  sessions: storage.sessions,
+  save: async (s) => storage.saveSessions(s),
 });
 /** Mini app imzosi yoki brauzer sessiyasi → foydalanuvchi */
 function adminUser(body) {
@@ -300,7 +300,7 @@ const REPORTS = {
     return [{ name: `${SHOP.name}-Mahsulotlar-${date}.pdf`, body: pdf, caption: t(lang, 'report.products', products.length) }];
   },
   async backup(lang, date) {
-    const parts = await makeBackup({ dataDir: DATA_DIR, publicDir: PUBLIC_DIR });
+    const parts = await makeBackup({ database: storage.snapshot(), dataDir: DATA_DIR, publicDir: PUBLIC_DIR });
     const many = parts.length > 1;
     return parts.map((body, i) => ({
       name: `${SHOP.name}-Zaxira-${date}${many ? `-${i + 1}` : ''}.zip`,
@@ -320,8 +320,8 @@ const dailyReport = createDailyReport({
   kinds: reportsFor,
   chats: adminIds,
   send: sendReport,
-  state: await loadJson(REPORTS_FILE, null),
-  save: (s) => saveJson(REPORTS_FILE, s),
+  state: storage.report,
+  save: async (s) => storage.saveReport(s),
 });
 
 // ---------- Admin API ----------
@@ -636,6 +636,7 @@ async function placeOrder(user, input, lang, webIp) {
   console.log(`🛒 Buyurtma №${order.id}: ${fmt(order.total)} (${order.items.length} xil)`);
 
   order.adminMsgs = [];
+  await persist(); // xabarlardan oldin: server shu paytda o'chsa ham buyurtma yo'qolmaydi
   for (const chat of adminIds()) {
     const sent = await safe(tg('sendMessage', { chat_id: chat, text: adminText(order, adminLang(chat)), parse_mode: 'HTML', reply_markup: adminKeyboard(order, adminLang(chat)), link_preview_options: { is_disabled: true } }));
     if (sent) order.adminMsgs.push({ chat_id: sent.chat.id, message_id: sent.message_id });
@@ -644,7 +645,7 @@ async function placeOrder(user, input, lang, webIp) {
     }
   }
   await persist();
-  if (!adminIds().length) console.warn('⚠️ ADMIN_CHAT_ID sozlanmagan — buyurtma faqat data/orders.json ga yozildi');
+  if (!adminIds().length) console.warn('⚠️ ADMIN_CHAT_ID sozlanmagan — buyurtma faqat bazaga yozildi');
   if (user) {
     await safe(tg('sendMessage', {
       chat_id: user.id,

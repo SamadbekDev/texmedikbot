@@ -1,6 +1,6 @@
 // Admin panelga brauzerdan (kompyuterdan) kirish.
 // Bot adminga bir martalik kod beradi → sayt uni 30 kunlik sessiyaga almashtiradi.
-// Diskda sessiyaning o'zi emas, faqat xeshi saqlanadi.
+// Bazada sessiyaning o'zi emas, faqat xeshi saqlanadi.
 import crypto from 'node:crypto';
 
 const CODE_TTL = 5 * 60000;

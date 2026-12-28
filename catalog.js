@@ -1,4 +1,4 @@
-// Katalog: kategoriyalar va mahsulotlar (data/catalog.json). Admin paneldagi barcha o'zgarishlar shu yerga yoziladi.
+// Katalog: kategoriyalar va mahsulotlar (bazadagi categories va products jadvallari). Admin paneldagi barcha o'zgarishlar shu yerga yoziladi.
 // DIQQAT: tan narx (cost) faqat admin API orqali beriladi — publicCatalog() uni hech qachon qaytarmasligi kerak.
 import crypto from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -16,27 +16,23 @@ const clip = (s, n) => (typeof s === 'string' ? s.trim().slice(0, n) : '');
 const texts = (v, n) => Object.fromEntries(LANGS.map((l) => [l, clip(v?.[l], n)]).filter(([, s]) => s));
 const pick = (v, lang) => v?.[lang] || v?.uz || '';
 
-export async function openCatalog({ file, uploadsDir, seedFile, seedNamesFile, saveJson }) {
-  let data;
-  try {
-    data = JSON.parse(await readFile(file, 'utf8'));
-  } catch (e) {
-    // Fayl bor, lekin buzilgan bo'lsa — to'xtaymiz: ustidan yangi katalog yozib, narxlarni yo'qotib qo'ymaslik uchun
-    if (e.code !== 'ENOENT') throw new Error(`Katalog o'qilmadi (${file}): ${e.message}`);
+export async function openCatalog({ storage, uploadsDir, seedFile, seedNamesFile }) {
+  let data = storage.loadCatalog();
+  if (!data) {
     data = await seed(seedFile, seedNamesFile);
-    await saveJson(file, data);
+    storage.saveCatalog(data);
     console.log(`📚 Katalog yaratildi: ${data.products.length} mahsulot, ${data.categories.length} kategoriya`);
   }
   let byId = new Map(data.products.map((p) => [p.id, p]));
 
-  // O'zgarishlar navbat bilan: avval diskka yoziladi, keyingina xotirada almashadi
+  // O'zgarishlar navbat bilan: avval bazaga yoziladi, keyingina xotirada almashadi
   let queue = Promise.resolve();
   function update(fn) {
     const run = queue.then(async () => {
       const next = structuredClone(data);
       const result = fn(next);
       next.updatedAt = new Date().toISOString();
-      await saveJson(file, next);
+      storage.saveCatalog(next);
       data = next;
       byId = new Map(next.products.map((p) => [p.id, p]));
       return result;

@@ -60,11 +60,14 @@ const QTY_OPEN_MS = 5000;
 /**
  * Kartochkada «Savatga» tugmasi o'rnida turadigan son. Qo'shilganda «− son +» bo'lib ochiladi,
  * 5 soniya tegilmasa faqat son qoladi va keyingi o'zgarishgacha (yoki son bosilguncha) yopiq turadi.
+ * Kompyuterda sichqoncha ustiga kelganda ochiladi, ketganda yopiladi.
  */
 export function QtyPill({ id, startOpen = false }) {
   const { cart, setQty } = useShop();
   const qty = cart[id] || 0;
-  const [open, setOpen] = useState(startOpen);
+  const [opened, setOpen] = useState(startOpen);
+  const [hover, setHover] = useState(false);
+  const open = opened || hover;
   const prev = useRef(qty);
 
   useEffect(() => {
@@ -73,10 +76,10 @@ export function QtyPill({ id, startOpen = false }) {
     setOpen(qty > 0);
   }, [qty]);
   useEffect(() => {
-    if (!open) return;
+    if (!opened) return;
     const timer = setTimeout(() => setOpen(false), QTY_OPEN_MS);
     return () => clearTimeout(timer); // har o'zgarishda 5 soniya qaytadan boshlanadi
-  }, [open, qty]);
+  }, [opened, qty]);
 
   if (!qty) return null;
   const change = (next) => {
@@ -84,26 +87,36 @@ export function QtyPill({ id, startOpen = false }) {
     setQty(id, next);
   };
   return (
-    <div className={`qty ${open ? 'is-open' : ''}`}>
-      <button type="button" className="qty__btn" aria-label={t('decrease')} inert={!open} onClick={() => change(qty - 1)}>
-        <Icon name="minus" />
-      </button>
-      <button
-        type="button"
-        className="qty__num"
-        aria-expanded={open}
-        aria-label={`${t('tab.cart')}: ${qty}`}
-        onClick={() => {
-          if (open) return;
-          haptic('light');
-          setOpen(true);
-        }}
-      >
-        {qty}
-      </button>
-      <button type="button" className="qty__btn" aria-label={t('increase')} inert={!open} onClick={() => change(qty + 1)}>
-        <Icon name="plus" />
-      </button>
+    <div
+      className={`qty ${open ? 'is-open' : ''}`}
+      onPointerEnter={(e) => e.pointerType === 'mouse' && setHover(true)}
+      onPointerLeave={(e) => {
+        if (e.pointerType !== 'mouse') return;
+        setHover(false);
+        setOpen(false);
+      }}
+    >
+      <div className="qty__pill">
+        <button type="button" className="qty__btn" aria-label={t('decrease')} inert={!open} onClick={() => change(qty - 1)}>
+          <Icon name="minus" />
+        </button>
+        <button
+          type="button"
+          className="qty__num"
+          aria-expanded={open}
+          aria-label={`${t('tab.cart')}: ${qty}`}
+          onClick={() => {
+            if (open) return;
+            haptic('light');
+            setOpen(true);
+          }}
+        >
+          {qty}
+        </button>
+        <button type="button" className="qty__btn" aria-label={t('increase')} inert={!open} onClick={() => change(qty + 1)}>
+          <Icon name="plus" />
+        </button>
+      </div>
     </div>
   );
 }

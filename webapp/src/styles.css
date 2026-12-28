@@ -319,7 +319,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .btn[disabled] { opacity: .55; pointer-events: none; }
 
 /* Son boshqaruvi: oq kapsula, rangli son */
-.stepper, .qty { background: var(--pill); box-shadow: var(--pill-shadow); border-radius: 999px; }
+.stepper, .qty__pill { background: var(--pill); box-shadow: var(--pill-shadow); border-radius: 999px; }
 .stepper { --h: 42px; display: flex; align-items: center; justify-content: space-between; height: var(--h); }
 .stepper button, .qty__btn { display: grid; place-items: center; color: var(--text); flex-shrink: 0; transition: transform .12s var(--ease), color .15s; }
 .stepper button { width: calc(var(--h) + 2px); height: var(--h); }
@@ -330,12 +330,20 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .stepper--lg button svg { width: 22px; height: 22px; }
 .stepper--lg span { font-size: 19px; }
 
-/* Kartochkada «Savatga» o'rnida: ochiq «− 3 +», yopiq — faqat son */
-.qty { display: flex; width: 100%; height: 42px; overflow: hidden; animation: qtyIn .2s var(--ease); }
-.qty__btn { width: 0; height: 42px; opacity: 0; transition: width .24s var(--ease), opacity .15s, transform .12s var(--ease), color .15s; }
-.qty.is-open .qty__btn { width: 48px; opacity: 1; }
-.qty__num { flex: 1; min-width: 0; height: 42px; color: var(--accent); font-size: 17px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
-.qty.is-open .qty__num { cursor: default; }
+/* Kartochkada «Savatga» o'rnida: yopiq — kichik kapsulada faqat son, ochiq — ikki yonida dumaloq − va +.
+   .qty butun qatorni egallaydi (hover maydoni), ko'rinadigan qismi — .qty__pill */
+.qty { display: flex; justify-content: center; align-items: center; width: 100%; height: 42px; animation: qtyIn .2s var(--ease); }
+.qty__pill { display: flex; align-items: center; height: 42px; padding: 0 4px; }
+.qty__btn {
+  position: relative; width: 0; height: 34px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); opacity: 0; transform: scale(.4);
+  transition: width .24s var(--ease), opacity .15s, transform .24s var(--ease), color .15s, background-color .15s;
+}
+.qty__btn::after { content: ""; position: absolute; inset: -4px; }
+.qty__btn svg { width: 17px; height: 17px; }
+.qty.is-open .qty__btn { width: 34px; opacity: 1; transform: none; }
+.qty.is-open .qty__btn:active { transform: scale(.86); background: var(--accent-fill); color: #fff; }
+.qty__num { min-width: 48px; height: 42px; transition: min-width .24s var(--ease); color: var(--accent); font-size: 17px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+.qty.is-open .qty__num { min-width: 36px; cursor: default; }
 @keyframes qtyIn { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
 
 /* ---------- Empty states ---------- */
@@ -798,7 +806,8 @@ textarea.input { resize: none; min-height: 84px; line-height: 1.4; }
   .btn--soft:hover { box-shadow: inset 0 0 0 1px var(--accent-line); }
   .btn--ghost:hover { box-shadow: inset 0 0 0 1px var(--accent-line); }
   .chip:not(.is-active):hover, .sort:not(.is-active):hover { border-color: var(--accent-line); color: var(--accent); }
-  :is(.stepper button, .qty__btn):hover { color: var(--accent); }
+  .stepper button:hover { color: var(--accent); }
+  .qty .qty__btn:hover { background: var(--accent-fill); color: #fff; }
   .tab:not(.is-active):hover { color: var(--text); }
   .row__del:hover { background: var(--danger-soft); color: var(--danger); }
   .pay:not(.is-active):hover { border-color: var(--accent-line); }

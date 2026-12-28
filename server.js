@@ -37,6 +37,9 @@ const SHOP = {
     ru: process.env.SHOP_ADDRESS_RU || process.env.SHOP_ADDRESS || 'Ташкент, Чиланзарский район, ул. Лутфи, 4 дом',
     en: process.env.SHOP_ADDRESS_EN || process.env.SHOP_ADDRESS || '4 Lutfiy Street, Chilonzor District, Tashkent',
   },
+  // Yandex xaritasidagi do'kon sahifasi (mini ilovadagi manzil ham shu yerga olib boradi — Contacts.jsx)
+  map: 'https://yandex.uz/maps/org/182067572734',
+  floor: { uz: '1-qavat', ru: '1 этаж', en: '1st floor' },
   telegram: process.env.SHOP_TELEGRAM || '@texmedik',
   instagram: process.env.SHOP_INSTAGRAM || '',
   facebook: process.env.SHOP_FACEBOOK || '',
@@ -748,7 +751,8 @@ async function onMessage(m) {
     await tg('sendMessage', {
       chat_id: chat,
       parse_mode: 'HTML',
-      text: `<b>${h(SHOP.name)}</b>\n\n📞 ${SHOP.phones.map(h).join('\n📞 ')}\n✈️ ${h(SHOP.telegram)}\n📍 ${h(SHOP.address[lang])}${HOURS.map((x) => `\n🕒 ${x.days[lang]} ${x.open}–${x.close}`).join('')}`,
+      text: `<b>${h(SHOP.name)}</b>\n\n📞 ${SHOP.phones.map(h).join('\n📞 ')}\n✈️ ${h(SHOP.telegram)}\n📍 <a href="${h(SHOP.map)}">${h(`${SHOP.address[lang]}, ${SHOP.floor[lang]}`)}</a>${HOURS.map((x) => `\n🕒 ${x.days[lang]} ${x.open}–${x.close}`).join('')}`,
+      link_preview_options: { is_disabled: true },
       reply_markup: mainKeyboard(lang),
     });
     return;

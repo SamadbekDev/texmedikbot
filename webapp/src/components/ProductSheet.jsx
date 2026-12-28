@@ -9,7 +9,7 @@ import { t } from '../i18n/index.js';
 
 /** Mahsulot tafsilotlari — pastdan chiqadigan oyna */
 export default function ProductSheet() {
-  const { detailId, byId, categories, close } = useShop();
+  const { detailId, byId, categories, cart, close, go } = useShop();
   const product = detailId ? byId.get(detailId) : null;
   const [last, setLast] = useState(null); // yopilish animatsiyasi paytida kontent qolsin
   const [slide, setSlide] = useState(0);
@@ -113,6 +113,19 @@ export default function ProductSheet() {
                 <div>
                   <AddToCart product={p} size="lg" />
                 </div>
+                {cart[p.id] > 0 && (
+                  <button
+                    type="button"
+                    className="btn btn--primary btn--lg sheet__cart"
+                    onClick={() => {
+                      haptic('light');
+                      go('cart');
+                    }}
+                  >
+                    <Icon name="cart" />
+                    <span>{t('openCart')}</span>
+                  </button>
+                )}
               </div>
             </>
           )}

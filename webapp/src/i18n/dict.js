@@ -91,6 +91,7 @@ export default {
     'Try another search or a different category.',
   ],
   resetFilter: ['Filtrni tozalash', 'Сбросить фильтр', 'Clear filters'],
+  openCart: ["Savatga o'tish", 'Перейти в корзину', 'Go to cart'],
   goToCart: ["Savatga o'tish", 'В корзину', 'Go to cart'],
 
   // Bosh menyu dizayni

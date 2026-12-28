@@ -108,6 +108,27 @@ export function QtyPill({ id, startOpen = false }) {
   );
 }
 
+/** Kartochkadagi «Savatga» tugmasi — bosilgach o'rnida son chiqadi */
+export function CardCart({ id }) {
+  const { cart, setQty } = useShop();
+  const added = useRef(false); // shu yerda qo'shildi — son ochiq holda chiqadi
+  if (cart[id]) return <QtyPill id={id} startOpen={added.current} />;
+  return (
+    <button
+      type="button"
+      className="btn btn--primary btn--block"
+      onClick={() => {
+        haptic('medium');
+        added.current = true;
+        setQty(id, 1);
+      }}
+    >
+      <Icon name="cart" />
+      <span>{t('addToCart')}</span>
+    </button>
+  );
+}
+
 /** "Savatga" tugmasi — bosilgandan keyin stepperga aylanadi */
 export function AddToCart({ product, size = '' }) {
   const { cart, setQty } = useShop();
@@ -168,9 +189,9 @@ export function Empty({ icon, title, text, action, onAction }) {
   );
 }
 
-export function SkeletonGrid({ count = 6 }) {
+export function SkeletonGrid({ count = 6, poster = false }) {
   return (
-    <div className="grid" style={{ marginTop: 12 }}>
+    <div className={`grid ${poster ? 'grid--poster' : ''}`} style={{ marginTop: 12 }}>
       {Array.from({ length: count }, (_, i) => (
         <div className="skel" key={i}>
           <div className="skel__img" />

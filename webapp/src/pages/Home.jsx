@@ -3,9 +3,15 @@ import Chips from '../components/Chips.jsx';
 import Contacts from '../components/Contacts.jsx';
 import Icon from '../components/Icon.jsx';
 import OptionSheet from '../components/BottomSheet.jsx';
+import DesignSwitch from '../components/DesignSwitch.jsx';
+import PosterCard from '../components/PosterCard.jsx';
 import ProductCard from '../components/ProductCard.jsx';
+import StudioCard from '../components/StudioCard.jsx';
+import StudioHero from '../components/StudioHero.jsx';
 import { BottomBar, Empty, SkeletonGrid } from '../components/ui.jsx';
+import { useDesign } from '../lib/design.js';
 import { moneyTxt } from '../lib/format.js';
+import { storage } from '../lib/storage.js';
 import { haptic } from '../lib/telegram.js';
 import { getLang, t } from '../i18n/index.js';
 import { useShop } from '../store.jsx';
@@ -22,6 +28,10 @@ const memo = { q: '', cat: 'all', sort: 'default' };
 
 export default function Home() {
   const { products, categories, status, cartCount, cartTotal, go, sheet, openSheet, closeSheet } = useShop();
+  const { poster, studio } = useDesign();
+  const Card = studio ? StudioCard : poster ? PosterCard : ProductCard;
+  const [wide, setWide] = useState(() => storage.get('studioWide', false)); // 5-dizayn: yirik kartochkalar
+  const gridClass = studio ? `grid grid--studio ${wide ? 'is-wide' : ''}` : `grid ${poster ? 'grid--poster' : ''}`;
   const [q, setQ] = useState(memo.q);
   const [cat, setCat] = useState(memo.cat);
   const [sort, setSort] = useState(memo.sort);
@@ -59,7 +69,7 @@ export default function Home() {
   if (status === 'loading') {
     return (
       <div className="container">
-        <SkeletonGrid />
+        <SkeletonGrid poster={poster} />
       </div>
     );
   }
@@ -107,8 +117,40 @@ export default function Home() {
           ))}
         </Chips>
 
+        {studio && (
+          <StudioHero
+            visible={!q.trim() && cat === 'all'}
+            onCategory={(id) => {
+              setCat(id);
+              requestAnimationFrame(() => document.querySelector('.chip.is-active')?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }));
+            }}
+          />
+        )}
+
+        <DesignSwitch />
+
         <div className="toolbar">
           <span className="toolbar__count">{t('nItems', list.length)}</span>
+          {studio && (
+            <div className="density" role="group" aria-label={t('density')}>
+              {[false, true].map((v) => (
+                <button
+                  key={String(v)}
+                  type="button"
+                  aria-pressed={wide === v}
+                  aria-label={t(v ? 'viewWide' : 'viewCompact')}
+                  title={t(v ? 'viewWide' : 'viewCompact')}
+                  onClick={() => {
+                    haptic('select');
+                    setWide(v);
+                    storage.set('studioWide', v);
+                  }}
+                >
+                  <Icon name={v ? 'wide' : 'grid'} />
+                </button>
+              ))}
+            </div>
+          )}
           <button
             type="button"
             className={`sort ${sort !== 'default' ? 'is-active' : ''}`}
@@ -131,9 +173,9 @@ export default function Home() {
               <h2 className="cat-section__title">
                 {g.name} <small>{g.items.length}</small>
               </h2>
-              <div className="grid">
+              <div className={gridClass}>
                 {g.items.map((p, i) => (
-                  <ProductCard key={p.id} product={p} index={i} />
+                  <Card key={p.id} product={p} index={i} />
                 ))}
               </div>
             </section>

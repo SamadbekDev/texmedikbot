@@ -4,9 +4,13 @@ import { Sheet } from './BottomSheet.jsx';
 import { useOutsideClose } from './LangMenu.jsx';
 import { useShop, useToast } from '../store.jsx';
 import { API_BASE, formatPhone, phoneValid } from '../lib/format.js';
+import { useOpenNow } from '../lib/hours.js';
 import { apiProfile } from '../lib/profile.js';
 import { alertDialog, haptic, openExternal, tg } from '../lib/telegram.js';
 import { t } from '../i18n/index.js';
+
+// Do'konning Yandex xaritasidagi sahifasi (aniq nuqta, matnli qidiruv emas)
+const MAP_URL = 'https://yandex.uz/maps/org/182067572734';
 
 const SOCIALS = ['telegram', 'instagram', 'facebook'];
 const telHref = (phone) => `tel:${phone.replace(/[^\d+]/g, '')}`;
@@ -20,21 +24,8 @@ function External({ href, children, ...rest }) {
   );
 }
 
-/** Hozir (Toshkent vaqti bilan) ochiqmi */
-function isOpen(hours) {
-  const now = new Date(Date.now() + 5 * 3600000); // UTC+5
-  const day = now.getUTCDay() || 7;
-  const time = now.toISOString().slice(11, 16);
-  return hours.some((x) => x.from <= day && day <= x.to && x.open <= time && time < x.close);
-}
-
 function Hours({ hours, lang }) {
-  const [, tick] = useState(0);
-  useEffect(() => {
-    const id = setInterval(() => tick((n) => n + 1), 30000);
-    return () => clearInterval(id);
-  }, []);
-  const open = isOpen(hours);
+  const open = useOpenNow(hours);
   return (
     <div className="contacts__hours" role="group" aria-label={t('hours')}>
       <span className="contacts__ic"><Icon name="clock" /></span>
@@ -74,7 +65,7 @@ export default function Contacts() {
   return (
     <>
       <section className="contacts" aria-label={t('contacts')}>
-        <External className="contacts__address" href={`https://yandex.uz/maps/?text=${encodeURIComponent(shop.address.ru || address)}`}>
+        <External className="contacts__address" href={MAP_URL}>
           <span className="contacts__ic"><Icon name="pin" /></span>
           <span>{address}</span>
         </External>

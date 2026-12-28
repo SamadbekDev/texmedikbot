@@ -5,6 +5,8 @@ import App from './App.jsx';
 import { ShopProvider } from './store.jsx';
 import { initTelegram } from './lib/telegram.js';
 import './styles.css';
+import './designs.css';
+import './design5.css';
 
 initTelegram();
 

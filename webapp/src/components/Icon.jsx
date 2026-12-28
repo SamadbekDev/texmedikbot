@@ -82,6 +82,10 @@ const PATHS = {
   folder: <path d="M3 7a2 2 0 0 1 2-2h4l2 2.500h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />,
   edit: <path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" />,
   image: <path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 4M15.500 9h.01" />,
+  arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
+  shield: <path d="M12 3 5 6v5.500c0 4.500 3 7.800 7 9.500 4-1.700 7-5 7-9.500V6zM9 12l2.200 2.200L15.200 10" />,
+  grid: <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />,
+  wide: <path d="M4 4h16v10H4zM4 18h16M4 21h9" />,
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
   info: (
     <>

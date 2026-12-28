@@ -4,7 +4,7 @@ import Icon from './Icon.jsx';
 import { AddToCart, FavButton } from './ui.jsx';
 import { fmt } from '../lib/format.js';
 import { useShop } from '../store.jsx';
-import { tg } from '../lib/telegram.js';
+import { haptic, tg } from '../lib/telegram.js';
 import { t } from '../i18n/index.js';
 
 /** Mahsulot tafsilotlari — pastdan chiqadigan oyna */
@@ -35,6 +35,13 @@ export default function ProductSheet() {
   const catName = p ? categories.find((c) => c.id === p.categoryId)?.name : '';
   const credit = p?.imageCredits?.find((c) => c.image === images[slide]);
 
+  // Oxirgi rasmdan keyin birinchisiga qaytadi
+  const turn = (step) => {
+    const track = trackRef.current;
+    haptic('light');
+    track.scrollTo({ left: ((slide + step + images.length) % images.length) * track.clientWidth, behavior: 'smooth' });
+  };
+
   return (
     <div className={`sheet ${isOpen ? 'is-open' : ''}`} aria-hidden={!isOpen}>
       <div className="sheet__backdrop" onClick={close} />
@@ -56,11 +63,19 @@ export default function ProductSheet() {
                   ))}
                 </div>
                 {images.length > 1 && (
-                  <div className="gallery__dots">
-                    {images.map((src, i) => (
-                      <i key={src} className={i === slide ? 'is-active' : ''} />
-                    ))}
-                  </div>
+                  <>
+                    <button type="button" className="gallery__nav is-prev" aria-label={t('prevImage')} onClick={() => turn(-1)}>
+                      <Icon name="chevron" />
+                    </button>
+                    <button type="button" className="gallery__nav is-next" aria-label={t('nextImage')} onClick={() => turn(1)}>
+                      <Icon name="chevron" />
+                    </button>
+                    <div className="gallery__dots">
+                      {images.map((src, i) => (
+                        <i key={src} className={i === slide ? 'is-active' : ''} />
+                      ))}
+                    </div>
+                  </>
                 )}
               </div>
               {credit && (

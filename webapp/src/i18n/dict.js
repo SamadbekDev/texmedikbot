@@ -93,7 +93,31 @@ export default {
   resetFilter: ['Filtrni tozalash', 'Сбросить фильтр', 'Clear filters'],
   goToCart: ["Savatga o'tish", 'В корзину', 'Go to cart'],
 
+  // Bosh menyu dizayni
+  design: ['Dizayn', 'Дизайн', 'Design'],
+  'design.1': ['Oddiy kartochka', 'Обычная карточка', 'Standard card'],
+  'design.2': ['Tavsif rasmda', 'Описание на фото', 'Text on the image'],
+  'design.3': ["Oddiy kartochka, ko'k", 'Обычная карточка, синяя', 'Standard card, blue'],
+  'design.4': ['Tavsif rasmda, yashil', 'Описание на фото, зелёный', 'Text on the image, green'],
+
+  'design.5': ['MedTech Studio', 'MedTech Studio', 'MedTech Studio'],
+  featured: ['Tanlangan uskunalar', 'Избранное оборудование', 'Featured equipment'],
+  view: ["Ko'rish", 'Смотреть', 'View'],
+  specs: ['Tezkor xususiyatlar', 'Кратко о товаре', 'Quick specs'],
+  imageN: [(i, n) => `${i}-rasm, jami ${n}`, (i, n) => `Фото ${i} из ${n}`, (i, n) => `Image ${i} of ${n}`],
+  density: ["Ko'rinish", 'Вид', 'View'],
+  viewCompact: ['Ixcham', 'Компактно', 'Compact'],
+  viewWide: ['Yirik', 'Крупно', 'Large'],
+  catalogCount: [() => 'ta mahsulot', (n) => ruPlural(n, 'товар', 'товара', 'товаров'), (n) => (n === 1 ? 'product' : 'products')],
+  nCategories: [
+    (n) => `${n} ta bo'lim`,
+    (n) => `${n} ${ruPlural(n, 'раздел', 'раздела', 'разделов')}`,
+    (n) => `${n} ${n === 1 ? 'category' : 'categories'}`,
+  ],
+  certified: ['Sertifikatlangan yetkazib berish', 'Сертифицированная поставка', 'Certified supply'],
+
   // Mahsulot
+  price: ['Narxi', 'Цена', 'Price'],
   addToCart: ['Savatga', 'В корзину', 'Add to cart'],
   decrease: ['Kamaytirish', 'Уменьшить', 'Decrease'],
   increase: ["Ko'paytirish", 'Увеличить', 'Increase'],
@@ -103,6 +127,8 @@ export default {
   themeDark: ["Tungi rejim", 'Тёмная тема', 'Dark mode'],
   themeLight: ["Yorug' rejim", 'Светлая тема', 'Light mode'],
   inStock: ['Sotuvda mavjud', 'В наличии', 'In stock'],
+  prevImage: ['Oldingi rasm', 'Предыдущее фото', 'Previous image'],
+  nextImage: ['Keyingi rasm', 'Следующее фото', 'Next image'],
   description: ['Tavsifi', 'Описание', 'Description'],
 
   // Qisqa xabarlar

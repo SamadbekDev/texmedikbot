@@ -1,17 +1,14 @@
-import { memo, useRef } from 'react';
+import { memo } from 'react';
 import ProductImg from './ProductImg.jsx';
-import Icon from './Icon.jsx';
-import { FavButton, QtyPill } from './ui.jsx';
+import { CardCart, FavButton } from './ui.jsx';
 import { fmt } from '../lib/format.js';
 import { haptic } from '../lib/telegram.js';
 import { t } from '../i18n/index.js';
 import { useShop } from '../store.jsx';
 
 function ProductCard({ product, index }) {
-  const { open, categories, cart, setQty } = useShop();
-  const qty = cart[product.id] || 0;
+  const { open, categories } = useShop();
   const sub = product.description?.trim().split('\n')[0] || categories.find((c) => c.id === product.categoryId)?.name;
-  const added = useRef(false); // shu yerda qo'shildi — son ochiq holda chiqadi
   const show = () => {
     haptic('light');
     open(product.id);
@@ -32,22 +29,7 @@ function ProductCard({ product, index }) {
           {fmt(product.price)} <small>{t('currency')}</small>
         </div>
         <div className="card__action">
-          {qty ? (
-            <QtyPill id={product.id} startOpen={added.current} />
-          ) : (
-            <button
-              type="button"
-              className="btn btn--primary btn--block"
-              onClick={() => {
-                haptic('medium');
-                added.current = true;
-                setQty(product.id, 1);
-              }}
-            >
-              <Icon name="cart" />
-              <span>{t('addToCart')}</span>
-            </button>
-          )}
+          <CardCart id={product.id} />
         </div>
       </div>
     </article>

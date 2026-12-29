@@ -146,7 +146,6 @@ export function openStorage(dir) {
         return readFileSync(file);
       } finally { rmSync(file, { force: true }); }
     },
-    close: () => db.close(),
   };
 }
 

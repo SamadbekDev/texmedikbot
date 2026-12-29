@@ -43,7 +43,7 @@ export default function ProductSheet() {
   };
 
   return (
-    <div className={`sheet ${isOpen ? 'is-open' : ''}`} aria-hidden={!isOpen}>
+    <div className={`sheet ${isOpen ? 'is-open' : ''}`} inert={!isOpen}>
       <div className="sheet__backdrop" onClick={close} />
       <div className="sheet__panel" role="dialog" aria-modal="true" ref={panelRef}>
         <button type="button" className="sheet__close" onClick={close} aria-label={t('close')}>
@@ -111,7 +111,7 @@ export default function ProductSheet() {
               <div className="sheet__footer">
                 <FavButton id={p.id} className="fav-big" />
                 <div>
-                  <AddToCart product={p} size="lg" />
+                  <AddToCart product={p} large />
                 </div>
                 {cart[p.id] > 0 && (
                   <button

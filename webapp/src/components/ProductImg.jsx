@@ -52,7 +52,7 @@ function analyse(img) {
   return { white: false, fill: `url(${out.toDataURL('image/jpeg', 0.8)})` };
 }
 
-export default function ProductImg({ src = 'img/icon.svg', alt, onRatio }) {
+export default function ProductImg({ src = 'img/icon.svg', alt }) {
   const [look, setLook] = useState(() => cache.get(src));
   const [failed, setFailed] = useState(false);
   return (
@@ -73,12 +73,10 @@ export default function ProductImg({ src = 'img/icon.svg', alt, onRatio }) {
           } catch {} // rasm boshqa domenda bo'lsa ranglarni o'qib bo'lmaydi
           cache.set(src, next);
           setLook(next);
-          onRatio?.(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight);
         }}
         onError={() => {
           setFailed(true);
           setLook({ white: true });
-          onRatio?.(1);
         }}
       />
     </span>

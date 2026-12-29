@@ -103,7 +103,7 @@ export default function Admin() {
   );
 }
 
-export function Loading() {
+function Loading() {
   return (
     <div className="admin-loading">
       <span className="spinner" />

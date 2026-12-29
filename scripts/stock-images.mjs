@@ -29,8 +29,8 @@ async function download(url, dest) {
   return false;
 }
 
-/** products.json dagi mahsulotlarga stok rasmlarni qo'llaydi (rasmlar papkada bo'lishi kerak) */
-export async function applyStockImages(data, { fetchMissing = true } = {}) {
+/** products.json dagi mahsulotlarga stok rasmlarni qo'llaydi (yo'q rasmlarni yuklab oladi) */
+export async function applyStockImages(data) {
   const picks = JSON.parse(await readFile(PICKS, 'utf8'));
   await mkdir(IMG_DIR, { recursive: true });
   let n = 0;
@@ -48,7 +48,7 @@ export async function applyStockImages(data, { fetchMissing = true } = {}) {
     for (const [i, s] of list.entries()) {
       const ext = (s.thumb.match(/\.(jpe?g|png)(\?|$)/i) || [, 'jpg'])[1].toLowerCase().replace('jpeg', 'jpg');
       const file = `${p.id}_${i}.${ext}`;
-      const ok = fetchMissing ? await download(s.thumb, path.join(IMG_DIR, file)) : true;
+      const ok = await download(s.thumb, path.join(IMG_DIR, file));
       if (!ok) continue;
       stock.push(`img/stock/${file}`);
       credits.push({

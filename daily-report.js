@@ -4,7 +4,7 @@ const HOUR = 3600000;
 const RETRY = 5 * 60000;
 
 /** Oxirgi yuborilishi kerak bo'lgan kun: soat kelmagan bo'lsa — kecha */
-export const dueDay = (now, hour) => new Date(now + (5 - hour) * HOUR).toISOString().slice(0, 10);
+const dueDay = (now, hour) => new Date(now + (5 - hour) * HOUR).toISOString().slice(0, 10);
 
 /**
  * kinds(chatId) — shu chatga yuboriladigan fayllar.

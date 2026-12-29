@@ -3,12 +3,27 @@ import Icon from '../components/Icon.jsx';
 import { BottomBar } from '../components/ui.jsx';
 import { API_BASE, formatPhone, moneyTxt, phoneValid } from '../lib/format.js';
 import { apiProfile } from '../lib/profile.js';
+import { storage } from '../lib/storage.js';
 import { alertDialog, haptic, supports, tg } from '../lib/telegram.js';
 import { getLang, t } from '../i18n/index.js';
 import { useShop, useToast } from '../store.jsx';
 
 // Xarita kutubxonasi faqat joylashuv yuborilganda yuklanadi
 const LocationMap = lazy(() => import('../components/LocationMap.jsx'));
+
+/**
+ * Buyurtma kaliti: server shu kalit bilan kelgan buyurtmani faqat bir marta ochadi.
+ * Yuborish uzilib qolsa, xuddi shu buyurtma bir soat ichida o'sha kalit bilan qayta ketadi (ilova qayta ochilsa ham).
+ */
+const KEY_TTL = 60 * 60000;
+function orderKey(content) {
+  const last = storage.get('orderTry', null);
+  if (last?.content === content && Date.now() - last.at < KEY_TTL) return last.key;
+  const key = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('');
+  storage.set('orderTry', { key, content, at: Date.now() });
+  return key;
+}
+const forgetOrderKey = () => storage.set('orderTry', null);
 
 function Field({ label, required, error, errorText, children, id }) {
   return (
@@ -176,6 +191,7 @@ export default function Checkout() {
       clientTotal: cartTotal,
       lang: getLang(),
     };
+    order.key = orderKey(JSON.stringify([items, order.delivery, order.name, order.phone, order.payment, location]));
     setSubmitting(true);
     try {
       const r = await fetch(API_BASE + '/api/order', {
@@ -186,6 +202,7 @@ export default function Checkout() {
       const res = await r.json().catch(() => null);
       if (r.status === 409) await loadCatalog(); // narx o'zgargan — ekrandagi summani yangilaymiz
       if (!r.ok) throw Object.assign(new Error(res?.error || 'HTTP ' + r.status), { user: !!res?.error });
+      forgetOrderKey();
       haptic('success');
       ordered(res || {});
     } catch (err) {
@@ -200,8 +217,10 @@ export default function Checkout() {
           pay: order.payment,
           l: order.location,
           g: order.lang,
+          k: order.key,
         });
         if (compact.length < 4000) {
+          forgetOrderKey();
           clearCart();
           tg.sendData(compact); // ilova yopiladi, tasdiq bot chatida keladi
           return;

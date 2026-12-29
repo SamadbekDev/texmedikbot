@@ -41,7 +41,7 @@ export function setTheme(theme) {
   applyTheme();
 }
 
-export function applyTheme() {
+function applyTheme() {
   const picked = canPickTheme && storage.get('theme', null); // tanlanmagan bo'lsa — qurilma mavzusi
   const dark = inTelegramApp ? tg.colorScheme === 'dark' : picked ? picked === 'dark' : !!systemDark?.matches;
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';

@@ -39,7 +39,7 @@ export default function Favorites() {
         {list.map((p, i) => (
           <div className="row" key={p.id} style={{ animationDelay: `${i * 30}ms` }}>
             <button type="button" className="row__img" onClick={() => open(p.id)}>
-              <Img src={p.images[0]} alt={p.name} className="is-loaded" />
+              <Img src={p.images[0]} alt={p.name} />
             </button>
             <div className="row__info">
               <div className="row__top">
@@ -53,7 +53,7 @@ export default function Favorites() {
               <div className="row__sum">{moneyTxt(p.price)}</div>
               <div className="row__bottom">
                 <div style={{ flex: 1, maxWidth: 160 }}>
-                  <AddToCart product={p} size="sm" />
+                  <AddToCart product={p} />
                 </div>
               </div>
             </div>

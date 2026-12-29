@@ -94,14 +94,7 @@ export default {
   openCart: ["Savatga o'tish", 'Перейти в корзину', 'Go to cart'],
   goToCart: ["Savatga o'tish", 'В корзину', 'Go to cart'],
 
-  // Bosh menyu dizayni
-  design: ['Dizayn', 'Дизайн', 'Design'],
-  'design.1': ['Oddiy kartochka', 'Обычная карточка', 'Standard card'],
-  'design.2': ['Tavsif rasmda', 'Описание на фото', 'Text on the image'],
-  'design.3': ["Oddiy kartochka, ko'k", 'Обычная карточка, синяя', 'Standard card, blue'],
-  'design.4': ['Tavsif rasmda, yashil', 'Описание на фото, зелёный', 'Text on the image, green'],
-
-  'design.5': ['MedTech Studio', 'MedTech Studio', 'MedTech Studio'],
+  // Vitrina va kartochkalar
   featured: ['Tanlangan uskunalar', 'Избранное оборудование', 'Featured equipment'],
   view: ["Ko'rish", 'Смотреть', 'View'],
   specs: ['Tezkor xususiyatlar', 'Кратко о товаре', 'Quick specs'],
@@ -118,7 +111,6 @@ export default {
   certified: ['Sertifikatlangan yetkazib berish', 'Сертифицированная поставка', 'Certified supply'],
 
   // Mahsulot
-  price: ['Narxi', 'Цена', 'Price'],
   addToCart: ['Savatga', 'В корзину', 'Add to cart'],
   decrease: ['Kamaytirish', 'Уменьшить', 'Decrease'],
   increase: ["Ko'paytirish", 'Увеличить', 'Increase'],

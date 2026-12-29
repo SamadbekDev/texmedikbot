@@ -206,7 +206,7 @@ export function ShopProvider({ children }) {
       const r = await fetch(API_BASE + '/api/orders', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...identity(), lang: getLang() }),
+        body: JSON.stringify(identity()),
       });
       if (r.status === 401) return setOrdersStatus('unauth');
       if (!r.ok) throw new Error();

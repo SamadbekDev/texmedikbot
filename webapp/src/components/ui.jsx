@@ -4,32 +4,26 @@ import { useShop } from '../store.jsx';
 import { haptic } from '../lib/telegram.js';
 import { t } from '../i18n/index.js';
 
-/** Rasm: yuklanganda silliq paydo bo'ladi */
-export function Img({ src, alt, className = '', eager = false }) {
-  const [loaded, setLoaded] = useState(false);
+/** Kichik rasm (savat, sevimlilar, admin ro'yxati); ochilmasa xira bo'lib turadi */
+export function Img({ src, alt }) {
   const [failed, setFailed] = useState(false);
   return (
     <img
       src={src || 'img/icon.svg'}
       alt={alt}
-      loading={eager ? 'eager' : 'lazy'}
+      loading="lazy"
       decoding="async"
-      className={`${className} ${loaded ? 'is-loaded' : ''}`}
       style={failed ? { opacity: 0.25 } : undefined}
-      onLoad={() => setLoaded(true)}
-      onError={() => {
-        setLoaded(true);
-        setFailed(true);
-      }}
+      onError={() => setFailed(true)}
     />
   );
 }
 
 /** − son + boshqaruvi */
-export function Stepper({ id, qty, size = '' }) {
+export function Stepper({ id, qty, large = false }) {
   const { setQty } = useShop();
   return (
-    <div className={`stepper ${size ? 'stepper--' + size : ''}`}>
+    <div className={`stepper ${large ? 'stepper--lg' : ''}`}>
       <button
         type="button"
         aria-label={t('decrease')}
@@ -62,7 +56,7 @@ const QTY_OPEN_MS = 5000;
  * 5 soniya tegilmasa faqat son qoladi va keyingi o'zgarishgacha (yoki son bosilguncha) yopiq turadi.
  * Kompyuterda sichqoncha ustiga kelganda ochiladi, ketganda yopiladi.
  */
-export function QtyPill({ id, startOpen = false }) {
+function QtyPill({ id, startOpen = false }) {
   const { cart, setQty } = useShop();
   const qty = cart[id] || 0;
   const [opened, setOpen] = useState(startOpen);
@@ -143,14 +137,14 @@ export function CardCart({ id }) {
 }
 
 /** "Savatga" tugmasi — bosilgandan keyin stepperga aylanadi */
-export function AddToCart({ product, size = '' }) {
+export function AddToCart({ product, large = false }) {
   const { cart, setQty } = useShop();
   const qty = cart[product.id] || 0;
-  if (qty) return <Stepper id={product.id} qty={qty} size={size} />;
+  if (qty) return <Stepper id={product.id} qty={qty} large={large} />;
   return (
     <button
       type="button"
-      className={`btn btn--primary btn--block ${size === 'lg' ? 'btn--lg' : ''}`}
+      className={`btn btn--primary btn--block ${large ? 'btn--lg' : ''}`}
       onClick={() => {
         haptic('medium');
         setQty(product.id, 1);
@@ -202,10 +196,10 @@ export function Empty({ icon, title, text, action, onAction }) {
   );
 }
 
-export function SkeletonGrid({ count = 6, poster = false }) {
+export function SkeletonGrid({ wide }) {
   return (
-    <div className={`grid ${poster ? 'grid--poster' : ''}`} style={{ marginTop: 12 }}>
-      {Array.from({ length: count }, (_, i) => (
+    <div className={`grid ${wide ? 'is-wide' : ''}`} style={{ marginTop: 12 }}>
+      {Array.from({ length: 6 }, (_, i) => (
         <div className="skel" key={i}>
           <div className="skel__img" />
           <div className="skel__line" />

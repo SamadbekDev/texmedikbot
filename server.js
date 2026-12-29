@@ -530,13 +530,13 @@ async function sendReceipt(o, userId, lang) {
 }
 
 // Mini app uchun buyurtma ma'lumoti (ichki maydonlarsiz)
-function publicOrder(o, lang) {
+function publicOrder(o) {
   const times = stepTimes(o);
   return {
     id: o.id,
     createdAt: o.createdAt,
     status: o.status,
-    steps: STEPS.map((i) => ({ label: t(lang, `step.${i}`), at: times[i] || null })),
+    steps: STEPS.map((i) => ({ at: times[i] || null })),
     step: o.status === 'canceled' ? -1 : STEP_INDEX[o.status] ?? 1,
     canConfirm: canConfirm(o),
     items: o.items.map(({ cost, ...x }) => x), // tan narx mijozga bormasin
@@ -545,7 +545,6 @@ function publicOrder(o, lang) {
     delivery: o.delivery,
     name: o.name,
     phone: o.phone,
-    problemAt: o.problemAt || null,
     botUrl: botLink(o),
   };
 }
@@ -623,7 +622,15 @@ async function refreshAdminCards(o) {
 }
 
 async function placeOrder(user, input, lang, webIp) {
+  // Javob mijozga yetib bormay, buyurtma qayta yuborilgan bo'lsa (yoki sendData orqali ham kelsa) — ikkinchisi ochilmaydi
+  const key = /^[\w-]{16,64}$/.test(input.key) ? input.key : null;
+  const placed = key && db.orders.find((o) => o.key === key && (user ? o.user?.id === user.id : o.web));
+  if (placed) {
+    console.log(`🔁 Buyurtma №${placed.id} qayta yuborildi — takrori ochilmadi`);
+    return placed;
+  }
   const order = buildOrder(user, input, lang);
+  if (key) order.key = key;
   if (webIp) {
     checkWebOrder(order, webIp, lang);
     order.web = true;
@@ -738,7 +745,7 @@ async function onMessage(m) {
     try {
       const raw = JSON.parse(m.web_app_data.data);
       // ilovada tanlangan til (g) — foydalanuvchi botda hali til tanlamagan bo'lsa ham to'g'ri bo'ladi
-      const input = { items: (raw.i || []).map(([id, qty]) => ({ id, qty })), delivery: raw.d, name: raw.n, phone: raw.p, payment: raw.pay, location: raw.l };
+      const input = { items: (raw.i || []).map(([id, qty]) => ({ id, qty })), delivery: raw.d, name: raw.n, phone: raw.p, payment: raw.pay, location: raw.l, key: raw.k };
       await placeOrder(m.from, input, isLang(raw.g) ? raw.g : lang);
     } catch (e) {
       await safe(tg('sendMessage', { chat_id: chat, text: t(lang, 'orderFailed', e.message) }));
@@ -994,17 +1001,28 @@ function readBody(req, limit = 64 * 1024) {
   return new Promise((resolve, reject) => {
     let size = 0; const chunks = [];
     req.on('data', (c) => { size += c.length; if (size > limit) { reject(Object.assign(new Error('too large'), { status: 413 })); req.destroy(); } else chunks.push(c); });
-    req.on('end', () => { try { resolve(JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}')); } catch (e) { reject(e); } });
+    req.on('end', () => {
+      try {
+        const body = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}');
+        if (!body || typeof body !== 'object') throw new Error();
+        resolve(body);
+      } catch { reject(Object.assign(new Error('bad request'), { status: 400 })); }
+    });
     req.on('error', reject);
   });
 }
 
 const server = http.createServer(async (req, res) => {
-  const url = new URL(req.url, 'http://x');
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   if (req.method === 'OPTIONS') return send(res, 204, '');
+  // Buzuq manzil (masalan «//» yoki «/%») serverni to'xtatib qo'ymasin
+  let url, pathname;
+  try {
+    url = new URL(req.url, 'http://x');
+    pathname = decodeURIComponent(url.pathname);
+  } catch { return send(res, 400, { error: 'bad request' }); }
   let lang = 'uz'; // xato matnlari uchun
 
   try {
@@ -1052,7 +1070,7 @@ const server = http.createServer(async (req, res) => {
       if (BOT_TOKEN && !user && body.initData) return send(res, 401, { error: t(lang, 'openInTelegram') });
       const webIp = user ? null : req.headers['cf-connecting-ip'] || req.socket.remoteAddress;
       const order = await placeOrder(user, body.order || {}, lang, webIp);
-      return send(res, 200, { ok: true, orderId: order.id, total: order.total, link: order.link, botUrl: botLink(order) }, { 'Cache-Control': 'no-store' });
+      return send(res, 200, { ok: true, orderId: order.id, link: order.link, botUrl: botLink(order) }, { 'Cache-Control': 'no-store' });
     }
     if (url.pathname === '/api/profile' && req.method === 'POST') {
       const body = await readBody(req);
@@ -1074,8 +1092,7 @@ const server = http.createServer(async (req, res) => {
       const user = verifyInitData(body.initData);
       const own = ownOrders(body, user);
       if (!own) return send(res, 401, { error: 'unauthorized' });
-      lang = user ? langOf(user.id, user) : isLang(body.lang) ? body.lang : 'uz';
-      return send(res, 200, { orders: own.slice(-50).reverse().map((o) => publicOrder(o, lang)) }, { 'Cache-Control': 'no-store' });
+      return send(res, 200, { orders: own.slice(-50).reverse().map(publicOrder) }, { 'Cache-Control': 'no-store' });
     }
     if (url.pathname === '/api/orders/confirm' && req.method === 'POST') {
       const body = await readBody(req);
@@ -1087,7 +1104,7 @@ const server = http.createServer(async (req, res) => {
       if (!order) return send(res, 404, { error: t(lang, 'notFound') });
       if (!canConfirm(order)) return send(res, 400, { error: t(lang, 'notShippedOrClosed') });
       await confirmReceived(order, user?.first_name);
-      return send(res, 200, { ok: true, order: publicOrder(order, lang) });
+      return send(res, 200, { ok: true, order: publicOrder(order) });
     }
     if (url.pathname === '/api/orders/receipt' && req.method === 'POST') {
       const body = await readBody(req);
@@ -1113,7 +1130,7 @@ const server = http.createServer(async (req, res) => {
 
     // Statik fayllar
     if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, { error: 'method' });
-    let rel = decodeURIComponent(url.pathname);
+    let rel = pathname;
     if (rel.endsWith('/')) rel += 'index.html';
     let file = null;
     const upload = rel.match(/^\/img\/uploads\/([\w-]+\.(?:jpg|png|webp))$/);
@@ -1132,7 +1149,7 @@ const server = http.createServer(async (req, res) => {
       'Cache-Control': cache,
     });
     if (req.method === 'HEAD') return res.end();
-    createReadStream(file).pipe(res);
+    createReadStream(file).on('error', () => res.destroy()).pipe(res);
   } catch (e) {
     const status = e.status || 500;
     if (status >= 500) console.error(e);

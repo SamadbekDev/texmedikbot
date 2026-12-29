@@ -3,7 +3,6 @@ import ProductImg from './ProductImg.jsx';
 import Icon from './Icon.jsx';
 import { CardCart, FavButton } from './ui.jsx';
 import { fmt } from '../lib/format.js';
-import { parseDescription } from '../lib/poster.js';
 import { haptic } from '../lib/telegram.js';
 import { t } from '../i18n/index.js';
 import { useShop } from '../store.jsx';
@@ -19,7 +18,15 @@ export function trackGlow(e) {
   el.style.setProperty('--my', `${e.clientY - box.top}px`);
 }
 
-/** 5-dizayn «MedTech Studio» kartochkasi: rasmlarni varaqlash, tezkor xususiyatlar pardasi, kursor yorug'ligi */
+/** Tavsif → { points: ro'yxat bandlari (4 tagacha), text: oddiy matn } */
+function parseDescription(description) {
+  const lines = (description || '').split('\n').map((s) => s.trim()).filter(Boolean);
+  const bullet = /^[•\-–—]\s*/;
+  const points = lines.filter((s) => bullet.test(s)).map((s) => s.replace(bullet, ''));
+  return { points: points.slice(0, 4), text: lines.join(' ') };
+}
+
+/** Bosh sahifa kartochkasi: rasmlarni varaqlash, tezkor xususiyatlar pardasi, kursor yorug'ligi */
 function StudioCard({ product, index }) {
   const { open, categories } = useShop();
   const images = product.images.length ? product.images.slice(0, MAX_IMAGES) : [undefined];
@@ -51,7 +58,7 @@ function StudioCard({ product, index }) {
   return (
     <article className="s-card" style={{ animationDelay: `${Math.min(index, 12) * 25}ms` }} onPointerMove={trackGlow}>
       <div
-        className={`s-media ${peek ? 'is-peek' : ''}`}
+        className="s-media"
         onPointerEnter={(e) => e.pointerType === 'mouse' && setArmed(true)}
         onPointerMove={scrub}
         onPointerLeave={(e) => e.pointerType === 'mouse' && setShot(0)}

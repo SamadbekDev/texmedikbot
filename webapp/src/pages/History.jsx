@@ -125,7 +125,7 @@ function Receipt({ order, highlight }) {
       <div className="receipt__cut" aria-hidden="true" />
 
       {open ? (
-        <div className="receipt__body">
+        <div>
           <div className="receipt__items">
             {order.items.map((x) => (
               <div className="receipt__item" key={x.id}>

@@ -101,10 +101,10 @@ Baza hali yo'q bo'lsa, server katalogni birinchi ishga tushganda `webapp/public/
   - `admin/` — admin panel (alohida yuklanadi)
   - `main.jsx`, `App.jsx` — kirish nuqtasi, navigatsiya, Telegram «Orqaga» tugmasi
   - `store.jsx` — umumiy holat (savat, sevimlilar, forma), localStorage ga saqlash
-  - `pages/` — Home, Favorites, Cart, Checkout, Success
-  - `components/` — ProductCard, ProductSheet, TabBar/TopBar, Stepper, ikonalar
-  - `lib/` — Telegram yordamchilari, formatlash
-  - `styles.css` — dizayn (yorug'/qorong'i mavzu, 320px dan desktopgacha)
+  - `pages/` — Home, Favorites, Cart, Checkout, Success, History
+  - `components/` — StudioHero (vitrina), StudioCard (kartochka), ProductSheet, TabBar/TopBar, Stepper, ikonalar
+  - `lib/` — Telegram yordamchilari, formatlash, klaviatura (`keyboard.js`)
+  - `styles.css` — ranglar va umumiy elementlar (yorug'/qorong'i mavzu, 320px dan desktopgacha), `studio.css` — bosh sahifa dizayni
 - `webapp/public/` — `data/products.json` va mahsulot rasmlari.
 - `scripts/scrape.mjs` — saytdan mahsulotlarni yig'ish.
 - `storage.js` — SQLite baza (`data/texmedik.db`, avtomatik yaratiladi).

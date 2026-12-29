@@ -41,7 +41,7 @@ export default function Cart() {
           {cartItems.map(({ p, qty }, i) => (
             <div className="row" key={p.id} style={{ animationDelay: `${i * 30}ms` }}>
               <button type="button" className="row__img" onClick={() => open(p.id)}>
-                <Img src={p.images[0]} alt={p.name} className="is-loaded" />
+                <Img src={p.images[0]} alt={p.name} />
               </button>
               <div className="row__info">
                 <div className="row__top">
@@ -65,7 +65,7 @@ export default function Cart() {
                   {moneyTxt(p.price)} × {qty}
                 </div>
                 <div className="row__bottom">
-                  <Stepper id={p.id} qty={qty} size="sm" />
+                  <Stepper id={p.id} qty={qty} />
                   <div className="row__sum">{moneyTxt(p.price * qty)}</div>
                 </div>
               </div>

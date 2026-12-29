@@ -20,7 +20,7 @@ function pickFeatured(products) {
   return [...best, ...sorted.filter((p) => !best.includes(p))].slice(0, SLIDES);
 }
 
-/** 5-dizayn: bosh sahifa vitrinasi. visible=false bo'lsa silliq yig'iladi (qidiruv yoki kategoriya tanlanganda) */
+/** Bosh sahifa vitrinasi. visible=false bo'lsa silliq yig'iladi (qidiruv yoki kategoriya tanlanganda) */
 function StudioHero({ visible, onCategory }) {
   const { products, categories, shop, lang, openSheet } = useShop();
   const biggest = useMemo(() => [...categories].sort((a, b) => b.count - a.count)[0], [categories]);
@@ -31,7 +31,7 @@ function StudioHero({ visible, onCategory }) {
         <div className="s-bento">
           <Spotlight products={products} categories={categories} visible={visible} />
           {shop && <Status hours={shop.hours || []} lang={lang} onCall={() => openSheet('call')} />}
-          <section className="s-tile s-tile--catalog" onPointerMove={trackGlow}>
+          <section className="s-tile" onPointerMove={trackGlow}>
             <div className="s-tile__num">
               <strong>{products.length}</strong>
               <span>
@@ -62,7 +62,7 @@ function StudioHero({ visible, onCategory }) {
 function Status({ hours, lang, onCall }) {
   const open = useOpenNow(hours);
   return (
-    <section className="s-tile s-tile--status" onPointerMove={trackGlow}>
+    <section className="s-tile" onPointerMove={trackGlow}>
       {hours.length > 0 && (
         <>
           <div className={`s-live ${open ? 'is-open' : ''}`}>

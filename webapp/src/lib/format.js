@@ -21,5 +21,5 @@ export function phoneValid(v) {
 
 export const API_BASE = (import.meta.env.VITE_API_BASE || '').replace(/\/$/, '');
 
-/** Admin yuklagan rasmlar API serverida turadi, qolganlari — ilova bilan birga */
-export const imgSrc = (src) => (API_BASE && src?.startsWith('img/uploads/') ? `${API_BASE}/${src}` : src);
+/** Admin yuklagan rasm va storislar API serverida turadi, qolganlari — ilova bilan birga */
+export const imgSrc = (src) => (API_BASE && /^(img\/uploads|stories)\//.test(src) ? `${API_BASE}/${src}` : src);

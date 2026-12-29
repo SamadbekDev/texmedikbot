@@ -48,6 +48,59 @@ export async function downloadFile(kind) {
   }
 }
 
+/** Videodan bitta kadr → base64 JPEG; ocholmasa null (muqovasiz ham yuklanadi) */
+async function videoPoster(file) {
+  const url = URL.createObjectURL(file);
+  const video = document.createElement('video');
+  const wait = (event) =>
+    new Promise((resolve, reject) => {
+      video.addEventListener(event, resolve, { once: true });
+      video.addEventListener('error', reject, { once: true });
+      setTimeout(reject, 8000);
+    });
+  try {
+    Object.assign(video, { muted: true, playsInline: true, preload: 'auto' });
+    const loaded = wait('loadeddata');
+    video.src = url;
+    video.load();
+    await loaded;
+    const seeked = wait('seeked');
+    video.currentTime = Math.min(0.5, (video.duration || 0) / 2); // birinchi kadr ko'pincha qora bo'ladi
+    await seeked;
+    const k = Math.min(1, 960 / Math.max(video.videoWidth, video.videoHeight));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(video.videoWidth * k);
+    canvas.height = Math.round(video.videoHeight * k);
+    canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL('image/jpeg', 0.88).split(',')[1];
+  } catch {
+    return null;
+  } finally {
+    video.removeAttribute('src');
+    video.load();
+    URL.revokeObjectURL(url);
+  }
+}
+
+/** Storis yuklash: avval muqova va ruxsat, keyin videoning o'zi. onProgress(0..1) → { stories } */
+export async function uploadStory(file, onProgress, signal) {
+  const poster = await videoPoster(file);
+  const { token } = await adminApi('story/start', { poster, size: file.size });
+  if (signal.aborted) throw new Error();
+  return new Promise((resolve, reject) => {
+    const x = new XMLHttpRequest(); // fetch yuklash foizini bildirmaydi
+    x.open('POST', `${API_BASE}/api/story-upload?token=${token}&lang=${getLang()}`);
+    x.setRequestHeader('Content-Type', 'application/octet-stream');
+    x.responseType = 'json';
+    x.upload.onprogress = (e) => e.lengthComputable && onProgress(e.loaded / e.total);
+    x.onload = () => (x.status === 200 && x.response ? resolve(x.response) : reject(new Error(x.response?.error || t('error'))));
+    x.onerror = () => reject(new Error(t('loadFailedText')));
+    x.onabort = () => reject(new Error());
+    signal.addEventListener('abort', () => x.abort());
+    x.send(file);
+  });
+}
+
 export const nameIn = (v) => v?.[getLang()] || v?.uz || '';
 
 /** 12 500 000 → «12,5 mln» (grafik o'qi uchun) */

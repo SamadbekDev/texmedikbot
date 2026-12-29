@@ -11,7 +11,7 @@ export default defineConfig({
     port: 5173,
     host: true,
     // `npm run dev` paytida API so'rovlari Node serverga (server.js) uzatiladi
-    proxy: { '/api': 'http://localhost:3000', '/img/uploads': 'http://localhost:3000' },
+    proxy: { '/api': 'http://localhost:3000', '/img/uploads': 'http://localhost:3000', '/stories': 'http://localhost:3000' },
   },
   build: {
     outDir: '../dist',

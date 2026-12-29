@@ -10,7 +10,7 @@ import { tg } from './telegram.js';
 const GAP = 12; // maydon bilan klaviatura orasi
 const MIN_KEYBOARD = 120; // bundan kichik o'zgarish — brauzer paneli
 const GUESS = 0.45; // qurilma xabar bermasa — ekranning shuncha qismi
-const NOT_TEXT = ['checkbox', 'radio', 'file', 'button', 'submit', 'range', 'color'];
+const NOT_TEXT = ['checkbox', 'radio', 'file', 'button', 'submit', 'range', 'color', 'time'];
 
 const isField = (el) => el?.tagName === 'TEXTAREA' || (el?.tagName === 'INPUT' && !NOT_TEXT.includes(el.type));
 

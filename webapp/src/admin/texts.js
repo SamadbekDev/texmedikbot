@@ -144,6 +144,58 @@ addTexts({
   'adm.group': ['Guruh administratorlari', 'Администраторы группы', 'Group administrators'],
   'adm.removeAdminConfirm': [(n) => `${n} adminlikdan olinsinmi?`, (n) => `Убрать ${n} из администраторов?`, (n) => `Remove ${n} from administrators?`],
 
+  // Storislar
+  'adm.stories': ['Storislar', 'Истории', 'Stories'],
+  'adm.storyAdd': ["Video qo'shish", 'Добавить видео', 'Add video'],
+  'adm.storyUploading': [(p) => `Yuklanmoqda: ${p}%`, (p) => `Загрузка: ${p}%`, (p) => `Uploading: ${p}%`],
+  'adm.storyChecking': ['Tekshirilmoqda…', 'Проверка…', 'Checking…'],
+  'adm.storyHint': [
+    (n) => `Video bosh sahifada, qidiruv tepasida dumaloq bo'lib chiqadi va 24 soatdan keyin o'zi o'chadi. MP4, ${n} MB gacha, tik (9:16) video yaxshi ko'rinadi.`,
+    (n) => `Видео появится кружком на главной над поиском и само удалится через 24 часа. MP4 до ${n} МБ, лучше вертикальное (9:16).`,
+    (n) => `The video appears as a circle above the search and is deleted after 24 hours. MP4 up to ${n} MB, vertical (9:16) looks best.`,
+  ],
+  'adm.storyTooBig': [(n) => `Video ${n} MB dan katta bo'lmasin`, (n) => `Видео должно быть не больше ${n} МБ`, (n) => `The video must be under ${n} MB`],
+  'adm.storyDone': ["Storis qo'shildi", 'История добавлена', 'Story added'],
+  'adm.storyDelete': ["Storis o'chirilsinmi?", 'Удалить историю?', 'Delete this story?'],
+  'adm.storyLeft': [(h, m) => `Yana ${h} soat ${m} daqiqa ko'rinadi`, (h, m) => `Ещё ${h} ч. ${m} мин.`, (h, m) => `${h} h ${m} min left`],
+  'adm.noStories': ["Hozir storis yo'q", 'Историй сейчас нет', 'No stories right now'],
+  'adm.noStoriesText': ["Video qo'shsangiz, mijozlar uni bosh sahifada ko'radi.", 'Добавьте видео, и клиенты увидят его на главной.', 'Add a video and customers will see it on the home page.'],
+
+  // Do'kon ma'lumotlari
+  'adm.shop': ["Do'kon", 'Магазин', 'Store'],
+  'adm.addPhone': ["Raqam qo'shish", 'Добавить номер', 'Add number'],
+  'adm.phonesHint': ["Birinchi raqam asosiy bo'lib ko'rinadi.", 'Первый номер показывается как основной.', 'The first number is shown as the main one.'],
+  'adm.location': ['Manzil va xarita', 'Адрес и карта', 'Address and map'],
+  'adm.pointSet': [
+    "Mijoz manzilni bossa, xaritada shu nuqta ochiladi. Belgini surib yoki xaritaga bosib o'zgartiring.",
+    'При нажатии на адрес клиент увидит эту точку. Передвиньте метку или нажмите на карту, чтобы изменить её.',
+    'Tapping the address opens this point. Drag the pin or tap the map to change it.',
+  ],
+  'adm.pointDefault': [
+    "Hozir manzil bosilsa, do'konning Yandex xaritasidagi sahifasi ochiladi. Do'kon ko'chgan bo'lsa, yangi joyni tanlang.",
+    'Сейчас по нажатию на адрес открывается страница магазина на Яндекс Картах. Если магазин переехал, выберите новое место.',
+    'Tapping the address now opens the store page on Yandex Maps. If the store has moved, choose the new place.',
+  ],
+  'adm.hereNow': ['Hozirgi joyim', 'Я сейчас здесь', "I'm here now"],
+  'adm.pickOnMap': ['Xaritadan tanlash', 'Выбрать на карте', 'Pick on map'],
+  'adm.pointReset': ['Yandex sahifasi', 'Страница Яндекса', 'Yandex page'],
+  'adm.shopOldAddress': [
+    (l) => `Manzilning ${l} tarjimasi eskiligicha qoldi. Shunday saqlansinmi?`,
+    (l) => `Перевод адреса (${l}) остался старым. Сохранить так?`,
+    (l) => `The ${l} translation of the address is still the old one. Save anyway?`,
+  ],
+  'adm.day0': ['Dushanba', 'Понедельник', 'Monday'],
+  'adm.day1': ['Seshanba', 'Вторник', 'Tuesday'],
+  'adm.day2': ['Chorshanba', 'Среда', 'Wednesday'],
+  'adm.day3': ['Payshanba', 'Четверг', 'Thursday'],
+  'adm.day4': ['Juma', 'Пятница', 'Friday'],
+  'adm.day5': ['Shanba', 'Суббота', 'Saturday'],
+  'adm.day6': ['Yakshanba', 'Воскресенье', 'Sunday'],
+  'adm.dayOff': ['Dam olish', 'Выходной', 'Closed'],
+  'adm.opens': ['ochilish', 'открытие', 'opens'],
+  'adm.closes': ['yopilish', 'закрытие', 'closes'],
+  'adm.hoursErr': ["Yopilish vaqti ochilishdan keyin bo'lishi kerak", 'Время закрытия должно быть позже открытия', 'Closing time must be later than opening'],
+
   // Yuklab olish
   'adm.download': ['Yuklab olish', 'Скачать', 'Download'],
   'adm.file.stats': ['Hisobot (PDF)', 'Отчёт (PDF)', 'Report (PDF)'],

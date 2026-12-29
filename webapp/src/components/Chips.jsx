@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 
 /** Gorizontal tugmalar qatori: sensorda barmoq, kompyuterda chap tugma bilan surish yoki g'ildirak */
-export default function Chips({ children }) {
+export default function Chips({ children, className = '' }) {
   const ref = useRef(null);
   const dragged = useRef(false);
 
@@ -47,10 +47,10 @@ export default function Chips({ children }) {
 
   return (
     <div
-      className="chips"
+      className={`chips ${className}`}
       ref={ref}
       onClickCapture={(e) => {
-        // surib bo'lgandan keyingi "bosish" kategoriyani tanlab yubormasin
+        // surib bo'lgandan keyingi "bosish" tugmani bosib yubormasin
         if (!dragged.current) return;
         dragged.current = false;
         e.stopPropagation();

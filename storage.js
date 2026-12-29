@@ -119,11 +119,15 @@ export function openStorage(dir) {
     admins: load('admins').map(([, a]) => a),
     sessions: Object.fromEntries(load('sessions')),
     report: structuredClone(state.report ?? null),
+    shop: structuredClone(state.shop ?? null),
+    stories: structuredClone(state.stories ?? []),
 
     saveOrdersAndUsers: (orders, users) => save({ orders: byId(orders), users: Object.entries(users) }),
     saveAdmins: (admins) => save({ admins: byId(admins) }),
     saveSessions: (sessions) => save({ sessions: Object.entries(sessions) }),
     saveReport: (report) => saveState('report', report),
+    saveShop: (shop) => saveState('shop', shop),
+    saveStories: (stories) => saveState('stories', stories),
 
     /** null — katalog hali yaratilmagan */
     loadCatalog() {
@@ -133,7 +137,7 @@ export function openStorage(dir) {
     },
     saveCatalog: ({ categories, products, ...rest }) => saveState('catalog', rest, { categories: byId(categories), products: byId(products) }),
 
-    /** Zaxira uchun bazaning to'liq nusxasi (Buffer) — kirish sessiyalari va hisobot holatisiz */
+    /** Zaxira uchun bazaning to'liq nusxasi (Buffer) — kirish sessiyalari, hisobot holati va storislarsiz */
     snapshot() {
       const file = path.join(dir, `zaxira-${process.pid}-${Date.now()}.tmp`);
       try {
@@ -141,7 +145,7 @@ export function openStorage(dir) {
         const copy = new DatabaseSync(file);
         try {
           // oxirgi VACUUM — o'chirilgan sessiyalar fayl ichida ham qolmasligi uchun
-          copy.exec("DELETE FROM sessions; DELETE FROM state WHERE id = 'report'; VACUUM;");
+          copy.exec("DELETE FROM sessions; DELETE FROM state WHERE id IN ('report', 'stories'); VACUUM;");
         } finally { copy.close(); }
         return readFileSync(file);
       } finally { rmSync(file, { force: true }); }

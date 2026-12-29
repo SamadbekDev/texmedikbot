@@ -25,6 +25,10 @@ Kompyuterdan: brauzerda `<do'kon manzili>/?page=admin` ni oching va bot `/admin`
   Savdoga «Yetkazildi» va «Mijoz qabul qildi» holatidagi buyurtmalar kiradi.
 - **Mahsulotlar** — qo'shish, tahrirlash, o'chirish, yashirish; nomi, rasmlari, kategoriyasi, **tan narxi** va **sotiladigan narxi**.
 - **Kategoriyalar** — qo'shish, nomini o'zgartirish, tartibini surish, o'chirish.
+- **Storislar** — MP4 video (H.264, 90 MB gacha) yuklash. Bosh sahifada qidiruv tepasida dumaloq bo'lib chiqadi, bosilsa to'liq ekranda ochiladi,
+  24 soatdan keyin fayli bilan birga o'zi o'chadi (`stories.js`, fayllar `data/stories/` da, zaxiraga kirmaydi).
+- **Do'kon** — telefon raqamlari, manzil (uch tilda), xaritadagi joy va ish vaqti. Ilovada, bot xabarida va PDF chekda birdek o'zgaradi (`shop.js`).
+  Paneldan saqlangach `.env` dagi `SHOP_PHONES`, `SHOP_ADDRESS*` va `SHOP_HOURS` ishlatilmaydi — ular faqat boshlang'ich qiymat.
 - **Adminlar** — username yoki ID bo'yicha yangi admin qo'shish va o'chirish (bazada `admins` jadvali). Yangi admin avval botda /start bosishi kerak.
   `ADMIN_CHAT_ID` dagi asosiy adminlarni paneldan o'chirib bo'lmaydi.
 

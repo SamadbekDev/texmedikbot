@@ -5,10 +5,13 @@ import net from 'node:net';
 import crypto from 'node:crypto';
 import { readFileSync, existsSync, createReadStream, statSync } from 'node:fs';
 import path from 'node:path';
+import { pipeline } from 'node:stream';
 import { fileURLToPath } from 'node:url';
 import { LANGS, LANG_NAMES, LOCALES, fromCode, isButton, isLang, t } from './server-i18n.js';
 import { needsMigration, openStorage } from './storage.js';
 import { openCatalog } from './catalog.js';
+import { createShop } from './shop.js';
+import { createStories } from './stories.js';
 import { PERIODS, computeStats } from './stats.js';
 import { createBrowserLogin } from './browser-login.js';
 import { productsPdf, receiptPdf, statsPdf } from './pdf-report.js';
@@ -30,40 +33,6 @@ const WEBAPP_URL = (process.env.WEBAPP_URL || '').replace(/\/?$/, '/');
 // Asosiy adminlar (.env) — ularni admin paneldan o'chirib bo'lmaydi. Qolganlari bazada (admins jadvali).
 const OWNER_IDS = (process.env.ADMIN_CHAT_ID || '').split(',').map((s) => s.trim()).filter(Boolean);
 const PORT = Number(process.env.PORT || 3000);
-const SHOP = {
-  name: process.env.SHOP_NAME || 'TexMedik',
-  phones: (process.env.SHOP_PHONES || '+998 97 464 09 09, +998 90 027 40 06').split(',').map((s) => s.trim()),
-  address: {
-    uz: process.env.SHOP_ADDRESS || "Toshkent shahri, Chilonzor tumani, Lutfiy ko'chasi, 4-uy",
-    ru: process.env.SHOP_ADDRESS_RU || process.env.SHOP_ADDRESS || 'Ташкент, Чиланзарский район, ул. Лутфи, 4 дом',
-    en: process.env.SHOP_ADDRESS_EN || process.env.SHOP_ADDRESS || '4 Lutfiy Street, Chilonzor District, Tashkent',
-  },
-  // Yandex xaritasidagi do'kon sahifasi (mini ilovadagi manzil ham shu yerga olib boradi — Contacts.jsx)
-  map: 'https://yandex.uz/maps/org/182067572734',
-  floor: { uz: '1-qavat', ru: '1 этаж', en: '1st floor' },
-  telegram: process.env.SHOP_TELEGRAM || '@texmedik',
-  instagram: process.env.SHOP_INSTAGRAM || '',
-  facebook: process.env.SHOP_FACEBOOK || '',
-};
-// Ish vaqti: "1-5 10:00-17:00, 6 11:00-18:00" (1 — dushanba … 7 — yakshanba, yozilmagan kun — dam olish)
-const DAYS = { uz: ['Du', 'Se', 'Cho', 'Pa', 'Ju', 'Sh', 'Ya'], ru: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'], en: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] };
-const HOURS = (process.env.SHOP_HOURS ?? '1-5 10:00-17:00, 6 11:00-18:00').split(',').map((s) => s.trim()).filter(Boolean).flatMap((s) => {
-  const m = s.match(/^([1-7])(?:-([1-7]))? (\d\d:\d\d)-(\d\d:\d\d)$/);
-  if (!m) { console.warn(`⚠️ SHOP_HOURS noto'g'ri yozilgan: ${s}`); return []; }
-  const from = Number(m[1]), to = Number(m[2] || m[1]);
-  const days = Object.fromEntries(LANGS.map((l) => [l, from === to ? DAYS[l][from - 1] : `${DAYS[l][from - 1]}–${DAYS[l][to - 1]}`]));
-  return [{ from, to, open: m[3], close: m[4], days }];
-});
-// Mini app bosh sahifasidagi aloqa qatori uchun (bo'sh tarmoqlar ko'rinmaydi)
-const socialUrl = (v, site) => (!v ? '' : /^https?:\/\//.test(v) ? v : `https://${site}/${v.replace(/^@/, '')}`);
-const PUBLIC_SHOP = {
-  phones: SHOP.phones,
-  address: SHOP.address,
-  hours: HOURS,
-  telegram: socialUrl(SHOP.telegram, 't.me'),
-  instagram: socialUrl(SHOP.instagram, 'instagram.com'),
-  facebook: socialUrl(SHOP.facebook, 'facebook.com'),
-};
 
 // Statik fayllar qidiriladigan papkalar (tartib muhim):
 //  1) webapp/public — boshlang'ich mahsulotlar va ularning rasmlari
@@ -107,6 +76,8 @@ const catalog = await openCatalog({
   seedNamesFile: path.join(PUBLIC_DIR, 'data', 'products.i18n.json'),
 });
 const productName = catalog.name;
+const SHOP = createShop({ env: process.env, saved: storage.shop, save: storage.saveShop });
+const stories = await createStories({ dir: path.join(DATA_DIR, 'stories'), saved: storage.stories, save: storage.saveStories });
 
 // ---------- Til ----------
 // Tanlangan til users jadvalida chat ID bo'yicha saqlanadi (shaxsiy chatda chat ID = foydalanuvchi ID, guruhda — guruh ID)
@@ -351,6 +322,11 @@ const ADMIN_API = {
   'admins/add': (body, lang, me) => addAdmin(body.query, me, lang),
   'admins/remove': (body, lang, me) => removeAdmin(body.id, me, lang),
   upload: async (body, lang) => ({ image: await catalog.saveImage(body.data, lang) }),
+  stories: () => ({ stories: stories.list() }),
+  'story/start': (body, lang) => stories.start(body, lang), // videoning o'zi: POST /api/story-upload
+  'story/delete': async (body) => { await stories.remove(body.id); return { stories: stories.list() }; },
+  shop: () => SHOP.settings(),
+  'shop/save': (body, lang) => { SHOP.update(body.shop || {}, lang); return SHOP.settings(); },
 };
 
 // ---------- Buyurtma ----------
@@ -827,7 +803,7 @@ async function onMessage(m) {
     await tg('sendMessage', {
       chat_id: chat,
       parse_mode: 'HTML',
-      text: `<b>${h(SHOP.name)}</b>\n\n📞 ${SHOP.phones.map(h).join('\n📞 ')}\n✈️ ${h(SHOP.telegram)}\n📍 <a href="${h(SHOP.map)}">${h(`${SHOP.address[lang]}, ${SHOP.floor[lang]}`)}</a>${HOURS.map((x) => `\n🕒 ${x.days[lang]} ${x.open}–${x.close}`).join('')}`,
+      text: `<b>${h(SHOP.name)}</b>\n\n📞 ${SHOP.phones.map(h).join('\n📞 ')}\n✈️ ${h(SHOP.telegram)}\n📍 <a href="${h(SHOP.map)}">${h(SHOP.fullAddress(lang))}</a>${SHOP.hours.map((x) => `\n🕒 ${x.days[lang]} ${x.open}–${x.close}`).join('')}`,
       link_preview_options: { is_disabled: true },
       reply_markup: mainKeyboard(lang),
     });
@@ -991,8 +967,29 @@ async function reverseGeocode(lat, lon, lang) {
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.ico': 'image/x-icon',
+  '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.ico': 'image/x-icon', '.mp4': 'video/mp4',
 };
+/** Faylni qismlab berish (Range): usiz iPhone videoni umuman ochmaydi, boshqalarda esa oldinga surib bo'lmaydi */
+function sendRange(req, res, file, headers) {
+  const { size } = statSync(file);
+  const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+  let start = 0, end = size - 1, status = 200;
+  if (m && (m[1] || m[2])) {
+    status = 206;
+    if (m[1]) { start = Number(m[1]); if (m[2]) end = Math.min(end, Number(m[2])); }
+    else start = Math.max(0, size - Number(m[2]));
+    if (start > end) return send(res, 416, '', { 'Content-Range': `bytes */${size}` });
+  }
+  res.writeHead(status, {
+    'Content-Type': MIME[path.extname(file)] || 'application/octet-stream',
+    'Accept-Ranges': 'bytes',
+    'Content-Length': end - start + 1,
+    ...(status === 206 ? { 'Content-Range': `bytes ${start}-${end}/${size}` } : {}),
+    ...headers,
+  });
+  if (req.method === 'HEAD') return res.end();
+  pipeline(createReadStream(file, { start, end }), res, () => {}); // mijoz videoni yopsa fayl ham yopiladi
+}
 function send(res, status, body, headers = {}) {
   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', ...headers });
   res.end(typeof body === 'string' ? body : JSON.stringify(body));
@@ -1027,7 +1024,10 @@ const server = http.createServer(async (req, res) => {
 
   try {
     if (url.pathname === '/api/catalog' && req.method === 'GET') {
-      return send(res, 200, { ...catalog.publicCatalog(), shop: PUBLIC_SHOP }, { 'Cache-Control': 'no-cache' });
+      const data = catalog.publicCatalog();
+      // Ilova updatedAt o'zgargandagina yangilanadi — do'kon ma'lumoti va storislar ham shunga kiradi
+      const updatedAt = [data.updatedAt, SHOP.version(), stories.version()].join('|');
+      return send(res, 200, { ...data, updatedAt, shop: SHOP.public(), stories: stories.list() }, { 'Cache-Control': 'no-cache' });
     }
     if (url.pathname === '/api/admin-login' && req.method === 'POST') {
       const body = await readBody(req);
@@ -1039,7 +1039,7 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname.startsWith('/api/admin/') && req.method === 'POST') {
       const name = url.pathname.slice('/api/admin/'.length);
       if (!Object.hasOwn(ADMIN_API, name)) return send(res, 404, { error: 'not found' });
-      const body = await readBody(req, name === 'upload' ? 8 * 1024 * 1024 : undefined);
+      const body = await readBody(req, { upload: 8 * 1024 * 1024, 'story/start': 1024 * 1024 }[name]);
       const user = adminUser(body);
       if (isLang(body.lang)) lang = body.lang;
       if (!user) return send(res, 401, { error: t(lang, 'adm.loginAgain') });
@@ -1055,6 +1055,11 @@ const server = http.createServer(async (req, res) => {
         'X-File-Parts': out.parts,
       });
       return res.end(out.file.body);
+    }
+    if (url.pathname === '/api/story-upload' && req.method === 'POST') {
+      if (isLang(url.searchParams.get('lang'))) lang = url.searchParams.get('lang');
+      await stories.upload(url.searchParams.get('token'), req, lang);
+      return send(res, 200, { stories: stories.list() }, { 'Cache-Control': 'no-store' });
     }
     if (url.pathname === '/api/callback' && req.method === 'POST') {
       const body = await readBody(req);
@@ -1132,6 +1137,12 @@ const server = http.createServer(async (req, res) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, { error: 'method' });
     let rel = pathname;
     if (rel.endsWith('/')) rel += 'index.html';
+    const story = rel.match(/^\/stories\/([\w.-]+)$/);
+    if (story) {
+      const found = stories.file(story[1]);
+      if (!found) return send(res, 404, { error: 'not found' });
+      return sendRange(req, res, found.file, { 'Cache-Control': `private, max-age=${Math.floor(found.left / 1000)}` });
+    }
     let file = null;
     const upload = rel.match(/^\/img\/uploads\/([\w-]+\.(?:jpg|png|webp))$/);
     if (upload && existsSync(path.join(UPLOADS_DIR, upload[1]))) file = path.join(UPLOADS_DIR, upload[1]);
@@ -1149,7 +1160,7 @@ const server = http.createServer(async (req, res) => {
       'Cache-Control': cache,
     });
     if (req.method === 'HEAD') return res.end();
-    createReadStream(file).on('error', () => res.destroy()).pipe(res);
+    pipeline(createReadStream(file), res, () => {});
   } catch (e) {
     const status = e.status || 500;
     if (status >= 500) console.error(e);
@@ -1157,6 +1168,7 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
+server.requestTimeout = 20 * 60000; // sekin internetda video yuklash 5 daqiqadan oshishi mumkin
 server.listen(PORT, () => {
   console.log(`🌐 Mini app: http://localhost:${PORT}/`);
   if (WEBAPP_URL !== '/') console.log(`🔗 WEBAPP_URL: ${WEBAPP_URL}`);

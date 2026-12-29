@@ -301,6 +301,18 @@ const TEXT = {
     (n) => `В этой категории товаров: ${n}. Сначала перенесите их в другую.`,
     (n) => `This category has ${n} product(s). Move them to another category first.`,
   ],
+  'adm.storyTooBig': [(n) => `Video ${n} MB dan katta bo'lmasin`, (n) => `Видео должно быть не больше ${n} МБ`, (n) => `The video must be under ${n} MB`],
+  'adm.storyLimit': [(n) => `Bir vaqtda ${n} tagacha storis bo'ladi. Avval bittasini o'chiring.`, (n) => `Одновременно может быть до ${n} сторис. Сначала удалите одну.`, (n) => `Up to ${n} stories at a time. Delete one first.`],
+  'adm.storyFormat': ["Video ochilmadi. MP4 (H.264) formatdagi video tanlang.", 'Не удалось прочитать видео. Выберите видео в формате MP4 (H.264).', "Couldn't read the video. Choose an MP4 (H.264) video."],
+  'adm.storyHevc': [
+    "Bu video HEVC (H.265) formatida, ko'p telefonlarda ochilmaydi. iPhone'da: Sozlamalar → Kamera → Formatlar → «Eng mos» ni tanlab, qayta suratga oling yoki videoni MP4 (H.264) ga o'tkazing.",
+    'Это видео в формате HEVC (H.265), на многих телефонах оно не откроется. На iPhone: Настройки → Камера → Форматы → «Наиболее совместимые», затем снимите заново, или переведите видео в MP4 (H.264).',
+    'This video is HEVC (H.265) and will not play on many phones. On iPhone: Settings → Camera → Formats → Most Compatible, then record again, or convert the video to MP4 (H.264).',
+  ],
+  'adm.storyRetry': ['Yuklash vaqti tugadi. Videoni qayta tanlang.', 'Время загрузки истекло. Выберите видео ещё раз.', 'The upload expired. Choose the video again.'],
+  'adm.shopPhone': ["Telefon raqamini to'g'ri yozing (1 tadan 5 tagacha)", 'Проверьте номера телефонов (от 1 до 5)', 'Check the phone numbers (1 to 5)'],
+  'adm.shopAddress': ["Manzilni o'zbekcha yozing", 'Укажите адрес на узбекском', 'Enter the address in Uzbek'],
+  'adm.shopHours': ["Ish vaqtini tekshiring: yopilish ochilishdan keyin bo'lishi kerak", 'Проверьте время работы: закрытие должно быть позже открытия', 'Check the hours: closing must be later than opening'],
   'adm.imageInvalid': ["Rasm yaroqsiz (JPG, PNG yoki WebP bo'lsin)", 'Неподходящее изображение (нужен JPG, PNG или WebP)', 'The image is not valid (use JPG, PNG or WebP)'],
 
   // Buyruqlar ro'yxati

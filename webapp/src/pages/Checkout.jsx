@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import Icon from '../components/Icon.jsx';
 import { BottomBar } from '../components/ui.jsx';
 import { API_BASE, formatPhone, moneyTxt, phoneValid } from '../lib/format.js';
+import { currentLocation } from '../lib/location.js';
 import { apiProfile } from '../lib/profile.js';
 import { storage } from '../lib/storage.js';
 import { alertDialog, haptic, supports, tg } from '../lib/telegram.js';
@@ -128,35 +129,13 @@ export default function Checkout() {
     }
   }
 
-  function requestGeo() {
-    const done = (lat, lon) => {
-      setGeoBusy(false);
-      haptic('success');
-      applyLocation({ lat: +lat.toFixed(6), lon: +lon.toFixed(6) });
-    };
-    const fail = () => {
-      setGeoBusy(false);
-      toast(t('locationFailed'));
-    };
+  async function requestGeo() {
     setGeoBusy(true);
-    const lm = supports('8.0') && tg?.LocationManager;
-    if (lm) {
-      const get = () =>
-        lm.getLocation((loc) => {
-          if (loc) return done(loc.latitude, loc.longitude);
-          if (lm.isAccessRequested && !lm.isAccessGranted) {
-            alertDialog(t('locationDenied'));
-            lm.openSettings?.();
-          }
-          fail();
-        });
-      return lm.isInited ? get() : lm.init(get);
-    }
-    if (!navigator.geolocation) return fail();
-    navigator.geolocation.getCurrentPosition((p) => done(p.coords.latitude, p.coords.longitude), fail, {
-      enableHighAccuracy: true,
-      timeout: 12000,
-    });
+    const loc = await currentLocation();
+    setGeoBusy(false);
+    if (!loc) return toast(t('locationFailed'));
+    haptic('success');
+    applyLocation(loc);
   }
 
   function validate() {

@@ -141,7 +141,7 @@ export async function openCatalog({ storage, uploadsDir, seedFile, seedNamesFile
 }
 
 // Rasm turi fayl nomidan emas, boshidagi baytlardan aniqlanadi
-function imageExt(b) {
+export function imageExt(b) {
   if (b.length < 12) return null;
   if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return 'jpg';
   if (b.toString('latin1', 0, 8) === '\x89PNG\r\n\x1a\n') return 'png';

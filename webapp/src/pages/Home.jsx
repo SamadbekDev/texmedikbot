@@ -3,6 +3,7 @@ import Chips from '../components/Chips.jsx';
 import Contacts from '../components/Contacts.jsx';
 import Icon from '../components/Icon.jsx';
 import OptionSheet from '../components/BottomSheet.jsx';
+import Stories from '../components/Stories.jsx';
 import StudioCard from '../components/StudioCard.jsx';
 import StudioHero from '../components/StudioHero.jsx';
 import { BottomBar, Empty, SkeletonGrid } from '../components/ui.jsx';
@@ -73,23 +74,26 @@ export default function Home() {
     <>
       <div className="container">
         <Contacts />
-        <div className="search">
-          <Icon name="search" />
-          <input
-            type="search"
-            inputMode="search"
-            enterKeyHint="search"
-            placeholder={t('searchPlaceholder')}
-            value={q}
-            autoComplete="off"
-            onChange={(e) => setQ(e.target.value)}
-            onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
-          />
-          {q && (
-            <button type="button" className="search__clear" onClick={() => setQ('')} aria-label={t('clear')}>
-              <Icon name="close" />
-            </button>
-          )}
+        <div className="finder">
+          <Stories />
+          <div className="search">
+            <Icon name="search" />
+            <input
+              type="search"
+              inputMode="search"
+              enterKeyHint="search"
+              placeholder={t('searchPlaceholder')}
+              value={q}
+              autoComplete="off"
+              onChange={(e) => setQ(e.target.value)}
+              onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
+            />
+            {q && (
+              <button type="button" className="search__clear" onClick={() => setQ('')} aria-label={t('clear')}>
+                <Icon name="close" />
+              </button>
+            )}
+          </div>
         </div>
 
         <Chips>

@@ -13,12 +13,16 @@ import Stats from './Stats.jsx';
 import Products from './Products.jsx';
 import Categories from './Categories.jsx';
 import Admins from './Admins.jsx';
+import StoriesAdmin from './StoriesAdmin.jsx';
+import ShopSettings from './ShopSettings.jsx';
 import Login from './Login.jsx';
 
 const TABS = [
   { id: 'stats', icon: 'chart' },
   { id: 'products', icon: 'box' },
   { id: 'categories', icon: 'folder' },
+  { id: 'stories', icon: 'video' },
+  { id: 'shop', icon: 'store' },
   { id: 'admins', icon: 'user' },
 ];
 
@@ -98,6 +102,8 @@ export default function Admin() {
       {(tab === 'products' || tab === 'categories') && !data && (error ? <Empty icon="info" title={t('loadFailed')} text={error} action={t('retry')} onAction={load} /> : <Loading />)}
       {tab === 'products' && data && <Products data={data} />}
       {tab === 'categories' && data && <Categories data={data} onChanged={onChanged} />}
+      {tab === 'stories' && <StoriesAdmin />}
+      {tab === 'shop' && <ShopSettings />}
       {tab === 'admins' && <Admins />}
     </div>
   );

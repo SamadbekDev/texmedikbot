@@ -38,24 +38,28 @@ const initialState = {
   byId: new Map(),
   categories: [],
   shop: null, // manzil, telefonlar, ijtimoiy tarmoqlar
+  stories: [], // [{ id, video, poster, until }]
   status: 'loading', // loading | ready | error
   cart: storage.get('cart', {}), // { [id]: qty }
   fav: storage.get('fav', []), // [id]
   checkout: initialCheckout,
   view: startView, // home | fav | history | cart | checkout | success | admin | adminEdit
   detailId: null,
-  sheet: null, // sort | lang | phones | call — ochiq turgan tanlov oynasi
+  sheet: null, // sort | lang | phones | call | story — ochiq turgan tanlov oynasi
   lastOrderId: null,
   lastBotUrl: null, // brauzerdagi buyurtmani Telegramga ulash havolasi
   editProduct: null, // admin tahrirlayotgan mahsulot (null — yangi)
 };
+
+/** Serverdan kelgan qolgan vaqt → shu qurilma soati bo'yicha tugash payti */
+export const withUntil = (stories) => stories.map(({ left, ...s }) => ({ ...s, until: Date.now() + left }));
 
 function reducer(state, a) {
   switch (a.type) {
     case 'loaded': {
       const byId = new Map(a.products.map((p) => [p.id, p]));
       const cart = Object.fromEntries(Object.entries(state.cart).filter(([id]) => byId.has(Number(id))));
-      return { ...state, products: a.products, categories: a.categories, shop: a.shop, byId, cart, status: 'ready' };
+      return { ...state, products: a.products, categories: a.categories, shop: a.shop, stories: a.stories, byId, cart, status: 'ready' };
     }
     case 'error':
       // yangilash muvaffaqiyatsiz bo'lsa — ekrandagi eski katalog qoladi
@@ -141,13 +145,13 @@ export function ShopProvider({ children }) {
     try {
       const r = await fetch(API_BASE + '/api/catalog');
       if (!r.ok) throw new Error('HTTP ' + r.status);
-      const { updatedAt, products, categories: cats, shop } = await r.json();
+      const { updatedAt, products, categories: cats, shop, stories } = await r.json();
       if (updatedAt === catalogVersion.current) return;
       const categories = cats
         .map((c) => ({ ...c, count: products.filter((p) => p.categoryId === c.id).length }))
         .filter((c) => c.count > 0);
       catalogVersion.current = updatedAt;
-      dispatch({ type: 'loaded', products, categories, shop });
+      dispatch({ type: 'loaded', products, categories, shop, stories: withUntil(stories || []) });
     } catch {
       dispatch({ type: 'error' });
     }

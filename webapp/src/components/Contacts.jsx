@@ -9,9 +9,6 @@ import { apiProfile } from '../lib/profile.js';
 import { alertDialog, haptic, openExternal, tg } from '../lib/telegram.js';
 import { t } from '../i18n/index.js';
 
-// Do'konning Yandex xaritasidagi sahifasi (aniq nuqta, matnli qidiruv emas)
-const MAP_URL = 'https://yandex.uz/maps/org/182067572734';
-
 const SOCIALS = ['telegram', 'instagram', 'facebook'];
 const telHref = (phone) => `tel:${phone.replace(/[^\d+]/g, '')}`;
 
@@ -65,7 +62,7 @@ export default function Contacts() {
   return (
     <>
       <section className="contacts" aria-label={t('contacts')}>
-        <External className="contacts__address" href={MAP_URL}>
+        <External className="contacts__address" href={shop.map}>
           <span className="contacts__ic"><Icon name="pin" /></span>
           <span>{address}</span>
         </External>
